@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learniverse - Fun English Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #eb5b38;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        /* Space Dark Mode Variables */
+        .dark-mode {
+            --space-dark: #0a0f2e;
+            --nebula-purple: #3a0ca3;
+            --galaxy-blue: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet-yellow: #f8961e;
+            --light: var(--space-dark);
+            --dark: #ffffff;
+            --gray: #b0b0b0;
+            --gray-light: rgba(255, 255, 255, 0.05);
+            --primary: var(--galaxy-blue);
+            --accent: var(--planet-orange);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.25);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            cursor: none;
+            transition: var(--transition);
+        }
+
+        /* Space theme background for dark mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--space-dark) 0%, #1c1f4d 100%);
+            background-attachment: fixed;
+        }
+
+        /* Screen shake and fade-out animations */
+        body.shake-screen {
+            animation: screenShake 0.5s ease infinite;
+        }
+
+        @keyframes screenShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            20% {
+                transform: translate(-10px, 8px);
+            }
+
+            40% {
+                transform: translate(10px, -6px);
+            }
+
+            60% {
+                transform: translate(-8px, -10px);
+            }
+
+            80% {
+                transform: translate(8px, 6px);
+            }
+        }
+
+        body.fade-out {
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* Space cursor */
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 30%, #ff4500 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow:
+                0 0 30px 10px rgba(255, 165, 0, 0.6),
+                0 0 60px 15px rgba(255, 69, 0, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            transition: all 0.15s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        /* Enhanced space cursor for dark mode */
+        .dark-mode .space-cursor {
+            background: radial-gradient(circle, #fff 0%, var(--starlight) 30%, var(--planet-orange) 70%, transparent 100%);
+            box-shadow:
+                0 0 40px 12px rgba(72, 149, 239, 0.7),
+                0 0 80px 20px rgba(255, 126, 95, 0.4);
+        }
+
+        /* Stars background for dark mode */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dark-mode .stars {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) infinite var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode h4 {
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .dark-mode h1 {
+            font-size: 3rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        .dark-mode h2 {
+            font-size: 2.2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .dark-mode p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .dark-mode .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            gap: 0.7rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dark-mode .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .dark-mode .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dark-mode .btn-primary {
+            background: linear-gradient(135deg, var(--galaxy-blue) 0%, var(--nebula-purple) 100%);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .dark-mode .btn-outline {
+            border: 2px solid var(--starlight);
+            color: var(--starlight);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dark-mode .btn-outline:hover {
+            background: var(--starlight);
+            color: var(--space-dark);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .dark-mode .btn-accent {
+            background: linear-gradient(135deg, var(--planet-orange) 0%, var(--comet-yellow) 100%);
+        }
+
+        .btn-accent:hover {
+            background-color: #eb5b38;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(10, 15, 46, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+            padding: 1.2rem 0;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .header-scrolled {
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .logo span {
+            color: var(--starlight);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .dark-mode .logo i {
+            color: var(--planet-orange);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .dark-mode .nav-links {
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .dark-mode .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .dark-mode .nav-links a::after {
+            background: var(--planet-orange);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .dark-mode .nav-links a:hover {
+            color: var(--starlight);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .dark-mode .mobile-menu-btn {
+            color: var(--starlight);
+            z-index: 1001;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--gray-light);
+        }
+
+        /* Hero Section (NEW from second code) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(248, 37, 133, 0.1) 100%);
+            padding-top: 130px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .hero {
+            background: none;
+            padding-top: 100px;
+        }
+
+        .dark-mode .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(67, 97, 238, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+') repeat;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .dark-mode .hero-text {
+            padding-right: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .dark-mode .hero-image {
+            perspective: 1200px;
+        }
+
+        /* Hero SVG Illustration */
+        .hero-illustration {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            position: relative;
+            filter: drop-shadow(0 20px 40px rgba(67, 97, 238, 0.2));
+        }
+
+        .dark-mode .hero-illustration {
+            filter: drop-shadow(0 20px 50px rgba(72, 149, 239, 0.25));
+        }
+
+        .hero-illustration svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Floating elements for dark mode */
+        .floating-planet,
+        .floating-moon {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .dark-mode .floating-planet,
+        .dark-mode .floating-moon {
+            opacity: 1;
+        }
+
+        .floating-planet {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at 30% 30%, var(--planet-orange), #eb5b38);
+            box-shadow: 0 0 50px rgba(255, 126, 95, 0.5);
+            top: -40px;
+            right: -40px;
+        }
+
+        .floating-moon {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #e9ecef, #a0a0a0);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            bottom: -30px;
+            left: -30px;
+            animation: float 12s ease-in-out infinite 1s;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .dark-mode .hero-btns {
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .dark-mode .hero-highlight {
+            color: var(--planet-orange);
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 126, 95, 0.5);
+        }
+
+        /* Typing cursor blink on hero cycling word */
+        .typing-word {
+            display: inline-block;
+            border-right: 3px solid var(--accent);
+            padding-right: 4px;
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+
+        @keyframes blinkCursor {
+
+            0%,
+            100% {
+                border-color: var(--accent);
+            }
+
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .dark-mode .typing-word {
+            border-color: var(--planet-orange);
+        }
+
+        /* Hero stat pills */
+        .hero-stats {
+            display: flex;
+            gap: 1.4rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .hero-stats {
+            margin-top: 2.2rem;
+        }
+
+        .hero-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .hero-stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .hero-stat-text {
+            line-height: 1.2;
+        }
+
+        .hero-stat-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.15rem;
+            color: var(--dark);
+            display: block;
+        }
+
+        .dark-mode .hero-stat-num {
+            color: #fff;
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            color: var(--gray);
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dark-mode .hero-stat-label {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Rocket & bubble animations */
+        .hero-rocket-anim {
+            animation: rocketFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes rocketFloat {
+
+            0%,
+            100% {
+                transform: translate(330px, 95px) rotate(-40deg);
+            }
+
+            50% {
+                transform: translate(324px, 85px) rotate(-40deg);
+            }
+        }
+
+        .hero-xp-anim {
+            animation: xpBounce 3s ease-in-out infinite 1s;
+        }
+
+        @keyframes xpBounce {
+
+            0%,
+            100% {
+                transform: translate(330px, 310px);
+            }
+
+            50% {
+                transform: translate(330px, 305px);
+            }
+        }
+
+        .hero-bubble-anim {
+            animation: bubbleBob 5s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes bubbleBob {
+
+            0%,
+            100% {
+                transform: translate(60px, 200px);
+            }
+
+            50% {
+                transform: translate(60px, 193px);
+            }
+        }
+
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .dark-mode .section {
+            padding: 6rem 0;
+        }
+
+        .dark-mode .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wOCkiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dark-mode .section-title {
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark-mode .section-title h2 {
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .dark-mode .section-title h2::after {
+            bottom: 0;
+            width: 100px;
+            background: var(--planet-orange);
+        }
+
+        .dark-mode .section-title p {
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dark-mode .features-grid {
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .dark-mode .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(67, 97, 238, 0.15);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--galaxy-blue), var(--planet-orange));
+            opacity: 0.7;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dark-mode .feature-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(67, 97, 238, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .dark-mode .feature-icon {
+            font-size: 3rem;
+            color: var(--starlight);
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark-mode .feature-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.15);
+            z-index: -1;
+        }
+
+        .dark-mode .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #F0F7FF 0%, #FFF0F5 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .testimonials {
+            background: linear-gradient(135deg, rgba(26, 29, 58, 0.7) 0%, rgba(16, 19, 46, 0.7) 100%);
+            overflow: hidden;
+        }
+
+        .dark-mode .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(67, 97, 238, 0.1) 0%, transparent 40%);
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgxMDYsMTQxLDIzMiwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==') repeat;
+            opacity: 0.3;
+        }
+
+        .testimonials .section-title h2 {
+            color: #4A72D4;
+        }
+
+        .testimonials .section-title h2::after {
+            background-color: var(--accent);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dark-mode .testimonial-grid {
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(106, 141, 232, 0.1);
+            transition: var(--transition);
+            position: relative;
+            border-top: 4px solid var(--accent);
+        }
+
+        .dark-mode .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(67, 97, 238, 0.15);
+            backdrop-filter: blur(5px);
+            border-top: none;
+            overflow: hidden;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(106, 141, 232, 0.2);
+        }
+
+        .dark-mode .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(67, 97, 238, 0.3);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 4rem;
+            font-family: serif;
+            color: rgba(106, 141, 232, 0.1);
+            line-height: 1;
+            z-index: 0;
+        }
+
+        .dark-mode .testimonial-card::before {
+            top: 1.5rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: rgba(67, 97, 238, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            color: #555;
+        }
+
+        .dark-mode .testimonial-text {
+            margin-bottom: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dark-mode .testimonial-author {
+            gap: 1.2rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #F0F7FF;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .author-avatar {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--galaxy-blue);
+            flex-shrink: 0;
+        }
+
+        .dark-mode .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+            color: #4A72D4;
+        }
+
+        .dark-mode .author-info h4 {
+            color: var(--starlight);
+        }
+
+        .author-info p {
+            color: #8C9DBF;
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        .dark-mode .author-info p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #6A8DE8 0%, #FF9E7D 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .cta {
+            background: linear-gradient(135deg, var(--galaxy-blue) 0%, var(--nebula-purple) 100%);
+            padding: 6rem 0;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg4NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==') repeat;
+            opacity: 0.4;
+        }
+
+        .dark-mode .cta::before {
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+            opacity: 0.3;
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .dark-mode .cta-content {
+            max-width: 700px;
+        }
+
+        .cta h2 {
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .cta h2 {
+            font-size: 2.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .dark-mode .cta .hero-btns {
+            margin-top: 1.5rem;
+        }
+
+        .cta .btn {
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .cta .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            min-width: 180px;
+        }
+
+        .cta .btn-accent {
+            background-color: white;
+            color: var(--accent);
+            border: 2px solid white;
+        }
+
+        .dark-mode .cta .btn-accent {
+            color: #fff;
+        }
+
+        .cta .btn-accent:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(5px);
+        }
+
+        .cta .btn-outline:hover {
+            background-color: white;
+            color: #6A8DE8;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(135deg, #080a1c 0%, #0a0c24 100%);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dark-mode .footer-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark-mode .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.8rem;
+            color: var(--starlight);
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .dark-mode .footer-col h3::after {
+            bottom: -10px;
+            background: var(--planet-orange);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .dark-mode .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .dark-mode .footer-links a {
+            display: inline-block;
+        }
+
+        .dark-mode .footer-links a:hover {
+            color: var(--starlight);
+            transform: translateX(5px);
+            padding-left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .dark-mode .social-links {
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .dark-mode .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--starlight);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .dark-mode .social-links a:hover {
+            background: var(--planet-orange);
+            color: var(--space-dark);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-mode .footer-bottom {
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .dark-mode .footer-bottom p {
+            font-size: 0.95rem;
+        }
+
+        .dark-mode .footer-bottom a {
+            color: var(--starlight);
+        }
+
+        .dark-mode .footer-bottom a:hover {
+            color: var(--planet-orange);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 5rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .dark-mode .back-to-top {
+            bottom: 2.5rem;
+            width: 55px;
+            height: 55px;
+            background: var(--planet-orange);
+            font-size: 1.3rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .dark-mode .back-to-top:hover {
+            background: var(--galaxy-blue);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            25% {
+                transform: translateY(-15px) translateX(10px);
+            }
+
+            50% {
+                transform: translateY(0) translateX(20px);
+            }
+
+            75% {
+                transform: translateY(-10px) translateX(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Grades Section (original from first code) */
+        .grades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 30px;
+        }
+
+        .grade-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .grade-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .grade-7 {
+            border-color: #ff6b6b;
+        }
+
+        .grade-8 {
+            border-color: #4ecdc4;
+        }
+
+        .grade-9 {
+            border-color: #ffd166;
+        }
+
+        .grade-10 {
+            border-color: #6a0572;
+        }
+
+        .grade-11 {
+            border-color: #1a936f;
+        }
+
+        .grade-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .grade-7 .grade-title {
+            color: #ff6b6b;
+        }
+
+        .grade-8 .grade-title {
+            color: #4ecdc4;
+        }
+
+        .grade-9 .grade-title {
+            color: #ffd166;
+        }
+
+        .grade-10 .grade-title {
+            color: #9d4edd;
+        }
+
+        .grade-11 .grade-title {
+            color: #1a936f;
+        }
+
+        .grade-desc {
+            color: #b0b0b0;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Rocket container and moon styles (keep original) */
+        .rocket-container {
+            height: 370px;
+            width: 370px;
+            position: relative;
+            margin: 0 auto 25px;
+            overflow: visible;
+        }
+
+        .moon {
+            background-color: #39beff;
+            height: 170px;
+            width: 170px;
+            border-radius: 50%;
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(57, 190, 255, 0.4);
+            animation: moonPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes moonPulse {
+
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+                box-shadow: 0 0 30px rgba(57, 190, 255, 0.4);
+            }
+
+            50% {
+                transform: scale(1.05) translateY(-5px);
+                box-shadow: 0 0 50px rgba(57, 190, 255, 0.7);
+            }
+        }
+
+        .crater {
+            background-color: #31b4ff;
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .crater:before {
+            content: "";
+            position: absolute;
+            height: 25px;
+            width: 25px;
+            border-radius: 50%;
+            box-shadow: -5px 0 0 2px #1ca4f9;
+            top: 2px;
+            left: 7px;
+        }
+
+        .crater-1 {
+            top: 27px;
+            left: 90px;
+            transform: scale(0.9);
+        }
+
+        .crater-2 {
+            bottom: 15px;
+            left: 61px;
+            transform: scale(0.6);
+        }
+
+        .crater-3 {
+            left: 15px;
+            transform: scale(0.75);
+        }
+
+        .crater-4 {
+            left: 107px;
+            top: 32px;
+            transform: scale(1.18);
+        }
+
+        .crater-5 {
+            left: 33px;
+            bottom: 4px;
+            transform: scale(0.65);
+        }
+
+        .shadow {
+            height: 190px;
+            width: 190px;
+            box-shadow: 21px 0 0 5px rgba(0, 0, 0, 0.15);
+            border-radius: 50%;
+            position: relative;
+            bottom: 157.5px;
+            right: 46px;
+        }
+
+        .eye {
+            height: 12px;
+            width: 12px;
+            background-color: #161616;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .eye-l {
+            bottom: 255px;
+            left: 59px;
+        }
+
+        .eye-r {
+            bottom: 267px;
+            left: 101px;
+        }
+
+        .mouth {
+            height: 5px;
+            width: 10px;
+            border: 3px solid #161616;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            bottom: 262px;
+            left: 79px;
+        }
+
+        .blush {
+            height: 7.5px;
+            width: 7.5px;
+            background-color: #1ca4f9;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .blush-1 {
+            bottom: 273px;
+            left: 50px;
+        }
+
+        .blush-2 {
+            bottom: 281px;
+            left: 115px;
+        }
+
+        .orbit {
+            height: 330px;
+            width: 330px;
+            border-radius: 50%;
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            animation: spin 10s linear infinite;
+            transform-origin: center center;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rocket {
+            position: relative;
+            width: 100px;
+            top: 115px;
+            left: -20px;
+            transform: rotate(-45deg);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .rocket img {
+            width: 100%;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+        }
+
+        .launch {
+            position: absolute !important;
+            animation: fly 1.5s forwards ease-in;
+            z-index: 20;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: rotate(-45deg) scale(1) translate(0, 0);
+                opacity: 1;
+            }
+
+            40% {
+                opacity: 1;
+                transform: rotate(-45deg) scale(3) translate(130px, -130px);
+            }
+
+            70% {
+                opacity: 1;
+                transform: rotate(-45deg) scale(5) translate(200px, -200px);
+            }
+
+            100% {
+                transform: rotate(-45deg) scale(7) translate(300px, -300px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes spinFast {
+            from {
+                transform: rotate(var(--start-angle));
+            }
+
+            to {
+                transform: rotate(var(--end-angle));
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(-45deg) translate(0, 0);
+            }
+
+            25% {
+                transform: rotate(-44deg) translate(-2px, 1px);
+            }
+
+            50% {
+                transform: rotate(-46deg) translate(2px, -2px);
+            }
+
+            75% {
+                transform: rotate(-45deg) translate(-1px, 2px);
+            }
+        }
+
+        .rocket.rumble {
+            animation: shake 0.3s infinite;
+        }
+
+        .select-btn {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .select-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .select-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 3rem;
+            }
+
+            .dark-mode .hero-text {
+                padding-right: 0;
+                margin-bottom: 3rem;
+            }
+
+            .dark-mode .hero-image {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .dark-mode .floating-planet,
+            .dark-mode .floating-moon {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+            }
+
+            .dark-mode .nav-links {
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: var(--space-dark);
+                align-items: flex-start;
+                justify-content: flex-start;
+                gap: 0;
+                padding: 6rem 2rem 2rem;
+                box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+                z-index: 1000;
+            }
+
+            .dark-mode .nav-links a {
+                padding: 1.2rem 0;
+                width: 100%;
+                border-bottom: 1px solid rgba(67, 97, 238, 0.1);
+                font-size: 1.1rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .dark-mode .section {
+                padding: 4rem 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta .hero-btns {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta .btn {
+                width: 100%;
+                max-width: 280px;
+                margin: 0 auto;
+            }
+
+            .grades {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .rocket-container {
+                height: 280px;
+                width: 280px;
+            }
+
+            .moon {
+                height: 130px;
+                width: 130px;
+            }
+
+            .crater {
+                height: 22px;
+                width: 22px;
+            }
+
+            .crater:before {
+                height: 18px;
+                width: 18px;
+                left: 5px;
+            }
+
+            .crater-1 {
+                top: 20px;
+                left: 69px;
+                transform: scale(0.9);
+            }
+
+            .crater-2 {
+                bottom: 12px;
+                left: 47px;
+                transform: scale(0.6);
+            }
+
+            .crater-3 {
+                left: 12px;
+                transform: scale(0.75);
+            }
+
+            .crater-4 {
+                left: 82px;
+                top: 25px;
+                transform: scale(1.18);
+            }
+
+            .crater-5 {
+                left: 25px;
+                bottom: 3px;
+                transform: scale(0.65);
+            }
+
+            .shadow {
+                height: 145px;
+                width: 145px;
+                bottom: 120px;
+                right: 35px;
+            }
+
+            .eye {
+                height: 9px;
+                width: 9px;
+            }
+
+            .eye-l {
+                bottom: 195px;
+                left: 45px;
+            }
+
+            .eye-r {
+                bottom: 204px;
+                left: 77px;
+            }
+
+            .mouth {
+                height: 4px;
+                width: 8px;
+                bottom: 200px;
+                left: 60px;
+            }
+
+            .blush {
+                height: 6px;
+                width: 6px;
+            }
+
+            .blush-1 {
+                bottom: 209px;
+                left: 38px;
+            }
+
+            .blush-2 {
+                bottom: 215px;
+                left: 88px;
+            }
+
+            .orbit {
+                height: 250px;
+                width: 250px;
+            }
+
+            .rocket {
+                width: 80px;
+                top: 85px;
+                left: -15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .dark-mode h1 {
+                font-size: 2.3rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .dark-mode .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grades {
+                grid-template-columns: 1fr;
+            }
+
+            .rocket-container {
+                height: 200px;
+                width: 200px;
+            }
+
+            .moon {
+                height: 100px;
+                width: 100px;
+            }
+
+            .crater {
+                height: 17px;
+                width: 17px;
+            }
+
+            .crater:before {
+                height: 14px;
+                width: 14px;
+                left: 4px;
+                top: 1.5px;
+            }
+
+            .crater-1 {
+                top: 15px;
+                left: 53px;
+                transform: scale(0.9);
+            }
+
+            .crater-2 {
+                bottom: 9px;
+                left: 36px;
+                transform: scale(0.6);
+            }
+
+            .crater-3 {
+                left: 9px;
+                transform: scale(0.75);
+            }
+
+            .crater-4 {
+                left: 63px;
+                top: 19px;
+                transform: scale(1.18);
+            }
+
+            .crater-5 {
+                left: 19px;
+                bottom: 2px;
+                transform: scale(0.65);
+            }
+
+            .shadow {
+                height: 112px;
+                width: 112px;
+                bottom: 92px;
+                right: 27px;
+            }
+
+            .eye {
+                height: 7px;
+                width: 7px;
+            }
+
+            .eye-l {
+                bottom: 150px;
+                left: 35px;
+            }
+
+            .eye-r {
+                bottom: 157px;
+                left: 59px;
+            }
+
+            .mouth {
+                height: 3px;
+                width: 6px;
+                bottom: 154px;
+                left: 46px;
+                border-width: 2px;
+            }
+
+            .blush {
+                height: 4.5px;
+                width: 4.5px;
+            }
+
+            .blush-1 {
+                bottom: 161px;
+                left: 29px;
+            }
+
+            .blush-2 {
+                bottom: 165px;
+                left: 68px;
+            }
+
+            .orbit {
+                height: 180px;
+                width: 180px;
+            }
+
+            .rocket {
+                width: 60px;
+                top: 60px;
+                left: -12px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Space cursor -->
+    <div class="space-cursor" id="spaceCursor"></div>
+
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="https://learniverse-hub.great-site.net" class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>Learniverse</span>
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#grades">Grades</a>
+                    <a href="#testimonials">Testimonials</a>
+                </div>
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (NEW from second code, badges removed) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Learn English the <span class="hero-highlight typing-word" id="typingWord">Fun</span> Way</h1>
+                    <p>Step inside Learniverse — where words come alive, sentences dance, and grammar becomes an
+                        adventure! Perfect for students who want to explore English in an engaging, interactive way.</p>
+                    <div class="hero-btns">
+                        <a href="#grades" class="btn btn-accent">Explore Grades <i
+                                class="fas fa-graduation-cap"></i></a>
+                        <a href="#features" class="btn btn-outline">Learn More <i class="fas fa-info-circle"></i></a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon" style="background:rgba(67,97,238,0.12);">
+                                <i class="fas fa-users" style="color:#4361ee"></i>
+                            </div>
+                            <div class="hero-stat-text">
+                                <span class="hero-stat-num" data-target="1200">0</span>
+                                <span class="hero-stat-label">Students</span>
+                            </div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon" style="background:rgba(255,126,95,0.12);">
+                                <i class="fas fa-book-open" style="color:#ff7e5f"></i>
+                            </div>
+                            <div class="hero-stat-text">
+                                <span class="hero-stat-num" data-target="100">0</span>
+                                <span class="hero-stat-label">Lessons</span>
+                            </div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-icon" style="background:rgba(78,205,196,0.12);">
+                                <i class="fas fa-star" style="color:#4ecdc4"></i>
+                            </div>
+                            <div class="hero-stat-text">
+                                <span class="hero-stat-num" data-target="5" data-suffix=" Grades">0</span>
+                                <span class="hero-stat-label">Grade Levels</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-illustration" style="position:relative;">
+                        <svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#4361ee" stop-opacity="0.12" />
+                                    <stop offset="100%" stop-color="#4361ee" stop-opacity="0" />
+                                </radialGradient>
+                                <radialGradient id="planetGrad" cx="35%" cy="30%" r="65%">
+                                    <stop offset="0%" stop-color="#7b9ff9" />
+                                    <stop offset="100%" stop-color="#4361ee" />
+                                </radialGradient>
+                                <radialGradient id="moonGrad" cx="30%" cy="25%" r="65%">
+                                    <stop offset="0%" stop-color="#ffe9b5" />
+                                    <stop offset="100%" stop-color="#f8961e" />
+                                </radialGradient>
+                                <radialGradient id="smallPlanet" cx="30%" cy="30%" r="65%">
+                                    <stop offset="0%" stop-color="#b5f0e9" />
+                                    <stop offset="100%" stop-color="#4ecdc4" />
+                                </radialGradient>
+                                <linearGradient id="rocketBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="100%" stop-color="#e0e7ff" />
+                                </linearGradient>
+                                <linearGradient id="bookGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff9a9e" />
+                                    <stop offset="100%" stop-color="#ff7e5f" />
+                                </linearGradient>
+                                <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1c2a6e" />
+                                    <stop offset="100%" stop-color="#0a0f2e" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                                <clipPath id="planetClip">
+                                    <circle cx="240" cy="195" r="130" />
+                                </clipPath>
+                            </defs>
+                            <ellipse cx="240" cy="210" rx="200" ry="180" fill="url(#bgGlow)" />
+                            <ellipse cx="240" cy="195" rx="165" ry="40" fill="none" stroke="#4361ee" stroke-width="2"
+                                stroke-opacity="0.25" stroke-dasharray="8 6" />
+                            <circle cx="240" cy="195" r="130" fill="url(#planetGrad)" />
+                            <circle cx="240" cy="195" r="130" fill="rgba(0,0,30,0.12)" clip-path="url(#planetClip)"
+                                transform="translate(40,40)" />
+                            <ellipse cx="210" cy="170" rx="38" ry="24" fill="#5c8dee" opacity="0.5"
+                                transform="rotate(-20,210,170)" />
+                            <ellipse cx="270" cy="220" rx="30" ry="20" fill="#5c8dee" opacity="0.4"
+                                transform="rotate(15,270,220)" />
+                            <ellipse cx="195" cy="220" rx="22" ry="14" fill="#5c8dee" opacity="0.35" />
+                            <ellipse cx="240" cy="195" rx="128" ry="22" fill="rgba(255,255,255,0.07)" />
+                            <path d="M 75 195 A 165 40 0 0 0 405 195" fill="none" stroke="#4361ee" stroke-width="2"
+                                stroke-opacity="0.3" stroke-dasharray="8 6" />
+                            <circle cx="48" cy="55" r="2.5" fill="white" opacity="0.8" filter="url(#glow)" />
+                            <circle cx="420" cy="40" r="2" fill="white" opacity="0.7" filter="url(#glow)" />
+                            <circle cx="30" cy="300" r="1.8" fill="white" opacity="0.6" />
+                            <circle cx="455" cy="260" r="2.2" fill="white" opacity="0.75" filter="url(#glow)" />
+                            <circle cx="80" cy="370" r="1.5" fill="white" opacity="0.55" />
+                            <circle cx="400" cy="380" r="2" fill="white" opacity="0.65" />
+                            <circle cx="130" cy="30" r="1.5" fill="white" opacity="0.5" />
+                            <circle cx="360" cy="80" r="1.8" fill="white" opacity="0.6" />
+                            <circle cx="50" cy="150" r="1.2" fill="white" opacity="0.45" />
+                            <circle cx="440" cy="150" r="1.5" fill="white" opacity="0.55" />
+                            <circle cx="68" cy="80" r="28" fill="url(#moonGrad)" />
+                            <circle cx="68" cy="80" r="28" fill="rgba(0,0,0,0.1)" transform="translate(10,10)"
+                                clip-path="none" />
+                            <circle cx="62" cy="74" r="5" fill="rgba(0,0,0,0.1)" />
+                            <circle cx="78" cy="88" r="3.5" fill="rgba(0,0,0,0.08)" />
+                            <circle cx="408" cy="72" r="22" fill="url(#smallPlanet)" />
+                            <circle cx="400" cy="66" r="4" fill="rgba(0,0,0,0.08)" />
+                            <g transform="translate(175, 230)">
+                                <path d="M0,0 Q30,-8 65,0 L65,45 Q30,37 0,45 Z" fill="white" stroke="#dde"
+                                    stroke-width="1" />
+                                <path d="M65,0 Q100,-8 130,0 L130,45 Q100,37 65,45 Z" fill="#f0f4ff" stroke="#dde"
+                                    stroke-width="1" />
+                                <rect x="62" y="-2" width="6" height="49" fill="url(#bookGrad)" rx="2" />
+                                <line x1="10" y1="10" x2="55" y2="6" stroke="#c0c8e0" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="18" x2="55" y2="14" stroke="#c0c8e0" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="26" x2="55" y2="22" stroke="#c0c8e0" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <line x1="10" y1="34" x2="45" y2="30" stroke="#c0c8e0" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                                <text x="76" y="20" font-family="Fredoka One,cursive" font-size="14" fill="#4361ee"
+                                    font-weight="700">A</text>
+                                <text x="94" y="20" font-family="Fredoka One,cursive" font-size="14" fill="#ff7e5f"
+                                    font-weight="700">B</text>
+                                <text x="112" y="20" font-family="Fredoka One,cursive" font-size="14" fill="#4ecdc4"
+                                    font-weight="700">C</text>
+                                <text x="80" y="38" font-family="sans-serif" font-size="10" fill="#ffd166">★★★</text>
+                            </g>
+                            <g class="hero-rocket-anim" filter="url(#glow)">
+                                <g transform="translate(330, 95) rotate(-40)">
+                                    <ellipse cx="0" cy="52" rx="9" ry="16" fill="#ffd166" opacity="0.9" />
+                                    <ellipse cx="0" cy="56" rx="6" ry="10" fill="#ff7e5f" />
+                                    <rect x="-12" y="10" width="24" height="40" rx="4" fill="url(#rocketBody)" />
+                                    <path d="M-12,10 Q0,-10 12,10 Z" fill="#4361ee" />
+                                    <circle cx="0" cy="22" r="7" fill="#4895ef" />
+                                    <circle cx="0" cy="22" r="5" fill="#1c2a6e" />
+                                    <circle cx="-2" cy="20" r="1.5" fill="rgba(255,255,255,0.6)" />
+                                    <path d="M-12,42 L-22,58 L-12,50 Z" fill="#ff7e5f" />
+                                    <path d="M12,42 L22,58 L12,50 Z" fill="#ff7e5f" />
+                                    <circle cx="-4" cy="64" r="2.5" fill="#ffd166" opacity="0.7" />
+                                    <circle cx="4" cy="68" r="2" fill="#ff7e5f" opacity="0.6" />
+                                    <circle cx="0" cy="72" r="1.5" fill="#ffd166" opacity="0.4" />
+                                </g>
+                            </g>
+                            <g class="hero-bubble-anim" transform="translate(60, 200)">
+                                <rect x="0" y="0" width="88" height="38" rx="12" fill="white" opacity="0.95" />
+                                <polygon points="20,38 10,52 34,38" fill="white" opacity="0.95" />
+                                <text x="12" y="14" font-family="Poppins,sans-serif" font-size="8" fill="#4361ee"
+                                    font-weight="600">Hello! 👋</text>
+                                <text x="12" y="28" font-family="Poppins,sans-serif" font-size="7.5" fill="#666">Let's
+                                    explore!</text>
+                            </g>
+                            <g class="hero-xp-anim" transform="translate(330, 310)">
+                                <rect x="0" y="0" width="100" height="36" rx="18" fill="#4361ee" />
+                                <text x="12" y="23" font-family="Fredoka One,cursive" font-size="13" fill="#ffd166">⚡
+                                    +250 XP</text>
+                            </g>
+                            <line x1="370" y1="130" x2="440" y2="100" stroke="white" stroke-width="1.5"
+                                stroke-opacity="0.5" stroke-linecap="round" />
+                            <circle cx="440" cy="100" r="2" fill="white" opacity="0.8" filter="url(#glow)" />
+                            <g transform="translate(148, 390)">
+                                <circle cx="0" cy="0" r="8" fill="#ff6b6b" />
+                                <circle cx="46" cy="0" r="8" fill="#4ecdc4" />
+                                <circle cx="92" cy="0" r="8" fill="#ffd166" />
+                                <circle cx="138" cy="0" r="8" fill="#9d4edd" />
+                                <circle cx="184" cy="0" r="8" fill="#1a936f" />
+                                <line x1="8" y1="0" x2="38" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="2"
+                                    stroke-dasharray="4 3" />
+                                <line x1="54" y1="0" x2="84" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="2"
+                                    stroke-dasharray="4 3" />
+                                <line x1="100" y1="0" x2="130" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="2"
+                                    stroke-dasharray="4 3" />
+                                <line x1="146" y1="0" x2="176" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="2"
+                                    stroke-dasharray="4 3" />
+                                <text x="-4" y="20" font-family="Poppins,sans-serif" font-size="7"
+                                    fill="rgba(255,255,255,0.7)" text-anchor="middle">G7</text>
+                                <text x="46" y="20" font-family="Poppins,sans-serif" font-size="7"
+                                    fill="rgba(255,255,255,0.7)" text-anchor="middle">G8</text>
+                                <text x="92" y="20" font-family="Poppins,sans-serif" font-size="7"
+                                    fill="rgba(255,255,255,0.7)" text-anchor="middle">G9</text>
+                                <text x="138" y="20" font-family="Poppins,sans-serif" font-size="7"
+                                    fill="rgba(255,255,255,0.7)" text-anchor="middle">G10</text>
+                                <text x="184" y="20" font-family="Poppins,sans-serif" font-size="7"
+                                    fill="rgba(255,255,255,0.7)" text-anchor="middle">G11</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="floating-planet"></div>
+                    <div class="floating-moon"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (original) -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Learniverse?</h2>
+                <p>We make English learning engaging, interactive, and most importantly - fun!</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Grade-Based Learning</h3>
+                    <p>Choose your grade level and learn English content specifically designed for your academic year
+                        and skill level.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Interactive Experience</h3>
+                    <p>Launch into learning with our engaging rocket animations and space-themed interface that makes
+                        studying exciting.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your improvement with our progress tracking system that highlights your strengths and
+                        areas to focus on.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grades Section (original) -->
+    <section class="section" id="grades">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Grade</h2>
+                <p>Select your grade level to begin your English learning adventure</p>
+            </div>
+        </div>
+        <div class="grades">
+            <!-- Grade 7 -->
+            <div class="grade-item grade-7">
+                <div class="rocket-container">
+                    <div class="moon">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                        <div class="crater crater-4"></div>
+                        <div class="crater crater-5"></div>
+                        <div class="shadow"></div>
+                        <div class="eye eye-l"></div>
+                        <div class="eye eye-r"></div>
+                        <div class="mouth"></div>
+                        <div class="blush blush-1"></div>
+                        <div class="blush blush-2"></div>
+                    </div>
+                    <div class="orbit" id="orbit-7">
+                        <div class="rocket" id="rocket-7"><img src="rocket.png" alt="Rocket"></div>
+                    </div>
+                </div>
+                <h2 class="grade-title">Grade 7</h2>
+                <p class="grade-desc">Begin your space adventure with basic vocabulary and simple sentence structures.
+                </p>
+                <button class="select-btn" data-grade="7" data-link="grade7.html">Launch Learning</button>
+            </div>
+            <!-- Grade 8 -->
+            <div class="grade-item grade-8">
+                <div class="rocket-container">
+                    <div class="moon">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                        <div class="crater crater-4"></div>
+                        <div class="crater crater-5"></div>
+                        <div class="shadow"></div>
+                        <div class="eye eye-l"></div>
+                        <div class="eye eye-r"></div>
+                        <div class="mouth"></div>
+                        <div class="blush blush-1"></div>
+                        <div class="blush blush-2"></div>
+                    </div>
+                    <div class="orbit">
+                        <div class="rocket" id="rocket-8"><img src="rocket.png" alt="Rocket"></div>
+                    </div>
+                </div>
+                <h2 class="grade-title">Grade 8</h2>
+                <p class="grade-desc">Expand your language skills with more complex sentences and vocabulary.</p>
+                <button class="select-btn" data-grade="8" data-link="grade8.html">Launch Learning</button>
+            </div>
+            <!-- Grade 9 -->
+            <div class="grade-item grade-9">
+                <div class="rocket-container">
+                    <div class="moon">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                        <div class="crater crater-4"></div>
+                        <div class="crater crater-5"></div>
+                        <div class="shadow"></div>
+                        <div class="eye eye-l"></div>
+                        <div class="eye eye-r"></div>
+                        <div class="mouth"></div>
+                        <div class="blush blush-1"></div>
+                        <div class="blush blush-2"></div>
+                    </div>
+                    <div class="orbit">
+                        <div class="rocket" id="rocket-9"><img src="rocket.png" alt="Rocket"></div>
+                    </div>
+                </div>
+                <h2 class="grade-title">Grade 9</h2>
+                <p class="grade-desc">Master grammar fundamentals and begin reading comprehension exercises.</p>
+                <button class="select-btn" data-grade="9" data-link="grade9.html">Launch Learning</button>
+            </div>
+            <!-- Grade 10 -->
+            <div class="grade-item grade-10">
+                <div class="rocket-container">
+                    <div class="moon">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                        <div class="crater crater-4"></div>
+                        <div class="crater crater-5"></div>
+                        <div class="shadow"></div>
+                        <div class="eye eye-l"></div>
+                        <div class="eye eye-r"></div>
+                        <div class="mouth"></div>
+                        <div class="blush blush-1"></div>
+                        <div class="blush blush-2"></div>
+                    </div>
+                    <div class="orbit">
+                        <div class="rocket" id="rocket-10"><img src="rocket.png" alt="Rocket"></div>
+                    </div>
+                </div>
+                <h2 class="grade-title">Grade 10</h2>
+                <p class="grade-desc">Develop advanced reading skills and begin writing short paragraphs.</p>
+                <button class="select-btn" data-grade="10" data-link="grade10.html">Launch Learning</button>
+            </div>
+            <!-- Grade 11 -->
+            <div class="grade-item grade-11">
+                <div class="rocket-container">
+                    <div class="moon">
+                        <div class="crater crater-1"></div>
+                        <div class="crater crater-2"></div>
+                        <div class="crater crater-3"></div>
+                        <div class="crater crater-4"></div>
+                        <div class="crater crater-5"></div>
+                        <div class="shadow"></div>
+                        <div class="eye eye-l"></div>
+                        <div class="eye eye-r"></div>
+                        <div class="mouth"></div>
+                        <div class="blush blush-1"></div>
+                        <div class="blush blush-2"></div>
+                    </div>
+                    <div class="orbit">
+                        <div class="rocket" id="rocket-11"><img src="rocket.png" alt="Rocket"></div>
+                    </div>
+                </div>
+                <h2 class="grade-title">Grade 11</h2>
+                <p class="grade-desc">Enhance your writing skills and explore more complex grammatical structures.</p>
+                <button class="select-btn" data-grade="11" data-link="grade11.html">Launch Learning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Students Say</h2>
+                <p>Hear from students who improved their English with Learniverse</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Learniverse made grammar fun for me! The games are so engaging that I
+                        don't even realize I'm learning. My English grades have improved by two levels since I started
+                        using it.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="https://randomuser.me/api/portraits/women/32.jpg"
+                                alt="Sarah Johnson"></div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>8th Grade Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">I used to hate English class, but now I look forward to practicing on
+                        Learniverse. The word games are my favorite - they've helped me learn so many new words without
+                        memorizing!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="https://randomuser.me/api/portraits/men/45.jpg"
+                                alt="Michael Chen"></div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>7th Grade Student</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">As a teacher, I recommend Learniverse to all my students. The quizzes
+                        perfectly complement our curriculum, and I've seen remarkable improvements in my students'
+                        grammar skills.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg"
+                                alt="Ms. Rodriguez"></div>
+                        <div class="author-info">
+                            <h4>Ms. Rodriguez</h4>
+                            <p>English Teacher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your English Adventure?</h2>
+                <p>Join thousands of students who are learning English the fun way with Learniverse.</p>
+                <div class="hero-btns">
+                    <a href="#grades" class="btn btn-accent">Play Games</a>
+                    <a href="#quizzes" class="btn btn-outline">Take Quizzes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Learniverse</h3>
+                    <p>Making English learning fun, interactive, and effective for students of all levels.</p>
+                    <div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i
+                                class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a
+                            href="#"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#grades">Games</a></li>
+                        <li><a href="#quizzes">Quizzes</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:hello@learniverse.com">hello@learniverse.com</a></li>
+                        <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                        <li>123 Learning St, Education City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Learniverse. All rights reserved || By SPS Technological Development Department Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const posX = Math.random() * 100, posY = Math.random() * 100, size = Math.random() * 3 + 1, duration = Math.random() * 5 + 3, delay = Math.random() * 5;
+                star.style.cssText = `left:${posX}%;top:${posY}%;width:${size}px;height:${size}px;--duration:${duration}s;--delay:${delay}s;`;
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Typing word effect
+        const typingWords = ['Fun', 'Easy', 'Epic', 'Fast', 'Joyful'];
+        let twIdx = 0, twChar = 0, twDeleting = false;
+        const twEl = document.getElementById('typingWord');
+        function typeWord() {
+            if (!twEl) return;
+            const word = typingWords[twIdx];
+            if (!twDeleting) {
+                twEl.textContent = word.slice(0, ++twChar);
+                if (twChar === word.length) { twDeleting = true; setTimeout(typeWord, 1800); return; }
+                setTimeout(typeWord, 110);
+            } else {
+                twEl.textContent = word.slice(0, --twChar);
+                if (twChar === 0) { twDeleting = false; twIdx = (twIdx + 1) % typingWords.length; setTimeout(typeWord, 350); return; }
+                setTimeout(typeWord, 65);
+            }
+        }
+        setTimeout(typeWord, 1200);
+
+        // Animated counters for hero stats
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || (target >= 1000 ? '+' : target === 5 ? '' : '+');
+            const duration = 1800;
+            const step = target / (duration / 16);
+            let cur = 0;
+            const t = setInterval(() => {
+                cur = Math.min(cur + step, target);
+                el.textContent = Math.floor(cur) + suffix;
+                if (cur >= target) clearInterval(t);
+            }, 16);
+        }
+        const heroSection = document.getElementById('home');
+        const counterEls = document.querySelectorAll('.hero-stat-num[data-target]');
+        let countersDone = false;
+        const counterObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting && !countersDone) { countersDone = true; counterEls.forEach(el => animateCounter(el)); counterObs.disconnect(); } });
+        }, { threshold: 0.3 });
+        if (heroSection) counterObs.observe(heroSection);
+
+        // Space cursor
+        const cursor = document.getElementById('spaceCursor');
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2, currentX = mouseX, currentY = mouseY;
+        document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursor.classList.add('active'); });
+        function animate() { currentX += (mouseX - currentX) * 0.2; currentY += (mouseY - currentY) * 0.2; cursor.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`; requestAnimationFrame(animate); }
+        animate();
+        let hideTimeout;
+        document.addEventListener('mousemove', () => { cursor.classList.add('active'); clearTimeout(hideTimeout); hideTimeout = setTimeout(() => cursor.classList.remove('active'), 2000); });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn'), navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => { navLinks.classList.toggle('active'); mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; });
+        document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('active'); mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>'; }); });
+
+        // Dark mode
+        const darkModeToggle = document.getElementById('darkModeToggle'), prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        function initDarkMode() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true' || (localStorage.getItem('darkMode') === null && prefersDarkScheme.matches);
+            if (isDarkMode) { document.body.classList.add('dark-mode'); darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>'; document.querySelector('.logo i').className = 'fas fa-rocket'; }
+            else { document.body.classList.remove('dark-mode'); darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>'; document.querySelector('.logo i').className = 'fas fa-globe-americas'; }
+        }
+        darkModeToggle.addEventListener('click', () => { const isDarkMode = !document.body.classList.contains('dark-mode'); document.body.classList.toggle('dark-mode', isDarkMode); localStorage.setItem('darkMode', isDarkMode); darkModeToggle.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; const logoIcon = document.querySelector('.logo i'); if (logoIcon) logoIcon.className = isDarkMode ? 'fas fa-rocket' : 'fas fa-globe-americas'; });
+        initDarkMode();
+
+        // Header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { window.scrollY > 50 ? header.classList.add('header-scrolled') : header.classList.remove('header-scrolled'); });
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { window.scrollY > 300 ? backToTop.classList.add('active') : backToTop.classList.remove('active'); });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function (e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }); });
+
+        // Rocket launch (original)
+        document.querySelectorAll('.select-btn').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+                const grade = this.getAttribute('data-grade'), link = this.getAttribute('data-link');
+                const rocket = document.getElementById(`rocket-${grade}`), orbit = rocket.closest('.orbit'), rocketContainer = rocket.closest('.rocket-container');
+                if (rocket.classList.contains('launch') || rocket.classList.contains('rumble')) return;
+                const style = window.getComputedStyle(orbit);
+                const matrix = new DOMMatrixReadOnly(style.transform);
+                let currentAngle = Math.atan2(matrix.b, matrix.a) * (180 / Math.PI);
+                currentAngle = currentAngle < 0 ? currentAngle + 360 : currentAngle;
+                let targetAngle = 45;
+                let clockwiseDistance = currentAngle <= targetAngle ? targetAngle - currentAngle : 360 - currentAngle + targetAngle;
+                const spinDuration = (clockwiseDistance / 360) * 2;
+                orbit.style.animation = 'none';
+                orbit.style.setProperty("--start-angle", currentAngle + "deg");
+                orbit.style.setProperty("--end-angle", currentAngle + clockwiseDistance + "deg");
+                orbit.style.animation = `spinFast ${spinDuration}s linear forwards`;
+                const createTrail = () => { const trail = document.createElement('div'); trail.classList.add('trail'); const rect = rocket.getBoundingClientRect(); trail.style.cssText = `position:fixed;left:${rect.left + rect.width / 2}px;top:${rect.bottom}px;width:6px;height:6px;background:#ff7e5f;border-radius:50%;filter:blur(2px);z-index:999;pointer-events:none;`; document.body.appendChild(trail); setTimeout(() => trail.remove(), 800); };
+                const trailInterval = setInterval(createTrail, 100);
+                setTimeout(() => {
+                    clearInterval(trailInterval);
+                    orbit.style.animation = "none";
+                    orbit.style.transform = `rotate(${targetAngle}deg)`;
+                    rocket.classList.add("rumble");
+                    const rumbleTrailInterval = setInterval(createTrail, 100);
+                    setTimeout(() => {
+                        rocket.classList.remove("rumble");
+                        rocket.classList.add("launch");
+                        clearInterval(rumbleTrailInterval);
+                        document.body.classList.add("shake-screen");
+                        const launchTrailInterval = setInterval(createTrail, 50);
+                        setTimeout(() => {
+                            document.body.classList.remove("shake-screen");
+                            document.body.classList.add("fade-out");
+                            clearInterval(launchTrailInterval);
+                            setTimeout(() => { rocket.classList.remove("launch"); orbit.style.animation = "spin 10s linear infinite"; window.location.href = link; }, 1000);
+                        }, 1500);
+                    }, 1000);
+                }, spinDuration * 1000);
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('animate'); observer.unobserve(entry.target); } }); }, observerOptions);
+        document.querySelectorAll('.feature-card, .testimonial-card, .grade-item').forEach(card => { observer.observe(card); card.classList.add('animate-on-scroll'); });
+        document.addEventListener('DOMContentLoaded', () => { const logoIcon = document.querySelector('.logo i'); if (document.body.classList.contains('dark-mode')) logoIcon.className = 'fas fa-rocket'; else logoIcon.className = 'fas fa-globe-americas'; });
+    </script>
+</body>
+
+</html>

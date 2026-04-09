@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnerVerse – Emotions Zone</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #07060F;
+            --bg2: #0D0A1E;
+            --bg3: #120E24;
+            --s1: rgba(255, 255, 255, 0.042);
+            --s2: rgba(255, 255, 255, 0.075);
+            --s3: rgba(255, 255, 255, 0.11);
+            --b1: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.14);
+            --t1: #F0EBF9;
+            --t2: rgba(240, 235, 249, 0.58);
+            --t3: rgba(240, 235, 249, 0.30);
+            --a1: #B08CFF;
+            --a2: #5CE8C2;
+            --a3: #FF8FAB;
+            --a4: #7FCFFF;
+            --a5: #FFD580;
+            --g1: rgba(176, 140, 255, 0.22);
+            --g2: rgba(92, 232, 194, 0.18);
+            --r: 22px;
+            --rl: 34px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* NOISE */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 160px;
+        }
+
+        /* CANVAS BG */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.55
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 2.8rem;
+            background: rgba(7, 6, 15, 0.85);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--b1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.38rem;
+            color: var(--t1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-orb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--a1), var(--a2), var(--a3), var(--a1));
+            animation: spin 8s linear infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo span {
+            color: var(--a1)
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--t2);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.45rem 1rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            transition: all 0.2s;
+            background: none;
+            font-family: 'Cabinet Grotesk', sans-serif;
+        }
+
+        .back-btn:hover {
+            color: var(--t1);
+            border-color: var(--b2)
+        }
+
+        /* PAGE WRAPPER */
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2
+        }
+
+        /* ===================== SECTION 2: EMOTIONS ZONE ===================== */
+        #page-emo {
+            position: relative;
+            overflow: hidden
+        }
+
+        /* Dynamic sky background */
+        .emo-sky {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            transition: background 1.2s ease, opacity 0.8s ease;
+        }
+
+        .sky-default {
+            background: radial-gradient(ellipse 80% 70% at 50% 0%, rgba(176, 140, 255, 0.1) 0%, transparent 65%), var(--bg)
+        }
+
+        .sky-anxiety {
+            background: linear-gradient(180deg, #0a0d20 0%, #141830 40%, #0d1028 100%)
+        }
+
+        .sky-sadness {
+            background: linear-gradient(180deg, #070b14 0%, #0a0f1e 50%, #060910 100%)
+        }
+
+        .sky-anger {
+            background: linear-gradient(180deg, #180808 0%, #200a06 50%, #120404 100%)
+        }
+
+        .sky-happy {
+            background: linear-gradient(180deg, #050e10 0%, #071820 50%, #050c0a 100%)
+        }
+
+        /* Atmosphere canvas (clouds/rain/etc) */
+        #atm-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s
+        }
+
+        #atm-canvas.show {
+            opacity: 1
+        }
+
+        /* Emo hero */
+        .emo-hero {
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .emo-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 7vw, 4.8rem);
+            line-height: 1.08;
+            letter-spacing: -1px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .emo-hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--a3), var(--a1) 50%, var(--a4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .emo-hero p {
+            font-size: 1.05rem;
+            color: var(--t2);
+            max-width: 480px;
+            margin: 1rem auto 3rem;
+            font-weight: 300;
+            animation: fadeUp 0.8s 0.15s ease both;
+        }
+
+        .sd-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--s1);
+            border: 1px solid var(--b2);
+            padding: 0.45rem 1.3rem;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 1.8rem;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        /* Emotion orbs selector */
+        .emo-selector {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 780px;
+            margin: 0 auto;
+            animation: fadeUp 0.9s 0.2s ease both;
+        }
+
+        .emo-orb {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--b1);
+            transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.35s, border-color 0.3s;
+            position: relative;
+            backdrop-filter: blur(8px);
+            animation: emo-bob ease-in-out infinite;
+        }
+
+        .emo-orb:nth-child(1) {
+            animation-duration: 5s
+        }
+
+        .emo-orb:nth-child(2) {
+            animation-duration: 6s;
+            animation-delay: -1.5s
+        }
+
+        .emo-orb:nth-child(3) {
+            animation-duration: 4.5s;
+            animation-delay: -0.8s
+        }
+
+        .emo-orb:nth-child(4) {
+            animation-duration: 5.5s;
+            animation-delay: -2s
+        }
+
+        @keyframes emo-bob {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        .emo-orb:hover {
+            animation: none;
+            transform: scale(1.12) translateY(-8px)
+        }
+
+        .emo-orb.selected {
+            animation: none;
+            transform: scale(1.08)
+        }
+
+        .eo-anxiety {
+            background: radial-gradient(circle, rgba(90, 100, 200, 0.25), rgba(60, 70, 160, 0.15));
+            box-shadow: 0 8px 40px rgba(80, 90, 200, 0.25)
+        }
+
+        .eo-anxiety:hover,
+        .eo-anxiety.selected {
+            border-color: rgba(120, 140, 255, 0.6);
+            box-shadow: 0 16px 50px rgba(80, 90, 220, 0.4)
+        }
+
+        .eo-sadness {
+            background: radial-gradient(circle, rgba(80, 120, 180, 0.22), rgba(50, 80, 140, 0.14));
+            box-shadow: 0 8px 40px rgba(70, 100, 180, 0.2)
+        }
+
+        .eo-sadness:hover,
+        .eo-sadness.selected {
+            border-color: rgba(100, 140, 220, 0.6);
+            box-shadow: 0 16px 50px rgba(70, 110, 200, 0.35)
+        }
+
+        .eo-anger {
+            background: radial-gradient(circle, rgba(220, 80, 60, 0.22), rgba(180, 50, 30, 0.15));
+            box-shadow: 0 8px 40px rgba(200, 70, 50, 0.2)
+        }
+
+        .eo-anger:hover,
+        .eo-anger.selected {
+            border-color: rgba(255, 110, 80, 0.6);
+            box-shadow: 0 16px 50px rgba(220, 80, 60, 0.4)
+        }
+
+        .eo-happy {
+            background: radial-gradient(circle, rgba(80, 210, 160, 0.22), rgba(50, 170, 130, 0.15));
+            box-shadow: 0 8px 40px rgba(70, 200, 150, 0.2)
+        }
+
+        .eo-happy:hover,
+        .eo-happy.selected {
+            border-color: rgba(92, 232, 194, 0.6);
+            box-shadow: 0 16px 50px rgba(80, 220, 170, 0.4)
+        }
+
+        .emo-orb-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.4rem
+        }
+
+        .emo-orb-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--t2);
+        }
+
+        /* EMO WORLD (shown when emotion selected) */
+        .emo-world {
+            max-width: 860px;
+            margin: 2.5rem auto 0;
+            display: none;
+            animation: fadeUp 0.6s ease both;
+            position: relative;
+            z-index: 3;
+            padding: 0 1.5rem 5rem;
+        }
+
+        .emo-world.active {
+            display: block
+        }
+
+        .world-banner {
+            border-radius: var(--rl);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wb-anxiety {
+            background: linear-gradient(135deg, rgba(80, 90, 200, 0.15), rgba(50, 60, 160, 0.08));
+            border: 1px solid rgba(100, 110, 230, 0.2)
+        }
+
+        .wb-sadness {
+            background: linear-gradient(135deg, rgba(60, 100, 170, 0.15), rgba(40, 70, 130, 0.08));
+            border: 1px solid rgba(80, 120, 200, 0.2)
+        }
+
+        .wb-anger {
+            background: linear-gradient(135deg, rgba(200, 70, 50, 0.15), rgba(160, 40, 20, 0.08));
+            border: 1px solid rgba(220, 90, 60, 0.2)
+        }
+
+        .wb-happy {
+            background: linear-gradient(135deg, rgba(60, 200, 150, 0.15), rgba(40, 160, 120, 0.08));
+            border: 1px solid rgba(92, 232, 194, 0.2)
+        }
+
+        .wb-emoji {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 0.8rem
+        }
+
+        .wb-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--t1);
+            margin-bottom: 0.4rem;
+        }
+
+        .wb-desc {
+            font-size: 0.96rem;
+            color: var(--t2);
+            max-width: 480px;
+            margin: 0 auto
+        }
+
+        /* Scenario */
+        .scenario-section {
+            margin-bottom: 2rem
+        }
+
+        .scenario-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 1rem;
+        }
+
+        .scenario-box {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--r);
+            padding: 1.8rem;
+            backdrop-filter: blur(12px);
+            margin-bottom: 1.4rem;
+        }
+
+        .scenario-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--t1);
+            line-height: 1.55;
+            margin-bottom: 1.4rem;
+        }
+
+        .scenario-choices {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem
+        }
+
+        .sc-choice {
+            background: var(--s2);
+            border: 1.5px solid var(--b1);
+            border-radius: 12px;
+            padding: 0.95rem 1.4rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--t2);
+            transition: all 0.25s;
+            text-align: left;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+
+        .sc-choice:hover {
+            border-color: var(--a1);
+            color: var(--t1);
+            background: rgba(176, 140, 255, 0.08)
+        }
+
+        .sc-choice.good {
+            border-color: var(--a2) !important;
+            background: rgba(92, 232, 194, 0.08) !important;
+            color: var(--t1) !important
+        }
+
+        .sc-choice.okay {
+            border-color: var(--a5) !important;
+            background: rgba(255, 213, 128, 0.06) !important;
+            color: var(--t1) !important
+        }
+
+        .sc-choice.hard {
+            border-color: var(--a3) !important;
+            background: rgba(255, 143, 171, 0.06) !important;
+            color: var(--t1) !important
+        }
+
+        .sc-icon {
+            flex-shrink: 0;
+            font-size: 1.1rem
+        }
+
+        .sc-feedback {
+            margin-top: 1.2rem;
+            padding: 1rem 1.4rem;
+            background: var(--s2);
+            border-left: 3px solid var(--a2);
+            border-radius: 0 12px 12px 0;
+            font-size: 0.88rem;
+            color: var(--t1);
+            line-height: 1.65;
+            display: none;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        .sc-feedback.show {
+            display: block
+        }
+
+        /* Coping tools */
+        .coping-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--t1);
+            margin-bottom: 1.5rem;
+        }
+
+        .coping-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem
+        }
+
+        .cope-step {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 16px;
+            padding: 1.3rem 1.6rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transform: translateX(-12px);
+            transition: all 0.5s ease;
+        }
+
+        .cope-step.vis {
+            opacity: 1;
+            transform: translateX(0)
+        }
+
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .sn-anxiety {
+            background: linear-gradient(135deg, #5a64c8, #7a84e8)
+        }
+
+        .sn-sadness {
+            background: linear-gradient(135deg, #4078b4, #5a98d4)
+        }
+
+        .sn-anger {
+            background: linear-gradient(135deg, #c84030, #e86050)
+        }
+
+        .sn-happy {
+            background: linear-gradient(135deg, #3cc890, #5ce8b0)
+        }
+
+        .step-text strong {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--t1);
+            display: block;
+            margin-bottom: 0.2rem
+        }
+
+        .step-text span {
+            font-size: 0.83rem;
+            color: var(--t2);
+            line-height: 1.55
+        }
+
+        .particles-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1
+        }
+
+        .fp {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0)
+            }
+
+            20% {
+                opacity: 0.7
+            }
+
+            80% {
+                opacity: 0.4
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-90vh) scale(1.5)
+            }
+        }
+
+        /* ─── WHY AM I FEELING THIS ─── */
+        .why-section {
+            max-width: 860px;
+            margin: 0 auto 2.5rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .why-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .why-header-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(176, 140, 255, 0.25), rgba(92, 232, 194, 0.15));
+            border: 1px solid rgba(176, 140, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .why-header-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--t1);
+        }
+
+        .why-header-text p {
+            font-size: 0.78rem;
+            color: var(--t3);
+            letter-spacing: 0.5px;
+        }
+
+        .why-triggers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.7rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .trigger-chip {
+            background: var(--s1);
+            border: 1.5px solid var(--b1);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            font-size: 0.83rem;
+            color: var(--t2);
+            transition: all 0.22s;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            user-select: none;
+        }
+
+        .trigger-chip:hover {
+            border-color: var(--a1);
+            color: var(--t1);
+            background: rgba(176, 140, 255, 0.07);
+        }
+
+        .trigger-chip.active {
+            border-color: var(--a1);
+            background: rgba(176, 140, 255, 0.12);
+            color: var(--t1);
+        }
+
+        .trigger-chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--a1);
+            opacity: 0;
+            transition: opacity 0.2s;
+            flex-shrink: 0;
+        }
+
+        .trigger-chip.active .trigger-chip-dot {
+            opacity: 1;
+        }
+
+        .why-analyze-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, rgba(176, 140, 255, 0.2), rgba(92, 232, 194, 0.12));
+            border: 1.5px solid rgba(176, 140, 255, 0.35);
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--a1);
+            cursor: pointer;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            transition: all 0.25s;
+            margin-bottom: 1.2rem;
+        }
+
+        .why-analyze-btn:hover {
+            background: linear-gradient(135deg, rgba(176, 140, 255, 0.3), rgba(92, 232, 194, 0.2));
+            border-color: var(--a1);
+            transform: translateY(-1px);
+        }
+
+        .why-analyze-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .why-result {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--r);
+            padding: 1.6rem;
+            backdrop-filter: blur(12px);
+            display: none;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .why-result.show {
+            display: block;
+        }
+
+        .why-result-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a2);
+            margin-bottom: 0.9rem;
+        }
+
+        .why-result-content {
+            font-size: 0.92rem;
+            color: var(--t1);
+            line-height: 1.75;
+        }
+
+        .why-result-content .insight-block {
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 2px solid rgba(176, 140, 255, 0.3);
+        }
+
+        .why-result-content .insight-block strong {
+            display: block;
+            color: var(--a1);
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .why-loading {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 1rem;
+            color: var(--t2);
+            font-size: 0.88rem;
+        }
+
+        .why-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .why-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--a1);
+            animation: dotPulse 1.2s ease-in-out infinite;
+        }
+
+        .why-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .why-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            80%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ─── EMOTION STORY BUILDER ─── */
+        .story-section {
+            max-width: 860px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .story-card {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .story-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .story-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(255, 213, 128, 0.2), rgba(255, 143, 171, 0.12));
+            border: 1px solid rgba(255, 213, 128, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .story-card-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--t1);
+        }
+
+        .story-card-header p {
+            font-size: 0.78rem;
+            color: var(--t3);
+        }
+
+        .story-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .story-step-row {
+            display: grid;
+            grid-template-columns: 26px 1fr;
+            gap: 0.8rem;
+            align-items: start;
+        }
+
+        .story-step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--a5);
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        .story-step-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: 0.4rem;
+        }
+
+        .story-input,
+        .story-select {
+            width: 100%;
+            background: var(--s2);
+            border: 1.5px solid var(--b1);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.88rem;
+            color: var(--t1);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .story-input:focus,
+        .story-select:focus {
+            border-color: var(--a5);
+        }
+
+        .story-input::placeholder {
+            color: var(--t3);
+        }
+
+        .story-select option {
+            background: #0D0A1E;
+            color: var(--t1);
+        }
+
+        .story-build-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, rgba(255, 213, 128, 0.18), rgba(255, 143, 171, 0.1));
+            border: 1.5px solid rgba(255, 213, 128, 0.35);
+            border-radius: 12px;
+            padding: 0.8rem 1.6rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--a5);
+            cursor: pointer;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            transition: all 0.25s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .story-build-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 213, 128, 0.28), rgba(255, 143, 171, 0.18));
+            border-color: var(--a5);
+            transform: translateY(-1px);
+        }
+
+        .story-build-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .story-result {
+            margin-top: 1.4rem;
+            background: linear-gradient(135deg, rgba(255, 213, 128, 0.06), rgba(255, 143, 171, 0.04));
+            border: 1px solid rgba(255, 213, 128, 0.18);
+            border-radius: var(--r);
+            padding: 1.6rem;
+            display: none;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .story-result.show {
+            display: block;
+        }
+
+        .story-result-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a5);
+            margin-bottom: 0.9rem;
+        }
+
+        .story-narrative {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.08rem;
+            font-style: italic;
+            color: var(--t1);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .story-insight {
+            font-size: 0.88rem;
+            color: var(--t2);
+            line-height: 1.7;
+            padding: 1rem;
+            background: var(--s1);
+            border-radius: 10px;
+            border-left: 3px solid var(--a5);
+        }
+
+        .story-insight strong {
+            color: var(--a5);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* SCROLL FADE */
+        .rv {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease
+        }
+
+        .rv.vis {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:720px) {
+            nav {
+                padding: 0.8rem 1.2rem
+            }
+
+            .emo-orb {
+                width: 100px;
+                height: 100px
+            }
+
+            .emo-orb-icon {
+                font-size: 2rem
+            }
+        }
+
+        @media(max-width:480px) {
+            .emo-selector {
+                gap: 0.8rem
+            }
+
+            .emo-orb {
+                width: 88px;
+                height: 88px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="atm-canvas"></canvas>
+    <div class="emo-sky sky-default" id="emoSky"></div>
+
+    <nav>
+        <a class="logo" href="innerverse.html">
+            <div class="logo-orb"></div>
+            Inner<span>Verse</span>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()" style="background:none;border:none;color:var(--t1);cursor:pointer;font-weight:bold;margin-right:1rem;">🌐 AR</button>
+            <a class="back-btn" href="innerverse.html">← Back to Explore</a>
+        </div>
+    </nav>
+
+    <!-- ===================== PAGE: EMOTIONS ZONE ===================== -->
+    <div class="page" id="page-emo">
+
+        <div class="particles-overlay" id="emoParticles"></div>
+
+        <div class="emo-hero">
+            <div class="sd-badge" style="color:var(--a3)">🌈 Emotions Zone</div>
+            <h1>Enter Your<br><em>Emotional World</em></h1>
+            <p>Every feeling is a world of its own. Choose an emotion and step inside — with tools to understand and
+                gently guide your way through.</p>
+        </div>
+
+        <!-- Emotion orbs -->
+        <div class="emo-selector rv">
+            <div class="emo-orb eo-anxiety" onclick="enterEmo('anxiety')">
+                <span class="emo-orb-icon">⛈️</span>
+                <span class="emo-orb-label">Anxiety</span>
+            </div>
+            <div class="emo-orb eo-sadness" onclick="enterEmo('sadness')">
+                <span class="emo-orb-icon">🌧️</span>
+                <span class="emo-orb-label">Sadness</span>
+            </div>
+            <div class="emo-orb eo-anger" onclick="enterEmo('anger')">
+                <span class="emo-orb-icon">🔥</span>
+                <span class="emo-orb-label">Anger</span>
+            </div>
+            <div class="emo-orb eo-happy" onclick="enterEmo('happy')">
+                <span class="emo-orb-icon">🌟</span>
+                <span class="emo-orb-label">Happiness</span>
+            </div>
+        </div>
+
+        <!-- ═══ WHY AM I FEELING THIS? ═══ -->
+        <div class="why-section rv" id="whySection" style="margin-top:3rem;display:none">
+            <div class="why-header">
+                <div class="why-header-icon">🧠</div>
+                <div class="why-header-text">
+                    <h3>Why Am I Feeling This?</h3>
+                    <p>Select what's been going on — get a personalized insight</p>
+                </div>
+            </div>
+            <div class="why-triggers-grid" id="whyTriggers"></div>
+            <button class="why-analyze-btn" id="whyBtn" onclick="analyzeWhy()">
+                <span>✨</span> Understand My Emotion
+            </button>
+            <div class="why-result" id="whyResult">
+                <div class="why-result-label">💡 Your Personalized Insight</div>
+                <div class="why-result-content" id="whyResultContent"></div>
+            </div>
+        </div>
+
+        <!-- ═══ EMOTION STORY BUILDER ═══ -->
+        <div class="story-section rv" id="storySection" style="display:none">
+            <div class="story-card">
+                <div class="story-card-header">
+                    <div class="story-icon">🎮</div>
+                    <div>
+                        <h3>Emotion Story Builder</h3>
+                        <p>Build your scenario — connect thoughts to feelings</p>
+                    </div>
+                </div>
+                <div class="story-steps">
+                    <div class="story-step-row">
+                        <div class="story-step-num">1</div>
+                        <div>
+                            <div class="story-step-label">What happened?</div>
+                            <input class="story-input" id="storyWhat"
+                                placeholder="e.g. My friend cancelled our plans last minute…" maxlength="180" />
+                        </div>
+                    </div>
+                    <div class="story-step-row">
+                        <div class="story-step-num">2</div>
+                        <div>
+                            <div class="story-step-label">What thought did you have?</div>
+                            <input class="story-input" id="storyThought"
+                                placeholder="e.g. Maybe they don't value our friendship…" maxlength="180" />
+                        </div>
+                    </div>
+                    <div class="story-step-row">
+                        <div class="story-step-num">3</div>
+                        <div>
+                            <div class="story-step-label">How did your body react?</div>
+                            <select class="story-select" id="storyBody">
+                                <option value="">Choose a physical sensation…</option>
+                                <option value="tight chest">Tight chest</option>
+                                <option value="racing heart">Racing heart</option>
+                                <option value="heavy limbs">Heavy, slow feeling</option>
+                                <option value="heat in face">Heat / flush in face</option>
+                                <option value="stomach knot">Knot in stomach</option>
+                                <option value="tears">Eyes welling up</option>
+                                <option value="restlessness">Restless / fidgety</option>
+                                <option value="numb">Numb / disconnected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="story-step-row">
+                        <div class="story-step-num">4</div>
+                        <div>
+                            <div class="story-step-label">What did you want to do?</div>
+                            <input class="story-input" id="storyAction"
+                                placeholder="e.g. I wanted to cancel everything and stay home…" maxlength="180" />
+                        </div>
+                    </div>
+                </div>
+                <button class="story-build-btn" id="storyBtn" onclick="buildStory()">
+                    <span>🌱</span> Build My Emotion Story
+                </button>
+                <div class="story-result" id="storyResult">
+                    <div class="story-result-label">📖 Your Story</div>
+                    <div class="story-narrative" id="storyNarrative"></div>
+                    <div class="story-insight" id="storyInsight"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- World content (dynamically populated) -->
+        <div class="emo-world" id="emoWorld"></div>
+
+    </div><!-- end page-emo -->
+
+    <script>
+        /* ───── BG CANVAS ───── */
+        (function () {
+            const cv = document.getElementById('bg-canvas'), ctx = cv.getContext('2d');
+            let W, H, pts = [];
+            const c = ['rgba(176,140,255,', 'rgba(92,232,194,', 'rgba(255,143,171,', 'rgba(127,207,255,'];
+            function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight }
+            resize(); window.addEventListener('resize', resize);
+            function mk() {
+                return {
+                    x: Math.random() * W, y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.2, vy: -Math.random() * 0.3 - 0.06,
+                    r: Math.random() * 1.8 + 0.4, a: Math.random() * 0.4 + 0.07,
+                    c: c[Math.floor(Math.random() * c.length)]
+                }
+            }
+            for (let i = 0; i < 80; i++)pts.push(mk());
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                pts.forEach(p => {
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.c + p.a + ')'; ctx.fill();
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y < -10 || p.x < -10 || p.x > W + 10) Object.assign(p, mk(), { y: H + 10, x: Math.random() * W });
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        /* ───── FLOATING THOUGHT PARTICLES ───── */
+        function makeParticles(containerId, count, colors) {
+            const c = document.getElementById(containerId);
+            if (!c) return;
+            c.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const d = document.createElement('div');
+                d.className = 'fp';
+                const sz = Math.random() * 7 + 3;
+                d.style.cssText = `width:${sz}px;height:${sz}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${Math.random() * 100}%;bottom:-10px;
+      animation-duration:${7 + Math.random() * 9}s;
+      animation-delay:${Math.random() * 9}s`;
+                c.appendChild(d);
+            }
+        }
+        makeParticles('emoParticles', 20, ['rgba(255,143,171,0.6)', 'rgba(176,140,255,0.5)', 'rgba(127,207,255,0.5)', 'rgba(92,232,194,0.5)']);
+
+        /* ───── SCROLL REVEAL ───── */
+        const ro = new IntersectionObserver(e => { e.forEach(x => { if (x.isIntersecting) x.target.classList.add('vis') }) }, { threshold: 0.1 });
+        document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+        /* ═══════════════════════════════════
+           EMOTIONS ZONE
+        ════════════════════════════════════ */
+        const EMO_DATA = {
+            anxiety: {
+                emoji: '⛈️', title: 'The Anxiety World', sky: 'sky-anxiety',
+                desc: "Anxiety is that stormy feeling when your thoughts race and your chest gets tight. It's your mind trying to protect you — and it makes sense.",
+                wb: 'wb-anxiety', snClass: 'sn-anxiety',
+                scenario: {
+                    p: "You have a big presentation tomorrow. Your stomach is in knots. You keep thinking 'What if I mess up?' and you can't stop replaying all the ways it could go wrong.",
+                    choices: [
+                        { icon: '🌬️', t: "Take slow breaths and remind yourself: I've prepared, and I can handle this.", type: 'good' },
+                        { icon: '📖', t: "Review your notes one more time — preparation builds confidence.", type: 'okay' },
+                        { icon: '😰', t: "Stay awake all night worrying and hope for the best.", type: 'hard' },
+                    ],
+                    feedback: "Taking deep breaths and affirming your preparation activates your calm nervous system. Remember: nervous energy and excitement feel the same — reframe it as readiness. 💙"
+                },
+                coping: [
+                    { title: "4-4-4 Breathing", text: "Breathe in for 4 counts · hold for 4 · breathe out for 4. Repeat 3 times. This signals your nervous system that you're safe." },
+                    { title: "Name It to Tame It", text: "Say out loud: 'I feel anxious right now.' Naming your emotion reduces its intensity. You're not the anxiety — you're the one noticing it." },
+                    { title: "5-4-3-2-1 Grounding", text: "Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. This anchors you in the present moment." },
+                    { title: "Write It Down", text: "Give your anxious thoughts a place to live on paper. Externalizing worries shrinks them and creates space between you and the fear." },
+                ]
+            },
+            sadness: {
+                emoji: '🌧️', title: 'The Sadness World', sky: 'sky-sadness',
+                desc: "Sadness is the rain of the soul. It doesn't mean something is wrong with you — it means something mattered. Allow it to move through, like weather.",
+                wb: 'wb-sadness', snClass: 'sn-sadness',
+                scenario: {
+                    p: "Your best friend got upset at you and hasn't replied to your messages. You feel a heavy ache in your chest and keep wondering if the friendship is broken.",
+                    choices: [
+                        { icon: '💌', t: "Give them a little time, then reach out with genuine care — 'I miss you, I'm here when you're ready.'", type: 'good' },
+                        { icon: '🤐', t: "Respect their space. Sometimes silence is just people processing their feelings.", type: 'okay' },
+                        { icon: '😞', t: "Assume the friendship is over and pull away completely.", type: 'hard' },
+                    ],
+                    feedback: "Reaching out with warmth after giving someone space shows both respect and care. Most friendship pauses aren't endings — they're breathers. Your love for them matters. 💙"
+                },
+                coping: [
+                    { title: "Let Yourself Feel It", text: "Sadness isn't weakness. Give yourself permission to cry or sit quietly. Suppressing emotions gives them more power — letting them flow releases them." },
+                    { title: "Move Your Body", text: "A slow walk, some stretching, or dancing alone in your room releases emotion stored in the body. Movement is emotional medicine." },
+                    { title: "Reach Out to Someone", text: "You don't have to carry this alone. Text someone: 'I'm having a hard day.' You don't need to explain everything — just connect." },
+                    { title: "Create Something", text: "Draw, write, paint, or make music from where you are right now. Creativity transforms emotion into something beautiful and lasting." },
+                ]
+            },
+            anger: {
+                emoji: '🔥', title: 'The Anger World', sky: 'sky-anger',
+                desc: "Anger is energy. It rises when something feels unfair or when a boundary is crossed. The feeling itself isn't the problem — it's a signal worth listening to.",
+                wb: 'wb-anger', snClass: 'sn-anger',
+                scenario: {
+                    p: "Someone took credit for your idea in class. Everyone congratulated them. You feel heat rise in your chest and you want to say something, but you're not sure how.",
+                    choices: [
+                        { icon: '💬', t: "Wait until you're calm, then speak to them privately: 'That idea was mine — I'd like to be acknowledged.'", type: 'good' },
+                        { icon: '✍️', t: "Document your ideas in writing from now on. Protect your work going forward.", type: 'okay' },
+                        { icon: '😤', t: "Snap at them in front of everyone out of frustration.", type: 'hard' },
+                    ],
+                    feedback: "Speaking up calmly after cooling down is one of the most powerful things you can do. Anger signals injustice — your voice is the right response, when used with intention. 🔥"
+                },
+                coping: [
+                    { title: "Move the Energy", text: "Anger is physical. Go for a run, do pushups, or shake your arms out. Physical movement is the fastest way to discharge anger safely." },
+                    { title: "The Cooling Breath", text: "Breathe in through your nose for 4 counts and out through your mouth slowly for 8 counts. Extended exhales activate your body's calming response." },
+                    { title: "Write Unsent", text: "Write a letter to whoever you're angry at — and don't send it. Get every feeling out on paper. Then decide what, if anything, you want to say in real life." },
+                    { title: "Find the Underneath", text: "Anger often protects a softer feeling — hurt, fear, or disappointment. Ask yourself: 'What am I really feeling beneath this anger?' That's where healing lives." },
+                ]
+            },
+            happy: {
+                emoji: '🌟', title: 'The Happiness World', sky: 'sky-happy',
+                desc: "Happiness is a warm, expansive feeling that life is good right now. It's worth savoring — and sharing. You deserve every bit of joy that finds you.",
+                wb: 'wb-happy', snClass: 'sn-happy',
+                scenario: {
+                    p: "You had an amazing day — things just worked out, you felt confident, and you're glowing. Your friend seems a little quiet and left out. What do you do?",
+                    choices: [
+                        { icon: '🌻', t: "Bring your friend into your joy — share what happened and ask how they're doing.", type: 'good' },
+                        { icon: '✨', t: "Let yourself enjoy the moment fully first, then check in on them later.", type: 'okay' },
+                        { icon: '😐', t: "Tone down your happiness so they don't feel bad.", type: 'hard' },
+                    ],
+                    feedback: "Sharing joy multiplies it — for you and for them. True happiness isn't dimmed by caring for others; it grows. And you checking in might be exactly what they need today. 🌟"
+                },
+                coping: [
+                    { title: "Savour the Moment", text: "Pause. Put your phone down. Close your eyes and really feel this happiness in your body. Savouring locks positive moments into your long-term memory." },
+                    { title: "Share It", text: "Happiness is contagious. Tell someone why you're happy. Text a friend, write it in your journal, or say it out loud. Sharing amplifies joy." },
+                    { title: "Write a Gratitude Note", text: "Right now, write 3 things you're grateful for. Gratitude during happiness builds an emotional foundation that helps you through harder days." },
+                    { title: "Do Something Kind", text: "Channel your happy energy into an act of kindness. Buy someone a coffee, compliment a stranger, or check in on someone you care about." },
+                ]
+            }
+        };
+
+        /* ATMOSPHERE CANVAS */
+        let atmCtx, atmW, atmH, atmMode = '', atmPts = [], atmRunning = false;
+        function initAtmCanvas() {
+            const cv = document.getElementById('atm-canvas');
+            atmCtx = cv.getContext('2d');
+            function resize() { atmW = cv.width = innerWidth; atmH = cv.height = innerHeight }
+            resize(); window.addEventListener('resize', resize);
+        }
+        initAtmCanvas();
+        function setAtm(mode) {
+            atmMode = mode; atmPts = [];
+            const cv = document.getElementById('atm-canvas');
+            if (mode === 'none') { cv.classList.remove('show'); return }
+            cv.classList.add('show');
+            if (mode === 'rain' || mode === 'storm') {
+                for (let i = 0; i < 80; i++)atmPts.push({ x: Math.random() * 2000, y: Math.random() * 800, v: 8 + Math.random() * 6, len: 18 + Math.random() * 12 });
+            } else if (mode === 'fire') {
+                for (let i = 0; i < 60; i++)atmPts.push({ x: Math.random() * 2000, y: 600 + Math.random() * 200, vx: (Math.random() - 0.5) * 1.2, vy: -2 - Math.random() * 3, life: Math.random(), r: 3 + Math.random() * 6 });
+            } else if (mode === 'lights') {
+                for (let i = 0; i < 50; i++)atmPts.push({ x: Math.random() * 2000, y: Math.random() * 800, vx: (Math.random() - 0.5) * 0.5, vy: -0.4 - Math.random() * 0.6, r: 3 + Math.random() * 5, a: Math.random(), c: ['rgba(92,232,194,', 'rgba(127,207,255,', 'rgba(255,213,128,', 'rgba(176,140,255,'][Math.floor(Math.random() * 4)] });
+            } else if (mode === 'clouds') {
+                for (let i = 0; i < 12; i++)atmPts.push({ x: Math.random() * 2000, y: 50 + Math.random() * 200, vx: 0.2 + Math.random() * 0.4, r: 80 + Math.random() * 100, a: 0.04 + Math.random() * 0.06 });
+            }
+            if (!atmRunning) { atmRunning = true; drawAtm() }
+        }
+        function drawAtm() {
+            if (!atmCtx || !atmMode || atmMode === 'none') { atmRunning = false; return }
+            atmCtx.clearRect(0, 0, atmW, atmH);
+            if (atmMode === 'storm' || atmMode === 'rain') {
+                atmCtx.save(); atmCtx.strokeStyle = 'rgba(160,180,255,0.22)'; atmCtx.lineWidth = 1;
+                atmPts.forEach(p => {
+                    atmCtx.beginPath(); atmCtx.moveTo(p.x, p.y); atmCtx.lineTo(p.x - 2, p.y + p.len); atmCtx.stroke();
+                    p.y += p.v; p.x -= 0.8; if (p.y > atmH + 20) { p.y = -20; p.x = Math.random() * atmW }
+                });
+                atmCtx.restore();
+                // lightning flash
+                if (atmMode === 'storm' && Math.random() < 0.003) {
+                    atmCtx.fillStyle = 'rgba(180,200,255,0.07)';
+                    atmCtx.fillRect(0, 0, atmW, atmH);
+                }
+            } else if (atmMode === 'fire') {
+                atmPts.forEach(p => {
+                    p.life += 0.025; if (p.life > 1) { p.life = 0; p.y = atmH + 10; p.x = Math.random() * atmW }
+                    const alpha = (1 - p.life) * 0.55;
+                    const g = atmCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * (1 - p.life * 0.5));
+                    g.addColorStop(0, `rgba(255,230,100,${alpha})`);
+                    g.addColorStop(0.5, `rgba(255,100,30,${alpha * 0.6})`);
+                    g.addColorStop(1, 'transparent');
+                    atmCtx.beginPath(); atmCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    atmCtx.fillStyle = g; atmCtx.fill();
+                    p.x += p.vx; p.y += p.vy * (1 + p.life);
+                });
+            } else if (atmMode === 'lights') {
+                atmPts.forEach(p => {
+                    p.a += 0.02; const alpha = (Math.sin(p.a) + 1) / 2 * 0.6 + 0.1;
+                    const g = atmCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2);
+                    g.addColorStop(0, p.c + (alpha) + ')'); g.addColorStop(1, 'transparent');
+                    atmCtx.beginPath(); atmCtx.arc(p.x, p.y, p.r * 2, 0, Math.PI * 2);
+                    atmCtx.fillStyle = g; atmCtx.fill();
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y < -30) p.y = atmH + 10;
+                    if (p.x < -30) p.x = atmW + 10; if (p.x > atmW + 30) p.x = -10;
+                });
+            } else if (atmMode === 'clouds') {
+                atmPts.forEach(p => {
+                    const g = atmCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+                    g.addColorStop(0, `rgba(140,160,200,${p.a})`); g.addColorStop(1, 'transparent');
+                    atmCtx.beginPath(); atmCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    atmCtx.fillStyle = g; atmCtx.fill();
+                    p.x += p.vx; if (p.x > atmW + p.r) p.x = -p.r;
+                });
+            }
+            requestAnimationFrame(drawAtm);
+        }
+
+        function enterEmo(id) {
+            const d = EMO_DATA[id];
+            const sky = document.getElementById('emoSky');
+            sky.className = 'emo-sky ' + d.sky;
+            const atmMap = { anxiety: 'storm', sadness: 'rain', anger: 'fire', happy: 'lights' };
+            setAtm(atmMap[id]);
+            document.querySelectorAll('.emo-orb').forEach(o => o.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            const world = document.getElementById('emoWorld');
+            world.innerHTML = `
+    <div class="world-banner ${d.wb}">
+      <span class="wb-emoji">${d.emoji}</span>
+      <h2 class="wb-title">${d.title}</h2>
+      <p class="wb-desc">${d.desc}</p>
+    </div>
+
+    <div class="scenario-section rv">
+      <div class="scenario-label">📖 Real-Life Scenario</div>
+      <div class="scenario-box">
+        <p>${d.scenario.p}</p>
+        <div class="scenario-choices">
+          ${d.scenario.choices.map((c, i) => `
+            <button class="sc-choice" onclick="pickChoice(this,${i},'${id}')">
+              <span class="sc-icon">${c.icon}</span>
+              <span>${c.t}</span>
+            </button>`).join('')}
+        </div>
+        <div class="sc-feedback" id="scFb">${d.scenario.feedback}</div>
+      </div>
+    </div>
+
+    <div class="coping-section rv">
+      <h3>🧘 Coping Toolkit for ${d.title.replace(' World', '')}</h3>
+      <div class="coping-steps" id="copeSteps">
+        ${d.coping.map((s, i) => `
+          <div class="cope-step" style="transition-delay:${i * 0.12}s">
+            <div class="step-num ${d.snClass}">${i + 1}</div>
+            <div class="step-text">
+              <strong>${s.title}</strong>
+              <span>${s.text}</span>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+            // Show Why & Story sections
+            currentEmo = id;
+            const whySec = document.getElementById('whySection');
+            const storySec = document.getElementById('storySection');
+            whySec.style.display = 'block';
+            storySec.style.display = 'block';
+            renderWhyTriggers(id);
+            // Reset story builder
+            document.getElementById('storyWhat').value = '';
+            document.getElementById('storyThought').value = '';
+            document.getElementById('storyBody').value = '';
+            document.getElementById('storyAction').value = '';
+            document.getElementById('storyResult').classList.remove('show');
+
+            world.classList.add('active');
+            world.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            setTimeout(() => {
+                document.querySelectorAll('.cope-step').forEach((el, i) => {
+                    setTimeout(() => el.classList.add('vis'), i * 130);
+                });
+                document.querySelectorAll('#emoWorld .rv').forEach(el => el.classList.add('vis'));
+            }, 400);
+        }
+
+        /* ═══════════════════════════════════
+           WHY AM I FEELING THIS?
+        ════════════════════════════════════ */
+        const TRIGGERS = {
+            anxiety: [
+                { icon: '📅', label: 'Big deadline coming up' },
+                { icon: '👥', label: 'Social situation I dread' },
+                { icon: '🌀', label: "Can't stop worst-case thinking" },
+                { icon: '😴', label: 'Not sleeping well' },
+                { icon: '📱', label: 'Too much news / social media' },
+                { icon: '❓', label: 'Uncertainty about the future' },
+                { icon: '💬', label: 'Conflict with someone close' },
+                { icon: '🏃', label: 'Feeling behind in life' },
+            ],
+            sadness: [
+                { icon: '💔', label: 'Loss or separation' },
+                { icon: '🔇', label: 'Feeling unseen or unheard' },
+                { icon: '🌧️', label: 'Things didn\'t go as hoped' },
+                { icon: '🕊️', label: 'Missing someone or something' },
+                { icon: '😶', label: 'Feeling lonely' },
+                { icon: '🎭', label: 'Hiding how I really feel' },
+                { icon: '🔁', label: 'Same difficult patterns repeating' },
+                { icon: '🌑', label: 'Low energy, no motivation' },
+            ],
+            anger: [
+                { icon: '⚖️', label: 'Something felt deeply unfair' },
+                { icon: '🎯', label: 'My boundary was crossed' },
+                { icon: '🔇', label: "I wasn't listened to" },
+                { icon: '🤝', label: 'Betrayal or broken trust' },
+                { icon: '🪨', label: 'Feeling disrespected' },
+                { icon: '🧱', label: 'Blocked from what I need' },
+                { icon: '🔋', label: 'Exhausted and overwhelmed' },
+                { icon: '🌡️', label: 'Built-up tension over time' },
+            ],
+            happy: [
+                { icon: '🏆', label: 'Something went really well' },
+                { icon: '🌻', label: 'Meaningful connection with someone' },
+                { icon: '🎉', label: 'Achieved something I worked for' },
+                { icon: '🌅', label: 'Beautiful moment in nature' },
+                { icon: '💌', label: 'Felt truly appreciated' },
+                { icon: '🎵', label: 'Creative flow or music' },
+                { icon: '🛌', label: 'Well-rested and refreshed' },
+                { icon: '✨', label: 'Just a simple good day' },
+            ],
+        };
+
+        let currentEmo = '';
+        let selectedTriggers = new Set();
+
+        function renderWhyTriggers(emo) {
+            selectedTriggers.clear();
+            const grid = document.getElementById('whyTriggers');
+            grid.innerHTML = (TRIGGERS[emo] || []).map((t, i) => `
+                <div class="trigger-chip" onclick="toggleTrigger(this,'${t.label}')">
+                    <div class="trigger-chip-dot"></div>
+                    <span>${t.icon}</span>
+                    <span>${t.label}</span>
+                </div>`).join('');
+            document.getElementById('whyResult').classList.remove('show');
+        }
+
+        function toggleTrigger(el, label) {
+            el.classList.toggle('active');
+            if (selectedTriggers.has(label)) selectedTriggers.delete(label);
+            else selectedTriggers.add(label);
+        }
+
+        async function analyzeWhy() {
+            if (selectedTriggers.size === 0) {
+                document.getElementById('whyResult').classList.add('show');
+                document.getElementById('whyResultContent').innerHTML =
+                    '<div style="color:var(--t3);font-size:0.88rem">Please select at least one trigger above ✨</div>';
+                return;
+            }
+            const btn = document.getElementById('whyBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> Reflecting…';
+            const resultEl = document.getElementById('whyResult');
+            const contentEl = document.getElementById('whyResultContent');
+            resultEl.classList.add('show');
+            contentEl.innerHTML = `<div class="why-loading"><div class="why-dots"><span></span><span></span><span></span></div> Weaving your insight…</div>`;
+
+            const emoName = currentEmo.charAt(0).toUpperCase() + currentEmo.slice(1);
+            const triggerList = [...selectedTriggers].join(', ');
+
+            try {
+                const resp = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        system: `You are a warm, psychologically-informed emotional support guide for a teen/young adult wellness app called InnerVerse. 
+Write in a compassionate, gentle, second-person voice. Never be clinical or cold.
+When given an emotion and triggers, explain: (1) WHY this emotion makes complete sense given these triggers, (2) what common deeper needs or fears might be underneath, and (3) one small validating reframe.
+Structure your response with 3 short labeled blocks using this exact format:
+[WHY IT MAKES SENSE]
+Your explanation here (2-3 sentences)
+
+[WHAT'S UNDERNEATH]
+Deeper needs/fears here (2-3 sentences)
+
+[A GENTLE REFRAME]
+Reframe here (1-2 sentences)
+
+Keep total response under 200 words. Warm, non-preachy, human.`,
+                        messages: [{ role: 'user', content: `Emotion: ${emoName}\nTriggers selected: ${triggerList}` }]
+                    })
+                });
+                const data = await resp.json();
+                const text = data.content?.map(b => b.text || '').join('') || '';
+                const formatted = text
+                    .replace(/\[WHY IT MAKES SENSE\]/g, '<div class="insight-block"><strong>Why It Makes Sense</strong>')
+                    .replace(/\[WHAT'S UNDERNEATH\]/g, '</div><div class="insight-block"><strong>What\'s Underneath</strong>')
+                    .replace(/\[A GENTLE REFRAME\]/g, '</div><div class="insight-block"><strong>A Gentle Reframe</strong>')
+                    + '</div>';
+                contentEl.innerHTML = formatted;
+            } catch (e) {
+                contentEl.innerHTML = '<div style="color:var(--t3);font-size:0.88rem">Something went wrong. Please try again. 💙</div>';
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<span>✨</span> Understand My Emotion';
+        }
+
+        /* ═══════════════════════════════════
+           EMOTION STORY BUILDER
+        ════════════════════════════════════ */
+        async function buildStory() {
+            const what = document.getElementById('storyWhat').value.trim();
+            const thought = document.getElementById('storyThought').value.trim();
+            const body = document.getElementById('storyBody').value;
+            const action = document.getElementById('storyAction').value.trim();
+
+            if (!what || !thought) {
+                document.getElementById('storyResult').classList.add('show');
+                document.getElementById('storyNarrative').textContent = '';
+                document.getElementById('storyInsight').innerHTML = '<span style="color:var(--t3)">Please fill in at least the first two fields to build your story ✨</span>';
+                return;
+            }
+
+            const btn = document.getElementById('storyBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>🌀</span> Building your story…';
+            const resultEl = document.getElementById('storyResult');
+            const narrativeEl = document.getElementById('storyNarrative');
+            const insightEl = document.getElementById('storyInsight');
+            resultEl.classList.add('show');
+            narrativeEl.innerHTML = `<div class="why-loading"><div class="why-dots"><span></span><span></span><span></span></div> Writing your story…</div>`;
+            insightEl.innerHTML = '';
+
+            const emoName = currentEmo ? currentEmo.charAt(0).toUpperCase() + currentEmo.slice(1) : 'an emotion';
+            const userInputs = [
+                what && `What happened: ${what}`,
+                thought && `Thought: ${thought}`,
+                body && `Body reaction: ${body}`,
+                action && `Impulse/action: ${action}`
+            ].filter(Boolean).join('\n');
+
+            try {
+                const resp = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        system: `You are a compassionate emotional intelligence guide for a teen/young adult wellness app called InnerVerse.
+Given details about a person's emotional experience, you will:
+1. Write a short, empathetic narrative (3-4 sentences, first person "I" from the user's perspective) that beautifully connects their situation → thought → body → feeling → impulse into a coherent emotional story. Make it feel seen and poetic but grounded.
+2. Then write a brief insight (2-3 sentences) that validates the experience and gently shows the connection between thought and feeling, and one compassionate suggestion.
+
+Use this exact format:
+[NARRATIVE]
+The narrative here
+
+[INSIGHT]
+The insight here
+
+Keep it warm, human, under 180 words total. Never clinical.`,
+                        messages: [{ role: 'user', content: `Current emotion: ${emoName}\n${userInputs}` }]
+                    })
+                });
+                const data = await resp.json();
+                const text = data.content?.map(b => b.text || '').join('') || '';
+                const narMatch = text.match(/\[NARRATIVE\]([\s\S]*?)(?=\[INSIGHT\]|$)/);
+                const insMatch = text.match(/\[INSIGHT\]([\s\S]*?)$/);
+                narrativeEl.textContent = narMatch ? narMatch[1].trim() : text;
+                if (insMatch) {
+                    insightEl.innerHTML = `<strong>💡 The Connection</strong>${insMatch[1].trim()}`;
+                }
+            } catch (e) {
+                narrativeEl.textContent = 'Something went wrong. Please try again.';
+                insightEl.innerHTML = '';
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<span>🌱</span> Build My Emotion Story';
+        }
+
+        function pickChoice(btn, i, emo) {
+            const d = EMO_DATA[emo];
+            const type = d.scenario.choices[i].type;
+            document.querySelectorAll('.sc-choice').forEach(b => {
+                b.classList.remove('good', 'okay', 'hard');
+            });
+            btn.classList.add(type);
+            document.getElementById('scFb').classList.add('show');
+            btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

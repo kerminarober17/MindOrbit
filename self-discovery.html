@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnerVerse – Self Discovery</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #06050E;
+            --bg2: #0C0A1C;
+            --s1: rgba(255, 255, 255, 0.038);
+            --s2: rgba(255, 255, 255, 0.065);
+            --s3: rgba(255, 255, 255, 0.10);
+            --b1: rgba(255, 255, 255, 0.075);
+            --b2: rgba(255, 255, 255, 0.13);
+            --b3: rgba(255, 255, 255, 0.19);
+            --t1: #EDE8F8;
+            --t2: rgba(237, 232, 248, 0.55);
+            --t3: rgba(237, 232, 248, 0.27);
+            --a1: #B48EFF;
+            --a2: #52DDB8;
+            --a3: #FF8FAD;
+            --a4: #7DC8FF;
+            --a5: #FFCF6E;
+            --r: 18px;
+            --rl: 28px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.65
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: .018;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 160px
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .48
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .9rem 2.5rem;
+            background: rgba(6, 5, 14, .88);
+            backdrop-filter: blur(28px);
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--t1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .55rem
+        }
+
+        .logo-orb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--a1), var(--a2), var(--a3), var(--a1));
+            animation: spin 8s linear infinite;
+            flex-shrink: 0
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo span {
+            color: var(--a1)
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: .65rem
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--t2);
+            text-decoration: none;
+            cursor: pointer;
+            padding: .42rem 1.05rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            transition: all .22s;
+            background: none;
+            font-family: 'DM Sans', sans-serif
+        }
+
+        .back-btn:hover {
+            color: var(--t1);
+            border-color: var(--b2);
+            background: var(--s1)
+        }
+
+        .nav-exp-label {
+            display: none;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--t3);
+            padding: .38rem .9rem;
+            border-radius: 99px;
+            background: var(--s1);
+            border: 1px solid var(--b1)
+        }
+
+        /* PAGE */
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2
+        }
+
+        #page-self {
+            background: radial-gradient(ellipse 80% 55% at 50% -5%, rgba(180, 142, 255, .1) 0%, transparent 60%), radial-gradient(ellipse 45% 40% at 8% 88%, rgba(82, 221, 184, .06) 0%, transparent 55%), var(--bg)
+        }
+
+        /* HERO */
+        .sd-hero {
+            padding: 5.5rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: opacity .4s ease, transform .4s ease, height .4s ease, padding .4s ease;
+            transform-origin: top center
+        }
+
+        .sd-hero.hidden {
+            opacity: 0;
+            pointer-events: none;
+            height: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            overflow: hidden
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            pointer-events: none
+        }
+
+        .orb1 {
+            width: 440px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(180, 142, 255, .11), transparent 70%);
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbF1 16s ease-in-out infinite
+        }
+
+        .orb2 {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(82, 221, 184, .07), transparent 70%);
+            bottom: 0;
+            left: 6%;
+            animation: orbF2 11s ease-in-out infinite
+        }
+
+        .orb3 {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(255, 143, 173, .07), transparent 70%);
+            top: 20%;
+            right: 4%;
+            animation: orbF2 14s ease-in-out infinite;
+            animation-delay: -5s
+        }
+
+        @keyframes orbF1 {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0)
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-20px)
+            }
+        }
+
+        @keyframes orbF2 {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-16px)
+            }
+        }
+
+        .sd-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--s1);
+            border: 1px solid var(--b2);
+            padding: .36rem 1.15rem;
+            border-radius: 99px;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--a1);
+            margin-bottom: 1.5rem;
+            animation: fadeUp .5s ease both
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .sd-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            line-height: 1.07;
+            letter-spacing: -1.5px;
+            animation: fadeUp .6s .08s ease both;
+            font-weight: 700
+        }
+
+        .sd-hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--a1) 0%, var(--a3) 40%, var(--a2) 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        .sd-hero p {
+            font-size: 1rem;
+            color: var(--t2);
+            max-width: 450px;
+            margin: .9rem auto 2.8rem;
+            font-weight: 300;
+            line-height: 1.75;
+            animation: fadeUp .7s .15s ease both
+        }
+
+        /* TOOL GRID */
+        #sd-home {
+            padding: 0 2rem 6rem;
+            transition: all .35s ease
+        }
+
+        .tool-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeUp .8s .2s ease both
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, var(--s2), var(--s1));
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 1.8rem 1.55rem;
+            text-align: left;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(16px);
+            transition: transform .4s cubic-bezier(.34, 1.2, .64, 1), box-shadow .4s, border-color .3s
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .035), transparent);
+            transition: left .55s ease;
+            pointer-events: none
+        }
+
+        .tool-card:hover::after {
+            left: 160%
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--tc1, transparent), var(--tc2, transparent));
+            opacity: 0;
+            transition: opacity .35s
+        }
+
+        .tool-card:hover::before {
+            opacity: 1
+        }
+
+        .tool-card:hover {
+            transform: translateY(-9px) scale(1.014);
+            box-shadow: 0 26px 55px rgba(0, 0, 0, .36), 0 0 0 1px var(--b2)
+        }
+
+        .tc1 {
+            --tc1: rgba(180, 142, 255, .12);
+            --tc2: rgba(180, 142, 255, .03)
+        }
+
+        .tc1:hover {
+            border-color: rgba(180, 142, 255, .42)
+        }
+
+        .tc2 {
+            --tc1: rgba(82, 221, 184, .12);
+            --tc2: rgba(82, 221, 184, .03)
+        }
+
+        .tc2:hover {
+            border-color: rgba(82, 221, 184, .42)
+        }
+
+        .tc3 {
+            --tc1: rgba(255, 207, 110, .12);
+            --tc2: rgba(255, 207, 110, .03)
+        }
+
+        .tc3:hover {
+            border-color: rgba(255, 207, 110, .42)
+        }
+
+        .tc4 {
+            --tc1: rgba(125, 200, 255, .12);
+            --tc2: rgba(125, 200, 255, .03)
+        }
+
+        .tc4:hover {
+            border-color: rgba(125, 200, 255, .42)
+        }
+
+        .tc5 {
+            --tc1: rgba(255, 143, 173, .12);
+            --tc2: rgba(255, 143, 173, .03)
+        }
+
+        .tc5:hover {
+            border-color: rgba(255, 143, 173, .42)
+        }
+
+        .tc6 {
+            --tc1: rgba(82, 221, 184, .12);
+            --tc2: rgba(82, 221, 184, .03)
+        }
+
+        .tc6:hover {
+            border-color: rgba(82, 221, 184, .42)
+        }
+
+        .tc7 {
+            --tc1: rgba(255, 207, 110, .12);
+            --tc2: rgba(255, 207, 110, .03)
+        }
+
+        .tc7:hover {
+            border-color: rgba(255, 207, 110, .42)
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: .95rem
+        }
+
+        .tool-icon-wrap {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            position: relative;
+            z-index: 1;
+            transition: transform .35s cubic-bezier(.34, 1.2, .64, 1), background .3s
+        }
+
+        .tool-card:hover .tool-icon-wrap {
+            transform: scale(1.12) rotate(-6deg)
+        }
+
+        .tc1:hover .tool-icon-wrap {
+            background: rgba(180, 142, 255, .15)
+        }
+
+        .tc2:hover .tool-icon-wrap,
+        .tc6:hover .tool-icon-wrap {
+            background: rgba(82, 221, 184, .15)
+        }
+
+        .tc3:hover .tool-icon-wrap,
+        .tc7:hover .tool-icon-wrap {
+            background: rgba(255, 207, 110, .15)
+        }
+
+        .tc4:hover .tool-icon-wrap {
+            background: rgba(125, 200, 255, .15)
+        }
+
+        .tc5:hover .tool-icon-wrap {
+            background: rgba(255, 143, 173, .15)
+        }
+
+        .card-arrow {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .78rem;
+            color: var(--t3);
+            position: relative;
+            z-index: 1;
+            transition: all .28s;
+            flex-shrink: 0;
+            margin-top: .15rem
+        }
+
+        .tool-card:hover .card-arrow {
+            background: var(--a1);
+            border-color: var(--a1);
+            color: #fff;
+            transform: translateX(3px) scale(1.08)
+        }
+
+        .tc2:hover .card-arrow,
+        .tc6:hover .card-arrow {
+            background: var(--a2);
+            border-color: var(--a2)
+        }
+
+        .tc3:hover .card-arrow,
+        .tc7:hover .card-arrow {
+            background: var(--a5);
+            border-color: var(--a5)
+        }
+
+        .tc4:hover .card-arrow {
+            background: var(--a4);
+            border-color: var(--a4)
+        }
+
+        .tc5:hover .card-arrow {
+            background: var(--a3);
+            border-color: var(--a3)
+        }
+
+        .tool-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+            color: var(--t1);
+            margin-bottom: .4rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.25
+        }
+
+        .tool-card p {
+            font-size: .81rem;
+            color: var(--t2);
+            line-height: 1.65;
+            position: relative;
+            z-index: 1
+        }
+
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .32rem;
+            margin-top: .85rem;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 99px;
+            padding: .25rem .75rem;
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--a1);
+            position: relative;
+            z-index: 1
+        }
+
+        /* ═══ EXPERIENCE VIEW ═══ */
+        .exp-view {
+            display: none;
+            min-height: calc(100vh - 62px);
+            position: relative;
+            z-index: 2;
+            animation: expEnter .4s cubic-bezier(.4, 0, .2, 1) both
+        }
+
+        .exp-view.active {
+            display: block
+        }
+
+        @keyframes expEnter {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .exp-topbar {
+            padding: 2rem 2.5rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem
+        }
+
+        .exp-back {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--s2);
+            border: 1.5px solid var(--b1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: .9rem;
+            color: var(--t2);
+            transition: all .22s;
+            flex-shrink: 0
+        }
+
+        .exp-back:hover {
+            background: var(--s3);
+            border-color: var(--b2);
+            color: var(--t1);
+            transform: scale(1.08)
+        }
+
+        .exp-eyebrow {
+            font-size: .64rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: .18rem
+        }
+
+        .exp-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--t1);
+            line-height: 1.2
+        }
+
+        .exp-body {
+            padding: 2rem 2.5rem 6rem;
+            max-width: 800px;
+            margin: 0 auto
+        }
+
+        /* SHARED UI ELEMENTS */
+        .progress-bar {
+            height: 3px;
+            background: var(--b1);
+            border-radius: 99px;
+            margin-bottom: 2.2rem;
+            overflow: hidden
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width .55s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .q-step {
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: .65rem
+        }
+
+        .q-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+            color: var(--t1);
+            margin-bottom: 1.75rem;
+            line-height: 1.3
+        }
+
+        .opts-col {
+            display: flex;
+            flex-direction: column;
+            gap: .72rem
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .82rem
+        }
+
+        .opt {
+            background: var(--s1);
+            border: 1.5px solid var(--b1);
+            border-radius: 15px;
+            padding: .95rem 1.35rem;
+            cursor: pointer;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--t2);
+            transition: all .25s cubic-bezier(.34, 1.2, .64, 1);
+            display: flex;
+            align-items: flex-start;
+            gap: .72rem;
+            position: relative;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+            text-align: left;
+            backdrop-filter: blur(8px)
+        }
+
+        .opt::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: linear-gradient(90deg, rgba(180, 142, 255, .09), transparent);
+            transition: width .28s
+        }
+
+        .opt:hover {
+            border-color: var(--a1);
+            color: var(--t1);
+            transform: translateX(5px)
+        }
+
+        .opt:hover::before {
+            width: 100%
+        }
+
+        .opt.sel {
+            border-color: var(--a1);
+            color: var(--t1);
+            background: rgba(180, 142, 255, .09);
+            transform: translateX(5px);
+            box-shadow: 0 0 18px rgba(180, 142, 255, .16)
+        }
+
+        .opt.sel::after {
+            content: '✓';
+            position: absolute;
+            right: 1.05rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--a2);
+            font-weight: 700;
+            font-size: .82rem
+        }
+
+        .opt-letter {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .68rem;
+            font-weight: 700;
+            color: var(--t3);
+            transition: all .2s;
+            margin-top: .08rem
+        }
+
+        .opt:hover .opt-letter,
+        .opt.sel .opt-letter {
+            background: var(--a1);
+            color: #fff;
+            border-color: var(--a1)
+        }
+
+        .opt-icon {
+            font-size: 1.45rem;
+            flex-shrink: 0;
+            line-height: 1.1
+        }
+
+        .btn-next {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--a1), var(--a3));
+            color: #fff;
+            border: none;
+            padding: .82rem 2.1rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 26px rgba(180, 142, 255, .26);
+            transition: transform .25s, box-shadow .25s, opacity .3s;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .btn-next.show {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 36px rgba(180, 142, 255, .4)
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: scale(.88) translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .result-card {
+            animation: cardReveal .7s cubic-bezier(.34, 1.2, .64, 1) both;
+            max-width: 560px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(180, 142, 255, .1), rgba(82, 221, 184, .05));
+            border: 1px solid rgba(180, 142, 255, .2);
+            border-radius: var(--rl);
+            padding: 2.8rem 2.4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 38px 75px rgba(0, 0, 0, .33)
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: -70px;
+            right: -70px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(180, 142, 255, .11), transparent 70%);
+            pointer-events: none
+        }
+
+        .result-emoji {
+            font-size: 3.8rem;
+            margin-bottom: .75rem;
+            display: block
+        }
+
+        .result-type {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            background: linear-gradient(135deg, var(--a1), var(--a3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: .32rem
+        }
+
+        .result-sub {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a2);
+            margin-bottom: 1.15rem
+        }
+
+        .result-desc {
+            font-size: .92rem;
+            color: var(--t2);
+            line-height: 1.8;
+            margin-bottom: 1.7rem
+        }
+
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .48rem;
+            margin-bottom: 1.8rem
+        }
+
+        .result-tag {
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            border-radius: 99px;
+            padding: .32rem .9rem;
+            font-size: .73rem;
+            font-weight: 600;
+            color: var(--t1)
+        }
+
+        .btn-retry {
+            background: none;
+            border: 1.5px solid var(--b2);
+            color: var(--t2);
+            padding: .65rem 1.7rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .22s
+        }
+
+        .btn-retry:hover {
+            border-color: var(--a1);
+            color: var(--t1)
+        }
+
+        /* STRENGTH MAP */
+        .strength-canvas-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            height: 480px;
+            margin: 0 auto 1.4rem
+        }
+
+        #strength-canvas {
+            width: 100%;
+            height: 100%
+        }
+
+        .strength-tooltip {
+            position: absolute;
+            pointer-events: none;
+            background: rgba(8, 6, 20, .94);
+            border: 1px solid var(--b2);
+            border-radius: 13px;
+            padding: .82rem 1.05rem;
+            font-size: .8rem;
+            color: var(--t1);
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transition: opacity .2s;
+            max-width: 195px;
+            text-align: left;
+            z-index: 10
+        }
+
+        .strength-tooltip h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: .92rem;
+            color: var(--a1);
+            margin-bottom: .22rem
+        }
+
+        .strength-tooltip p {
+            font-size: .76rem;
+            color: var(--t2);
+            line-height: 1.5
+        }
+
+        /* WHO AM I */
+        .wai-intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.28rem;
+            color: var(--t2);
+            text-align: center;
+            margin-bottom: 2.4rem;
+            line-height: 1.55
+        }
+
+        .trait-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem
+        }
+
+        .trait-cat h4 {
+            font-size: .66rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--a2);
+            margin-bottom: .82rem
+        }
+
+        .trait-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem
+        }
+
+        .trait-chip {
+            background: var(--s2);
+            border: 1.5px solid var(--b1);
+            border-radius: 99px;
+            padding: .48rem 1rem;
+            font-size: .8rem;
+            font-weight: 500;
+            color: var(--t2);
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .trait-chip:hover {
+            border-color: var(--a1);
+            color: var(--t1)
+        }
+
+        .trait-chip.picked {
+            background: rgba(180, 142, 255, .11);
+            border-color: var(--a1);
+            color: var(--t1);
+            box-shadow: 0 0 11px rgba(180, 142, 255, .16)
+        }
+
+        .btn-generate {
+            margin-top: 2.4rem;
+            background: linear-gradient(135deg, var(--a1), var(--a3));
+            color: #fff;
+            border: none;
+            padding: .88rem 2.3rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .25s, box-shadow .25s;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 26px rgba(180, 142, 255, .26)
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 36px rgba(180, 142, 255, .4)
+        }
+
+        .wai-summary {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, rgba(180, 142, 255, .08), rgba(82, 221, 184, .04));
+            border: 1px solid rgba(180, 142, 255, .17);
+            border-radius: var(--r);
+            padding: 1.9rem 2.1rem;
+            display: none;
+            animation: fadeUp .5s ease both
+        }
+
+        .wai-summary.show {
+            display: block
+        }
+
+        .wai-summary h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--a1);
+            margin-bottom: .65rem
+        }
+
+        .wai-summary p {
+            font-size: .9rem;
+            color: var(--t2);
+            line-height: 1.8
+        }
+
+        /* STUDY STYLE FINDER */
+        .ssf-intro {
+            text-align: center;
+            padding: 1.5rem 0 2.5rem;
+            animation: fadeUp .5s ease both
+        }
+
+        .ssf-intro .ssf-big-icon {
+            font-size: 3.6rem;
+            margin-bottom: .75rem;
+            display: block
+        }
+
+        .ssf-intro h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--t1);
+            margin-bottom: .45rem
+        }
+
+        .ssf-intro p {
+            color: var(--t2);
+            max-width: 430px;
+            margin: .45rem auto 1.9rem;
+            font-size: .88rem;
+            line-height: 1.72
+        }
+
+        .q-scenario {
+            background: linear-gradient(135deg, rgba(125, 200, 255, .06), rgba(180, 142, 255, .04));
+            border: 1px solid rgba(125, 200, 255, .16);
+            border-radius: var(--r);
+            padding: 1.15rem 1.4rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: .96rem;
+            color: var(--t2);
+            line-height: 1.65
+        }
+
+        .ssf-bars {
+            max-width: 460px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: .88rem
+        }
+
+        .ssf-bar-row {
+            display: flex;
+            align-items: center;
+            gap: .88rem
+        }
+
+        .ssf-bar-label {
+            width: 72px;
+            font-size: .76rem;
+            font-weight: 700;
+            color: var(--t2);
+            flex-shrink: 0
+        }
+
+        .ssf-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--b1);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .ssf-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            width: 0;
+            transition: width 1.1s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .ssf-bar-pct {
+            width: 32px;
+            font-size: .76rem;
+            font-weight: 700;
+            color: var(--t1);
+            text-align: right;
+            flex-shrink: 0
+        }
+
+        .ssf-plan {
+            background: linear-gradient(135deg, rgba(125, 200, 255, .06), rgba(180, 142, 255, .04));
+            border: 1px solid rgba(125, 200, 255, .16);
+            border-radius: var(--rl);
+            padding: 1.9rem 2.1rem;
+            max-width: 560px;
+            margin: 0 auto 1.4rem
+        }
+
+        .ssf-plan h4 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--a4);
+            margin-bottom: .82rem
+        }
+
+        .ssf-tips {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .58rem;
+            margin-bottom: 1.25rem
+        }
+
+        .ssf-tips li {
+            display: flex;
+            gap: .62rem;
+            align-items: flex-start;
+            font-size: .85rem;
+            color: var(--t2);
+            line-height: 1.55
+        }
+
+        .ssf-tips li::before {
+            content: "→";
+            color: var(--a4);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: .04rem
+        }
+
+        .ssf-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: .7rem;
+            margin-top: .95rem
+        }
+
+        .ssf-vid-link {
+            display: flex;
+            align-items: center;
+            gap: .52rem;
+            background: var(--s2);
+            border: 1px solid var(--b1);
+            border-radius: 11px;
+            padding: .72rem .95rem;
+            text-decoration: none;
+            color: var(--t2);
+            font-size: .78rem;
+            font-weight: 600;
+            transition: all .2s
+        }
+
+        .ssf-vid-link:hover {
+            border-color: var(--a4);
+            color: var(--t1)
+        }
+
+        .ssf-vid-link span {
+            font-size: 1.15rem;
+            flex-shrink: 0
+        }
+
+        /* EMOTION RADAR */
+        .er-ring {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .82rem;
+            max-width: 600px;
+            margin: 0 auto 1.9rem
+        }
+
+        .er-emotion {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .38rem;
+            cursor: pointer;
+            padding: .82rem .95rem;
+            border-radius: 17px;
+            background: var(--s1);
+            border: 1.5px solid var(--b1);
+            transition: all .3s cubic-bezier(.34, 1.2, .64, 1);
+            min-width: 84px;
+            text-align: center
+        }
+
+        .er-emotion:hover {
+            transform: scale(1.07);
+            border-color: var(--b2)
+        }
+
+        .er-emoji {
+            font-size: 1.95rem;
+            transition: transform .2s
+        }
+
+        .er-emotion:hover .er-emoji {
+            transform: scale(1.18)
+        }
+
+        .er-name {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--t2);
+            letter-spacing: .4px
+        }
+
+        .er-result-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+            display: none;
+            animation: cardReveal .65s ease both
+        }
+
+        .er-result-wrap.show {
+            display: block
+        }
+
+        .er-card {
+            background: linear-gradient(135deg, rgba(255, 143, 173, .09), rgba(180, 142, 255, .05));
+            border: 1px solid rgba(255, 143, 173, .2);
+            border-radius: var(--rl);
+            padding: 2.4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .er-big-emoji {
+            font-size: 3.6rem;
+            margin-bottom: .65rem;
+            display: block
+        }
+
+        .er-feeling-name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.85rem;
+            margin-bottom: .28rem
+        }
+
+        .er-tag {
+            font-size: .66rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: 1.05rem
+        }
+
+        .er-desc {
+            font-size: .88rem;
+            color: var(--t2);
+            line-height: 1.8;
+            margin-bottom: 1.35rem
+        }
+
+        .er-sug {
+            background: var(--s2);
+            border-radius: var(--r);
+            padding: .88rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: .72rem;
+            font-size: .86rem;
+            color: var(--t1);
+            font-weight: 500
+        }
+
+        .er-sug-icon {
+            font-size: 1.35rem;
+            flex-shrink: 0
+        }
+
+        .btn-er-back {
+            margin-top: 1rem;
+            background: none;
+            border: 1.5px solid var(--b2);
+            color: var(--t2);
+            padding: .52rem 1.35rem;
+            border-radius: 99px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .8rem;
+            font-weight: 600;
+            transition: all .2s
+        }
+
+        .btn-er-back:hover {
+            border-color: var(--a3);
+            color: var(--t1)
+        }
+
+        /* OVERTHINKING */
+        .ot-result-inner {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center
+        }
+
+        .ot-meter-track {
+            height: 15px;
+            background: var(--b1);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: .95rem 0 .45rem
+        }
+
+        .ot-meter-fill {
+            height: 100%;
+            border-radius: 99px;
+            width: 0;
+            transition: width 1.3s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .ot-tips-list {
+            max-width: 520px;
+            margin: 1.4rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: .62rem
+        }
+
+        .ot-tip {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 13px;
+            padding: .82rem 1.1rem;
+            display: flex;
+            gap: .62rem;
+            align-items: flex-start;
+            font-size: .84rem;
+            color: var(--t2);
+            line-height: 1.55;
+            text-align: left
+        }
+
+        .ot-tip-num {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: rgba(82, 221, 184, .13);
+            border: 1px solid rgba(82, 221, 184, .26);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .68rem;
+            font-weight: 700;
+            color: var(--a2);
+            flex-shrink: 0
+        }
+
+        /* ANTI-BULLYING */
+        .ab-story {
+            max-width: 640px;
+            margin: 0 auto
+        }
+
+        .ab-scene {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 1.75rem 1.95rem;
+            margin-bottom: 1.35rem;
+            animation: fadeUp .38s ease both;
+            position: relative;
+            overflow: hidden
+        }
+
+        .ab-scene::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 4px 0 0 4px
+        }
+
+        .ab-scene.scene-normal::before {
+            background: var(--a4)
+        }
+
+        .ab-scene.scene-tense::before {
+            background: var(--a3)
+        }
+
+        .ab-scene.scene-good::before {
+            background: var(--a2)
+        }
+
+        .ab-scene-label {
+            font-size: .63rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: .62rem
+        }
+
+        .ab-narration {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: .98rem;
+            color: var(--t2);
+            line-height: 1.72;
+            margin-bottom: .38rem
+        }
+
+        .ab-speech {
+            background: var(--s2);
+            border-radius: 10px;
+            padding: .72rem .98rem;
+            margin: .65rem 0;
+            font-size: .86rem;
+            color: var(--t1);
+            line-height: 1.6;
+            position: relative
+        }
+
+        .ab-speech.bully {
+            border-left: 3px solid var(--a3)
+        }
+
+        .ab-speech.victim {
+            border-left: 3px solid var(--a4)
+        }
+
+        .ab-speech.bystander {
+            border-left: 3px solid var(--a5)
+        }
+
+        .ab-speech-who {
+            font-size: .63rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: .22rem;
+            opacity: .62
+        }
+
+        .ab-choices {
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+            margin-top: 1.35rem
+        }
+
+        .ab-choice {
+            background: var(--s1);
+            border: 1.5px solid var(--b1);
+            border-radius: 13px;
+            padding: .88rem 1.25rem;
+            cursor: pointer;
+            font-size: .86rem;
+            font-weight: 500;
+            color: var(--t2);
+            transition: all .25s;
+            font-family: 'DM Sans', sans-serif;
+            text-align: left;
+            display: flex;
+            gap: .62rem;
+            align-items: flex-start
+        }
+
+        .ab-choice:hover {
+            border-color: var(--a1);
+            color: var(--t1);
+            transform: translateX(4px)
+        }
+
+        .ab-impact {
+            background: linear-gradient(135deg, rgba(255, 143, 173, .07), rgba(255, 207, 110, .04));
+            border: 1px solid rgba(255, 207, 110, .17);
+            border-radius: var(--r);
+            padding: 1.05rem 1.25rem;
+            margin-top: .85rem;
+            font-size: .85rem;
+            color: var(--t2);
+            line-height: 1.65;
+            display: none;
+            animation: fadeUp .35s ease both
+        }
+
+        .ab-impact.show {
+            display: block
+        }
+
+        .ab-impact-title {
+            font-weight: 700;
+            color: var(--a5);
+            margin-bottom: .32rem;
+            font-size: .78rem;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .ab-next-btn {
+            margin-top: 1.05rem;
+            background: linear-gradient(135deg, var(--a3), var(--a1));
+            color: #fff;
+            border: none;
+            padding: .72rem 1.85rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            display: none
+        }
+
+        .ab-next-btn.show {
+            display: inline-block
+        }
+
+        .ab-next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 24px rgba(255, 143, 173, .3)
+        }
+
+        .ab-end-card {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(82, 221, 184, .09), rgba(180, 142, 255, .06));
+            border: 1px solid rgba(82, 221, 184, .2);
+            border-radius: var(--rl);
+            padding: 2.6rem 1.9rem;
+            display: none;
+            animation: cardReveal .7s ease both;
+            max-width: 520px;
+            margin: 0 auto
+        }
+
+        .ab-end-card.show {
+            display: block
+        }
+
+        .ab-end-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.65rem;
+            color: var(--a2);
+            margin-bottom: .62rem
+        }
+
+        .ab-end-card p {
+            color: var(--t2);
+            font-size: .88rem;
+            line-height: 1.78;
+            max-width: 420px;
+            margin: 0 auto 1.35rem
+        }
+
+        /* SHARED BUTTONS */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--a1), var(--a3));
+            color: #fff;
+            border: none;
+            padding: .82rem 2.1rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(180, 142, 255, .24);
+            transition: transform .25s, box-shadow .25s
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 34px rgba(180, 142, 255, .38)
+        }
+
+        .btn-outline {
+            background: none;
+            border: 1.5px solid var(--b2);
+            color: var(--t2);
+            padding: .65rem 1.7rem;
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .22s
+        }
+
+        .btn-outline:hover {
+            border-color: var(--a1);
+            color: var(--t1)
+        }
+
+        /* PARTICLES / SCROLL REVEAL */
+        .particles-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1
+        }
+
+        .fp {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0)
+            }
+
+            20% {
+                opacity: .65
+            }
+
+            80% {
+                opacity: .3
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-90vh) scale(1.5)
+            }
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .rv.vis {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .d1 {
+            transition-delay: .08s
+        }
+
+        .d2 {
+            transition-delay: .16s
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:760px) {
+            nav {
+                padding: .78rem 1.2rem
+            }
+
+            .exp-topbar,
+            .exp-body {
+                padding-left: 1.2rem;
+                padding-right: 1.2rem
+            }
+
+            .tool-selector {
+                grid-template-columns: 1fr
+            }
+
+            .opts-grid {
+                grid-template-columns: 1fr
+            }
+
+            .strength-canvas-wrap {
+                height: 360px
+            }
+
+            .sd-hero {
+                padding: 4rem 1.5rem 2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <a class="logo" href="innerverse.html">
+            <div class="logo-orb"></div>
+            Inner<span>Verse</span>
+        </a>
+        <div class="nav-right">
+            <span class="nav-exp-label" id="navExpLabel"></span>
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()" style="background:none;border:none;color:var(--t1);cursor:pointer;font-weight:bold;margin-right:1rem;">🌐 AR</button>
+            <a class="back-btn" href="innerverse.html">← Back</a>
+        </div>
+    </nav>
+
+    <div class="page" id="page-self">
+        <div class="particles-overlay" id="sdParticles"></div>
+
+        <!-- HERO -->
+        <div class="sd-hero" id="sdHero">
+            <div class="hero-orb orb1"></div>
+            <div class="hero-orb orb2"></div>
+            <div class="hero-orb orb3"></div>
+            <div class="sd-eyebrow">✦ Self Discovery</div>
+            <h1>Discover Your<br><em>Inner Self</em></h1>
+            <p>Seven experiences to understand who you are, how you feel, and how you grow — all in a safe, beautiful
+                space.</p>
+        </div>
+
+        <!-- HUB GRID -->
+        <div id="sd-home" style="padding:0 2rem 6rem">
+            <div class="tool-selector rv">
+                <div class="tool-card tc1" onclick="openExp('quiz')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">🔮</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Personality Quiz</h3>
+                    <p>Answer 6 gentle questions and discover your unique personality type with a beautiful card.</p>
+                    <div class="tool-badge">6 questions · 3 min</div>
+                </div>
+                <div class="tool-card tc2" onclick="openExp('strength')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">✨</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Strength Map</h3>
+                    <p>Explore your personal constellation of strengths. Hover each star to learn more.</p>
+                    <div class="tool-badge" style="color:var(--a2)">Interactive · Visual</div>
+                </div>
+                <div class="tool-card tc3" onclick="openExp('wai')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">🪞</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Who Am I?</h3>
+                    <p>Select traits that feel like you and receive a beautiful identity summary just for you.</p>
+                    <div class="tool-badge" style="color:var(--a5)">Tap & Choose</div>
+                </div>
+                <div class="tool-card tc4" onclick="openExp('study')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">📚</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Study Style Finder</h3>
+                    <p>Discover your optimal learning method with scenarios and a personalized study plan.</p>
+                    <div class="tool-badge" style="color:var(--a4)">6 scenarios · Quiz</div>
+                </div>
+                <div class="tool-card tc5" onclick="openExp('emotion')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">💫</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Emotion Radar</h3>
+                    <p>Tap how you feel right now and receive a gentle reflection and caring suggestion.</p>
+                    <div class="tool-badge" style="color:var(--a3)">1 tap · Instant</div>
+                </div>
+                <div class="tool-card tc6" onclick="openExp('overthink')">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">🌀</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Overthinking Detector</h3>
+                    <p>A light test to reveal overthinking patterns and give you actionable ways to calm your mind.</p>
+                    <div class="tool-badge" style="color:var(--a2)">5 questions · Fast</div>
+                </div>
+                <div class="tool-card tc7" onclick="openExp('bully')"
+                    style="grid-column:1/-1;max-width:310px;margin:0 auto;width:100%">
+                    <div class="card-header">
+                        <div class="tool-icon-wrap">💛</div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                    <h3>Anti-Bullying Story</h3>
+                    <p>A choice-based story that builds empathy and shows the real impact of standing up or looking
+                        away.</p>
+                    <div class="tool-badge" style="color:var(--a5)">Interactive · Story</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: PERSONALITY QUIZ ── -->
+        <div class="exp-view" id="exp-quiz">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 1 of 7</div>
+                    <div class="exp-title">Personality Quiz 🔮</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <div id="quizWrap">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProg"
+                            style="width:0%;background:linear-gradient(90deg,var(--a1),var(--a3))"></div>
+                    </div>
+                    <div class="q-step" id="qCount" style="color:var(--a1)">Question 1 of 6</div>
+                    <div class="q-text" id="qText"></div>
+                    <div class="opts-col" id="qOpts"></div>
+                    <button class="btn-next" id="qNext" onclick="nextQuestion()">Next Question →</button>
+                </div>
+                <div id="pCard" style="display:none;animation:cardReveal .7s ease both">
+                    <div class="result-card">
+                        <span class="result-emoji" id="pEmoji"></span>
+                        <div class="result-type" id="pType"></div>
+                        <div class="result-sub" id="pSub"></div>
+                        <div class="result-desc" id="pDesc"></div>
+                        <div class="result-tags" id="pTraits"></div>
+                        <button class="btn-retry" onclick="retakeQuiz()">✨ Explore Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: STRENGTH MAP ── -->
+        <div class="exp-view" id="exp-strength">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 2 of 7</div>
+                    <div class="exp-title">Strength Constellation ✨</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <p style="color:var(--t2);font-size:.88rem;text-align:center;margin-bottom:1.7rem">Hover or tap each
+                    glowing node to discover your strengths.</p>
+                <div class="strength-canvas-wrap">
+                    <canvas id="strength-canvas"></canvas>
+                    <div class="strength-tooltip" id="sTooltip">
+                        <h4 id="sth4"></h4>
+                        <p id="stp"></p>
+                    </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:.52rem;justify-content:center;margin-top:.9rem"
+                    id="strengthLegend"></div>
+            </div>
+        </div>
+
+        <!-- ── EXP: WHO AM I ── -->
+        <div class="exp-view" id="exp-wai">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 3 of 7</div>
+                    <div class="exp-title">Who Am I? 🪞</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <p class="wai-intro">"Select the words that feel most like you — there are no wrong answers."</p>
+                <div class="trait-categories" id="waiCats"></div>
+                <button class="btn-generate" onclick="generateIdentity()">✨ Generate My Identity</button>
+                <div class="wai-summary" id="waiSummary">
+                    <h3 id="waiName"></h3>
+                    <p id="waiText"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: STUDY STYLE FINDER ── -->
+        <div class="exp-view" id="exp-study">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 4 of 7</div>
+                    <div class="exp-title">Study Style Finder 📚</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <div id="ssf-intro-screen" class="ssf-intro">
+                    <span class="ssf-big-icon">📚</span>
+                    <h3>How do <em>you</em> learn best?</h3>
+                    <p>Everyone's brain absorbs knowledge differently. These 6 scenarios will reveal your learning style
+                        and give you a personalized plan.</p>
+                    <button class="btn-primary" onclick="startSSF()">Let's Find Out →</button>
+                </div>
+                <div id="ssf-quiz-screen" style="display:none">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="ssfProg"
+                            style="width:0%;background:linear-gradient(90deg,var(--a4),var(--a1))"></div>
+                    </div>
+                    <div class="q-step" id="ssfCount" style="color:var(--a4)">Scenario 1 of 6</div>
+                    <div class="q-text" id="ssfQ"></div>
+                    <div class="q-scenario" id="ssfScenario"></div>
+                    <div class="opts-grid" id="ssfOpts"></div>
+                    <button class="btn-next" id="ssfNext" onclick="nextSSF()"
+                        style="background:linear-gradient(135deg,var(--a4),var(--a1));box-shadow:0 8px 24px rgba(125,200,255,.22)">Next
+                        →</button>
+                </div>
+                <div id="ssf-result-screen" style="display:none;animation:cardReveal .7s ease both">
+                    <div style="text-align:center;margin-bottom:1.7rem">
+                        <div style="font-size:3.3rem;margin-bottom:.55rem" id="ssfResultEmoji"></div>
+                        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.95rem;background:linear-gradient(120deg,var(--a4),var(--a1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text"
+                            id="ssfResultType"></div>
+                        <div style="font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--a4);margin:.38rem 0 .45rem"
+                            id="ssfResultSub"></div>
+                    </div>
+                    <div class="ssf-bars" id="ssfBars"></div>
+                    <div class="ssf-plan">
+                        <h4 id="ssfPlanTitle"></h4>
+                        <ul class="ssf-tips" id="ssfTips"></ul>
+                        <div
+                            style="font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:.65rem">
+                            📺 Helpful Videos</div>
+                        <div class="ssf-videos" id="ssfVideos"></div>
+                    </div>
+                    <div style="text-align:center;margin-top:1.2rem"><button class="btn-outline" onclick="resetSSF()">↩
+                            Try Again</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: EMOTION RADAR ── -->
+        <div class="exp-view" id="exp-emotion">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 5 of 7</div>
+                    <div class="exp-title">Emotion Radar 💫</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <div id="er-select-screen">
+                    <p
+                        style="text-align:center;color:var(--t2);max-width:400px;margin:0 auto 1.9rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;line-height:1.65">
+                        "Take a breath. How are you feeling right now, in this moment?"</p>
+                    <div class="er-ring" id="erRing"></div>
+                </div>
+                <div class="er-result-wrap" id="er-result-screen">
+                    <div class="er-card">
+                        <span class="er-big-emoji" id="erBigEmoji"></span>
+                        <div class="er-feeling-name" id="erFeelingName"></div>
+                        <div class="er-tag" id="erFeelingTag"></div>
+                        <div class="er-desc" id="erFeelingDesc"></div>
+                        <div class="er-sug"><span class="er-sug-icon" id="erSugIcon"></span><span id="erSugText"></span>
+                        </div>
+                    </div>
+                    <div style="text-align:center;margin-top:.95rem">
+                        <button class="btn-er-back" onclick="resetEmotion()">← Choose a different feeling</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: OVERTHINKING ── -->
+        <div class="exp-view" id="exp-overthink">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 6 of 7</div>
+                    <div class="exp-title">Overthinking Detector 🌀</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <div id="ot-quiz-screen" style="max-width:620px;margin:0 auto">
+                    <p
+                        style="text-align:center;color:var(--t2);margin-bottom:1.75rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem">
+                        "Be honest with yourself — there are no wrong answers here."</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="otProg"
+                            style="width:0%;background:linear-gradient(90deg,var(--a2),var(--a4))"></div>
+                    </div>
+                    <div class="q-step" id="otCount" style="color:var(--a2)">Question 1 of 5</div>
+                    <div class="q-text" id="otQ"></div>
+                    <div class="opts-col" id="otOpts"></div>
+                    <button class="btn-next" id="otNext" onclick="nextOT()"
+                        style="background:linear-gradient(135deg,var(--a2),var(--a4));box-shadow:0 8px 24px rgba(82,221,184,.18)">Next
+                        →</button>
+                </div>
+                <div id="ot-result-screen" style="display:none;animation:cardReveal .7s ease both">
+                    <div class="ot-result-inner">
+                        <div style="font-size:2.7rem;margin-bottom:.48rem" id="otEmoji"></div>
+                        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.55rem;margin:.38rem 0"
+                            id="otLevel"></div>
+                        <div style="font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:.65rem"
+                            id="otSub"></div>
+                        <div class="ot-meter-track">
+                            <div class="ot-meter-fill" id="otMeterFill"></div>
+                        </div>
+                        <div style="font-size:.72rem;color:var(--t3);text-align:right;margin-bottom:.95rem" id="otPct">
+                        </div>
+                        <p style="color:var(--t2);font-size:.88rem;line-height:1.75;margin-bottom:1.4rem" id="otDesc">
+                        </p>
+                    </div>
+                    <div class="ot-tips-list" id="otTips"></div>
+                    <div style="text-align:center;margin-top:1.7rem"><button class="btn-outline" onclick="resetOT()">↩
+                            Try Again</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EXP: ANTI-BULLYING ── -->
+        <div class="exp-view" id="exp-bully">
+            <div class="exp-topbar">
+                <div class="exp-back" onclick="closeExp()">←</div>
+                <div>
+                    <div class="exp-eyebrow">Experience 7 of 7</div>
+                    <div class="exp-title">A Story About Courage 💛</div>
+                </div>
+            </div>
+            <div class="exp-body">
+                <div class="ab-story" id="abStory"></div>
+                <div class="ab-end-card" id="abEndCard">
+                    <div style="font-size:3rem;margin-bottom:.85rem">💛</div>
+                    <h3>You made a difference.</h3>
+                    <p id="abEndMsg"></p>
+                    <button class="btn-primary" onclick="resetBully()"
+                        style="background:linear-gradient(135deg,var(--a5),var(--a3));box-shadow:0 8px 24px rgba(255,207,110,.25)">↩
+                        Read Again</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* BG CANVAS */
+        (function () {
+            const cv = document.getElementById('bg-canvas'), ctx = cv.getContext('2d');
+            let W, H, pts = [];
+            const c = ['rgba(180,142,255,', 'rgba(82,221,184,', 'rgba(255,143,173,', 'rgba(125,200,255,'];
+            function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight }
+            resize(); window.addEventListener('resize', resize);
+            function mk() { return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .17, vy: -Math.random() * .26 - .05, r: Math.random() * 1.55 + .28, a: Math.random() * .32 + .05, c: c[Math.floor(Math.random() * c.length)] } }
+            for (let i = 0; i < 90; i++)pts.push(mk());
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                pts.forEach(p => {
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.c + p.a + ')'; ctx.fill();
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.y < -10 || p.x < -10 || p.x > W + 10) Object.assign(p, mk(), { y: H + 10, x: Math.random() * W });
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        /* PARTICLES */
+        (function () {
+            const c = document.getElementById('sdParticles'); if (!c) return;
+            const colors = ['rgba(180,142,255,.5)', 'rgba(82,221,184,.42)', 'rgba(255,143,173,.42)', 'rgba(255,207,110,.32)'];
+            for (let i = 0; i < 20; i++) {
+                const d = document.createElement('div'); d.className = 'fp';
+                const sz = Math.random() * 5.5 + 2;
+                d.style.cssText = `width:${sz}px;height:${sz}px;background:${colors[Math.floor(Math.random() * colors.length)]};left:${Math.random() * 100}%;bottom:-10px;animation-duration:${7 + Math.random() * 9}s;animation-delay:${Math.random() * 9}s`;
+                c.appendChild(d);
+            }
+        })();
+
+        /* OPEN / CLOSE EXPERIENCE */
+        const EXP_LABELS = { quiz: 'Personality Quiz', strength: 'Strength Map', wai: 'Who Am I?', study: 'Study Style', emotion: 'Emotion Radar', overthink: 'Overthinking', bully: 'Courage Story' };
+        function openExp(name) {
+            document.getElementById('sdHero').classList.add('hidden');
+            document.getElementById('sd-home').style.display = 'none';
+            document.querySelectorAll('.exp-view').forEach(v => v.classList.remove('active'));
+            document.getElementById('exp-' + name).classList.add('active');
+            const lbl = document.getElementById('navExpLabel');
+            lbl.textContent = EXP_LABELS[name] || ''; lbl.style.display = 'inline-flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (name === 'quiz') initQuiz();
+            if (name === 'strength') { initStrengthCanvas(); setTimeout(() => drawStrength(), 300) }
+            if (name === 'wai') initWAI();
+            if (name === 'study') initSSF();
+            if (name === 'emotion') initEmotion();
+            if (name === 'overthink') initOT();
+            if (name === 'bully') initBully();
+        }
+        function closeExp() {
+            document.querySelectorAll('.exp-view').forEach(v => v.classList.remove('active'));
+            document.getElementById('sdHero').classList.remove('hidden');
+            document.getElementById('sd-home').style.display = '';
+            document.getElementById('navExpLabel').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* SCROLL REVEAL */
+        const ro = new IntersectionObserver(e => { e.forEach(x => { if (x.isIntersecting) x.target.classList.add('vis') }) }, { threshold: .08 });
+        document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+        /* ══ PERSONALITY QUIZ ══ */
+        const QUIZ = [
+            { q: "When you're in a new group of people, you usually…", opts: ["Jump in and start conversations easily", "Wait a bit, then open up slowly", "Observe quietly and speak only when needed", "Feel drained but try your best"] },
+            { q: "A tough problem appears. Your first instinct is to…", opts: ["Think it through alone until you find the answer", "Talk it out with someone you trust", "Trust your gut and act quickly", "Research everything before deciding"] },
+            { q: "Which feels most like you after school?", opts: ["Energized — I love being around people", "I need some quiet time to recharge", "It depends on my mood that day", "Usually tired, but content"] },
+            { q: "When you create something, you care most about…", opts: ["It being beautiful and expressive", "It solving a real problem", "It connecting with other people", "It being unique and never seen before"] },
+            { q: "A friend is upset. You tend to…", opts: ["Listen quietly and hold space for them", "Try to fix the problem and offer solutions", "Distract them with something fun", "Share your own similar experience"] },
+            { q: "Which word feels most like your inner world?", opts: ["Curious 🌌", "Warm 🌻", "Brave 🔥", "Calm 🌊"] },
+        ];
+        const PERSONALITIES = [
+            { type: "The Dreamer", emoji: "🌌", sub: "Imaginative · Intuitive · Deep", desc: "Your mind is a universe of ideas, always wondering 'what if'. You feel things deeply and see beauty where others see the ordinary. You're most alive when creating, imagining, or connecting with something meaningful.", traits: ["Creative", "Empathetic", "Thoughtful", "Visionary", "Sensitive"] },
+            { type: "The Builder", emoji: "🔧", sub: "Analytical · Practical · Focused", desc: "You're the one who turns ideas into reality. Problems are puzzles you love to solve. Detail-oriented and driven, you build things that last — whether it's a project, a friendship, or a plan for the future.", traits: ["Logical", "Reliable", "Patient", "Strategic", "Resourceful"] },
+            { type: "The Connector", emoji: "🌻", sub: "Social · Warm · Caring", desc: "People are your superpower. You have a rare gift for making others feel seen, heard, and safe. You thrive in community, and your warmth makes you someone people naturally turn to in tough times.", traits: ["Warm", "Generous", "Loyal", "Expressive", "Intuitive"] },
+            { type: "The Explorer", emoji: "🧭", sub: "Bold · Curious · Free-spirited", desc: "You live for discovery. New experiences, bold ideas, and untested paths excite you. You bring energy and spontaneity to everything you do, and you remind everyone around you that life is an adventure.", traits: ["Adventurous", "Confident", "Adaptable", "Curious", "Original"] },
+        ];
+        let qIdx = 0, scores = [0, 0, 0, 0];
+        function initQuiz() { qIdx = 0; scores = [0, 0, 0, 0]; document.getElementById('quizWrap').style.display = ''; document.getElementById('pCard').style.display = 'none'; renderQ() }
+        function renderQ() {
+            const q = QUIZ[qIdx];
+            document.getElementById('qCount').textContent = `Question ${qIdx + 1} of ${QUIZ.length}`;
+            document.getElementById('quizProg').style.width = `${(qIdx / QUIZ.length) * 100}%`;
+            document.getElementById('qText').textContent = q.q;
+            const el = document.getElementById('qOpts'); el.innerHTML = '';
+            ['A', 'B', 'C', 'D'].forEach((l, i) => {
+                const b = document.createElement('button'); b.className = 'opt';
+                b.innerHTML = `<span class="opt-letter">${l}</span>${q.opts[i]}`;
+                b.onclick = () => { document.querySelectorAll('#qOpts .opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); scores[i]++; document.getElementById('qNext').classList.add('show') };
+                el.appendChild(b);
+            });
+            document.getElementById('qNext').classList.remove('show');
+            document.getElementById('qNext').textContent = qIdx === QUIZ.length - 1 ? 'See My Result ✨' : 'Next Question →';
+        }
+        function nextQuestion() { if (!document.querySelector('#qOpts .opt.sel')) return; qIdx++; if (qIdx < QUIZ.length) renderQ(); else showPersonalityCard() }
+        function showPersonalityCard() {
+            document.getElementById('quizProg').style.width = '100%';
+            const p = PERSONALITIES[scores.indexOf(Math.max(...scores))];
+            document.getElementById('pEmoji').textContent = p.emoji; document.getElementById('pType').textContent = p.type;
+            document.getElementById('pSub').textContent = p.sub; document.getElementById('pDesc').textContent = p.desc;
+            document.getElementById('pTraits').innerHTML = p.traits.map(t => `<span class="result-tag">${t}</span>`).join('');
+            setTimeout(() => { document.getElementById('quizWrap').style.display = 'none'; document.getElementById('pCard').style.display = 'block' }, 350);
+        }
+        function retakeQuiz() { initQuiz() }
+
+        /* ══ STRENGTH CONSTELLATION ══ */
+        const STRENGTHS = [
+            { name: "Creativity", desc: "You bring original ideas and see the world in ways others can't. Art, writing, or problem-solving — you make it beautiful.", x: .5, y: .14, r: 22, c: "rgba(180,142,255,0.9)" },
+            { name: "Empathy", desc: "You feel what others feel. Your emotional intelligence helps people around you feel understood and safe.", x: .2, y: .3, r: 18, c: "rgba(255,143,173,0.9)" },
+            { name: "Curiosity", desc: "Your mind is always asking 'why?' and 'what if?'. This hunger for knowledge drives you to keep growing.", x: .78, y: .28, r: 20, c: "rgba(125,200,255,0.9)" },
+            { name: "Resilience", desc: "You bounce back. Life's challenges make you stronger, not smaller. You carry a quiet, unstoppable strength.", x: .15, y: .6, r: 16, c: "rgba(82,221,184,0.9)" },
+            { name: "Kindness", desc: "You make spaces safer and warmer just by being in them. Your care for others is one of your greatest gifts.", x: .82, y: .58, r: 17, c: "rgba(255,207,110,0.9)" },
+            { name: "Focus", desc: "When something matters, you give it everything. Your ability to concentrate deeply helps you achieve remarkable things.", x: .35, y: .73, r: 19, c: "rgba(180,142,255,0.7)" },
+            { name: "Courage", desc: "You face fear and move anyway. Whether it's speaking up, trying new things, or being honest — you're brave.", x: .65, y: .76, r: 21, c: "rgba(255,143,173,0.7)" },
+        ];
+        let scv = null, sctx = null, sDims = { w: 0, h: 0 }, sAnimId = null, sPulse = 0, sHover = -1;
+        function initStrengthCanvas() {
+            scv = document.getElementById('strength-canvas'); if (!scv) return; sctx = scv.getContext('2d');
+            function resize() { const w = scv.parentElement; scv.width = w.offsetWidth; scv.height = w.offsetHeight; sDims = { w: scv.width, h: scv.height } }
+            resize(); window.addEventListener('resize', () => { resize(); drawStrength() });
+            scv.addEventListener('mousemove', e => { const r = scv.getBoundingClientRect(); checkHover((e.clientX - r.left) * (scv.width / r.width), (e.clientY - r.top) * (scv.height / r.height), e.clientX, e.clientY, r) });
+            scv.addEventListener('mouseleave', () => { sHover = -1; document.getElementById('sTooltip').style.opacity = '0' });
+            scv.addEventListener('touchstart', e => { const r = scv.getBoundingClientRect(), t = e.touches[0]; checkHover((t.clientX - r.left) * (scv.width / r.width), (t.clientY - r.top) * (scv.height / r.height), t.clientX, t.clientY, r) });
+            const leg = document.getElementById('strengthLegend');
+            if (leg) leg.innerHTML = STRENGTHS.map(s => `<span style="background:var(--s2);border:1px solid var(--b1);border-radius:99px;padding:.28rem .78rem;font-size:.7rem;font-weight:600;color:var(--t2)">${s.name}</span>`).join('');
+            if (sAnimId) cancelAnimationFrame(sAnimId); drawStrength();
+        }
+        function checkHover(mx, my, cx, cy, rect) {
+            const tip = document.getElementById('sTooltip'); sHover = -1; tip.style.opacity = '0';
+            STRENGTHS.forEach((s, i) => {
+                if (Math.hypot(mx - s.x * sDims.w, my - s.y * sDims.h) < s.r + 14) {
+                    sHover = i; document.getElementById('sth4').textContent = s.name; document.getElementById('stp').textContent = s.desc;
+                    let tx = cx - rect.left + 16, ty = cy - rect.top - 60;
+                    if (tx > rect.width - 220) tx = cx - rect.left - 220;
+                    tip.style.left = tx + 'px'; tip.style.top = ty + 'px'; tip.style.opacity = '1';
+                }
+            });
+        }
+        function drawStrength() {
+            if (!sctx || !sDims.w) return; sPulse += .025; sctx.clearRect(0, 0, sDims.w, sDims.h);
+            [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [0, 5], [1, 6], [2, 3]].forEach(([a, b]) => {
+                const sa = STRENGTHS[a], sb = STRENGTHS[b];
+                const g = sctx.createLinearGradient(sa.x * sDims.w, sa.y * sDims.h, sb.x * sDims.w, sb.y * sDims.h);
+                g.addColorStop(0, sa.c.replace('0.9', '0.11').replace('0.7', '0.07')); g.addColorStop(1, sb.c.replace('0.9', '0.11').replace('0.7', '0.07'));
+                sctx.beginPath(); sctx.moveTo(sa.x * sDims.w, sa.y * sDims.h); sctx.lineTo(sb.x * sDims.w, sb.y * sDims.h); sctx.strokeStyle = g; sctx.lineWidth = 1; sctx.stroke();
+            });
+            STRENGTHS.forEach((s, i) => {
+                const x = s.x * sDims.w, y = s.y * sDims.h, isH = i === sHover, pulse = Math.sin(sPulse + i * .8), baseR = s.r + (isH ? 6 : 0), glowR = baseR + 14 + pulse * 8;
+                const g = sctx.createRadialGradient(x, y, 0, x, y, glowR); g.addColorStop(0, s.c.replace('0.9', '0.3').replace('0.7', '0.2')); g.addColorStop(1, 'transparent');
+                sctx.beginPath(); sctx.arc(x, y, glowR, 0, Math.PI * 2); sctx.fillStyle = g; sctx.fill();
+                sctx.beginPath(); sctx.arc(x, y, baseR + 4 + pulse * 3, 0, Math.PI * 2); sctx.strokeStyle = s.c.replace('0.9', '0.2').replace('0.7', '0.13'); sctx.lineWidth = 1; sctx.stroke();
+                const cg = sctx.createRadialGradient(x, y, 0, x, y, baseR); cg.addColorStop(0, 'rgba(255,255,255,.9)'); cg.addColorStop(.4, s.c); cg.addColorStop(1, s.c.replace('0.9', '0.36').replace('0.7', '0.26'));
+                sctx.beginPath(); sctx.arc(x, y, baseR, 0, Math.PI * 2); sctx.fillStyle = cg; sctx.fill();
+                sctx.font = `${isH ? 700 : 500} ${isH ? 13 : 11}px DM Sans,sans-serif`; sctx.fillStyle = isH ? 'rgba(237,232,248,.95)' : 'rgba(237,232,248,.58)'; sctx.textAlign = 'center'; sctx.fillText(s.name, x, y + baseR + 16);
+            });
+            sAnimId = requestAnimationFrame(drawStrength);
+        }
+
+        /* ══ WHO AM I ══ */
+        const WAI_CATS = [
+            { cat: "💫 How I feel inside", traits: ["Curious", "Calm", "Anxious", "Joyful", "Dreamy", "Thoughtful", "Restless", "Content"] },
+            { cat: "🌱 How I grow", traits: ["By reading", "Through experience", "Talking with others", "Creating things", "Watching & observing", "Making mistakes", "Alone time", "Challenges"] },
+            { cat: "💛 What I value", traits: ["Kindness", "Honesty", "Freedom", "Loyalty", "Creativity", "Achievement", "Connection", "Peace"] },
+            { cat: "🌟 My strengths", traits: ["Empathy", "Focus", "Humor", "Courage", "Patience", "Imagination", "Leadership", "Listening"] },
+        ];
+        let pickedTraits = new Set();
+        function initWAI() {
+            pickedTraits = new Set(); const el = document.getElementById('waiCats'); el.innerHTML = '';
+            WAI_CATS.forEach(c => {
+                const d = document.createElement('div'); d.className = 'trait-cat';
+                d.innerHTML = `<h4>${c.cat}</h4><div class="trait-grid">${c.traits.map(t => `<div class="trait-chip" onclick="toggleTrait(this,'${t}')">${t}</div>`).join('')}</div>`;
+                el.appendChild(d);
+            });
+            document.getElementById('waiSummary').classList.remove('show');
+        }
+        function toggleTrait(el, t) { if (pickedTraits.has(t)) { pickedTraits.delete(t); el.classList.remove('picked') } else { pickedTraits.add(t); el.classList.add('picked') } }
+        const ID_NAMES = { Curious: "The Seeker", Calm: "The Sage", Joyful: "The Sunbeam", Dreamy: "The Visionary", Thoughtful: "The Philosopher", Anxious: "The Guardian", Empathy: "The Empath", Courage: "The Trailblazer", Creativity: "The Maker", Kindness: "The Healer" };
+        function generateIdentity() {
+            if (pickedTraits.size < 3) { alert('Choose at least 3 traits ✨'); return }
+            const arr = [...pickedTraits], key = arr.find(t => ID_NAMES[t]), name = ID_NAMES[key] || 'The Unique Soul', top = arr.slice(0, 5);
+            document.getElementById('waiName').textContent = name;
+            document.getElementById('waiText').textContent = `You are ${name} — someone who carries ${top.slice(0, -1).join(', ')} and ${top[top.length - 1]} within them. These qualities aren't just traits; they are the language your soul speaks. You are becoming more yourself every day, and that is something extraordinary to celebrate.`;
+            const s = document.getElementById('waiSummary'); s.classList.add('show'); s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /* ══ STUDY STYLE FINDER ══ */
+        const SSF_Q = [
+            { q: "You have a huge test tomorrow. What feels most natural?", scenario: "It's Sunday night. Your notes are open, your phone's away, and you have 3 hours. How do you begin?", opts: [{ icon: "🖼️", t: "Visual", l: "Draw diagrams, color-code your notes, create mind maps" }, { icon: "🎧", t: "Auditory", l: "Play soft music, read notes aloud, listen to summaries" }, { icon: "✍️", t: "Practical", l: "Write out key facts repeatedly, do practice problems" }, { icon: "🎬", t: "Visual", l: "Watch YouTube explanations or animated videos" }] },
+            { q: "Which homework setup actually gets things done for you?", scenario: "You're choosing between different study spots. Which sounds like YOU?", opts: [{ icon: "📊", t: "Visual", l: "Quiet desk with colorful sticky notes and charts" }, { icon: "🎙️", t: "Auditory", l: "Coffee shop with background noise, listening to recorded notes" }, { icon: "🏃", t: "Practical", l: "Study table but I get up to write things out every 15 min" }, { icon: "🤝", t: "Auditory", l: "Study group where we explain things to each other" }] },
+            { q: "A concept just isn't clicking. What do you do?", scenario: "You've read the same paragraph three times. It still doesn't make sense.", opts: [{ icon: "🗺️", t: "Visual", l: "Google it and find a diagram or visual explanation" }, { icon: "🔊", t: "Auditory", l: "Call a friend or ask my teacher to explain it verbally" }, { icon: "🛠️", t: "Practical", l: "Find a worked example and solve a similar problem" }, { icon: "🎥", t: "Visual", l: "Find a short video that walks through it visually" }] },
+            { q: "When do you remember things the best?", scenario: "Looking back at your best exam performances — what was different?", opts: [{ icon: "🎨", t: "Visual", l: "When I drew it out or saw it illustrated somewhere" }, { icon: "🗣️", t: "Auditory", l: "When someone explained it to me or I said it out loud" }, { icon: "📝", t: "Practical", l: "When I practiced it over and over with real exercises" }, { icon: "💬", t: "Auditory", l: "When I taught it to someone else and heard myself say it" }] },
+            { q: "Which kind of class feels easiest to pay attention in?", scenario: "Think about your favourite classes — what do they have in common?", opts: [{ icon: "🖥️", t: "Visual", l: "Teachers who use slides, diagrams, and visual demos" }, { icon: "🎤", t: "Auditory", l: "Teachers who lecture, tell stories, or have great discussions" }, { icon: "🔬", t: "Practical", l: "Classes with labs, projects, or hands-on activities" }, { icon: "📽️", t: "Visual", l: "Classes with films, real images, or live demonstrations" }] },
+            { q: "You want to remember a new phone number. You…", scenario: "No pen, no phone to save it. You need to remember 8 digits for 5 minutes.", opts: [{ icon: "👁️", t: "Visual", l: "Picture the numbers visually in your mind like a photo" }, { icon: "🎵", t: "Auditory", l: "Repeat it out loud rhythmically until it sticks" }, { icon: "✏️", t: "Practical", l: "Trace the numbers on your palm with your finger" }, { icon: "🔢", t: "Auditory", l: "Turn it into a rhyme or melody in your head" }] },
+        ];
+        const SSF_STYLES = {
+            Visual: { emoji: "👁️", title: "Visual Learner", sub: "See it · Map it · Draw it", tips: ["Use color-coded notes and highlighters for different topics", "Create mind maps before starting a new chapter", "Convert text into diagrams, flowcharts, or timelines", "Use sticky notes with key ideas on your study wall", "Watch YouTube tutorials before reading textbooks"], videos: [{ title: "How to Make Mind Maps", url: "https://www.youtube.com/results?search_query=mind+map+study+technique", icon: "🗺️" }, { title: "Visual Note-Taking", url: "https://www.youtube.com/results?search_query=visual+note+taking+sketchnotes", icon: "🎨" }, { title: "Cornell Notes", url: "https://www.youtube.com/results?search_query=cornell+notes+method", icon: "📋" }] },
+            Auditory: { emoji: "🎧", title: "Auditory Learner", sub: "Say it · Hear it · Discuss it", tips: ["Record yourself reading notes and play them back", "Study with a friend and take turns explaining concepts", "Use text-to-speech apps to have your notes read to you", "Create rhymes, songs, or mnemonics for hard topics", "Join or form a study group — teaching others cements memory"], videos: [{ title: "Active Recall", url: "https://www.youtube.com/results?search_query=active+recall+study+technique", icon: "🔊" }, { title: "Feynman Technique", url: "https://www.youtube.com/results?search_query=feynman+technique+study", icon: "🗣️" }, { title: "Pomodoro Method", url: "https://www.youtube.com/results?search_query=pomodoro+technique+study", icon: "⏱️" }] },
+            Practical: { emoji: "✍️", title: "Practical Learner", sub: "Do it · Build it · Practise it", tips: ["Do as many practice problems as possible before tests", "Re-write notes from memory — then check what you missed", "Use flashcards with active recall (cover answer, then reveal)", "Take regular movement breaks to process information", "Build or create something related to what you're learning"], videos: [{ title: "Spaced Repetition", url: "https://www.youtube.com/results?search_query=spaced+repetition+anki+study", icon: "🃏" }, { title: "Practice Problems", url: "https://www.youtube.com/results?search_query=how+to+study+with+practice+problems", icon: "📝" }, { title: "Active Learning", url: "https://www.youtube.com/results?search_query=active+learning+study+techniques", icon: "⚡" }] },
+        };
+        let ssfIdx = 0, ssfScores = { Visual: 0, Auditory: 0, Practical: 0 }, ssfSel = null;
+        function initSSF() { document.getElementById('ssf-intro-screen').style.display = ''; document.getElementById('ssf-quiz-screen').style.display = 'none'; document.getElementById('ssf-result-screen').style.display = 'none' }
+        function startSSF() { ssfIdx = 0; ssfScores = { Visual: 0, Auditory: 0, Practical: 0 }; ssfSel = null; document.getElementById('ssf-intro-screen').style.display = 'none'; document.getElementById('ssf-quiz-screen').style.display = ''; renderSSF() }
+        function renderSSF() {
+            const q = SSF_Q[ssfIdx]; ssfSel = null;
+            document.getElementById('ssfProg').style.width = ((ssfIdx / 6) * 100) + '%';
+            document.getElementById('ssfCount').textContent = `Scenario ${ssfIdx + 1} of 6`;
+            document.getElementById('ssfQ').textContent = q.q; document.getElementById('ssfScenario').textContent = q.scenario;
+            document.getElementById('ssfNext').classList.remove('show');
+            document.getElementById('ssfOpts').innerHTML = q.opts.map(o => `<div class="opt" onclick="selectSSF(this,'${o.t}')"><span class="opt-icon">${o.icon}</span><span>${o.l}</span></div>`).join('');
+        }
+        function selectSSF(el, type) { document.querySelectorAll('#ssfOpts .opt').forEach(o => o.classList.remove('sel')); el.classList.add('sel'); ssfSel = type; document.getElementById('ssfNext').classList.add('show') }
+        function nextSSF() { if (!ssfSel) return; ssfScores[ssfSel] = (ssfScores[ssfSel] || 0) + 1; ssfIdx++; if (ssfIdx < SSF_Q.length) renderSSF(); else showSSFResult() }
+        function showSSFResult() {
+            document.getElementById('ssf-quiz-screen').style.display = 'none';
+            const total = Object.values(ssfScores).reduce((a, b) => a + b, 0) || 1;
+            const winner = Object.entries(ssfScores).sort((a, b) => b[1] - a[1])[0][0];
+            const st = SSF_STYLES[winner];
+            document.getElementById('ssfResultEmoji').textContent = st.emoji;
+            document.getElementById('ssfResultType').textContent = st.title;
+            document.getElementById('ssfResultSub').textContent = st.sub;
+            const colors = { Visual: 'var(--a4)', Auditory: 'var(--a1)', Practical: 'var(--a2)' };
+            document.getElementById('ssfBars').innerHTML = Object.entries(ssfScores).map(([k, v]) => { const p = Math.round((v / total) * 100); return `<div class="ssf-bar-row"><div class="ssf-bar-label">${k}</div><div class="ssf-bar-track"><div class="ssf-bar-fill" style="background:${colors[k]};width:${p}%"></div></div><div class="ssf-bar-pct">${p}%</div></div>` }).join('');
+            document.getElementById('ssfPlanTitle').textContent = 'Your ' + st.title + ' Study Plan';
+            document.getElementById('ssfTips').innerHTML = st.tips.map(t => `<li>${t}</li>`).join('');
+            document.getElementById('ssfVideos').innerHTML = st.videos.map(v => `<a class="ssf-vid-link" href="${v.url}" target="_blank" rel="noopener"><span>${v.icon}</span>${v.title}</a>`).join('');
+            const res = document.getElementById('ssf-result-screen'); res.style.display = 'block';
+            res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => document.querySelectorAll('.ssf-bar-fill').forEach(b => { const w = b.style.width; b.style.width = '0'; requestAnimationFrame(() => b.style.width = w) }), 100);
+        }
+        function resetSSF() { initSSF() }
+
+        /* ══ EMOTION RADAR ══ */
+        const EMOTIONS = [
+            { emoji: "😊", name: "Happy", tag: "Joyful · Light", color: "rgba(255,207,110,.85)", desc: "Something good is alive in you right now. Happiness is a signal — honour it, share it, or let it simply fill you up. You don't need to explain it.", sugIcon: "🌻", sug: "Let yourself fully feel this. Share a kind word with someone today." },
+            { emoji: "😔", name: "Sad", tag: "Heavy · Tender", color: "rgba(125,200,255,.85)", desc: "Sadness is not weakness — it means something mattered to you. It's okay to sit with this feeling for a while without rushing to fix it.", sugIcon: "📝", sug: "Write a few honest sentences about what's weighing on you." },
+            { emoji: "😰", name: "Anxious", tag: "Worried · Tense", color: "rgba(180,142,255,.85)", desc: "Your mind is working overtime trying to protect you. Anxiety often shows up when things feel uncertain or out of control.", sugIcon: "🌬️", sug: "Try 4-7-8 breathing: inhale 4s, hold 7s, exhale 8s. Repeat 3 times." },
+            { emoji: "😤", name: "Angry", tag: "Frustrated · Fired up", color: "rgba(255,143,173,.85)", desc: "Anger tells you something important to you was crossed. It's valid. The goal isn't to erase it — it's to understand it before acting.", sugIcon: "🚶", sug: "Take a walk or move your body. Then write what made you angry." },
+            { emoji: "😴", name: "Tired", tag: "Drained · Quiet", color: "rgba(82,221,184,.65)", desc: "Your body and mind are asking for rest. Tiredness is your internal alarm — slow down, not speed up.", sugIcon: "💤", sug: "Give yourself real rest tonight. 30 minutes screen-free before sleep." },
+            { emoji: "😕", name: "Confused", tag: "Uncertain · Lost", color: "rgba(255,143,173,.6)", desc: "It's okay not to have everything figured out. Confusion is often the beginning of understanding — your brain is just processing.", sugIcon: "🗣️", sug: "Talk to someone you trust. Sometimes saying it out loud helps." },
+            { emoji: "🥰", name: "Loved", tag: "Warm · Connected", color: "rgba(255,207,110,.9)", desc: "You feel seen, cared for, and connected. Hold on to this feeling — and think about who you might pass it on to.", sugIcon: "💌", sug: "Tell someone you appreciate them today. It multiplies the feeling." },
+            { emoji: "😶", name: "Numb", tag: "Empty · Detached", color: "rgba(237,232,248,.4)", desc: "Sometimes emotions go quiet when you've been carrying too much for too long. Numbness is your system's way of resting.", sugIcon: "🌿", sug: "Gentle movement or a short walk in nature can help you reconnect." },
+            { emoji: "🤩", name: "Excited", tag: "Alive · Buzzing", color: "rgba(125,200,255,.9)", desc: "Something has lit you up. Excitement is creative fuel — use it, direct it, share it.", sugIcon: "✏️", sug: "Channel this energy: write, create, or plan something you've been putting off." },
+            { emoji: "😳", name: "Overwhelmed", tag: "Too much · Overloaded", color: "rgba(255,143,173,.9)", desc: "Too many things at once. Your brain is asking you to pause, not to push harder. One thing at a time.", sugIcon: "📋", sug: "Write down everything on your mind. Then choose only ONE thing to do next." },
+        ];
+        function initEmotion() {
+            document.getElementById('er-select-screen').style.display = ''; document.getElementById('er-result-screen').classList.remove('show');
+            document.getElementById('erRing').innerHTML = EMOTIONS.map((e, i) => `<div class="er-emotion" onclick="selectEmotion(${i})"><span class="er-emoji">${e.emoji}</span><span class="er-name">${e.name}</span></div>`).join('');
+        }
+        function selectEmotion(i) {
+            const e = EMOTIONS[i]; document.querySelectorAll('.er-emotion').forEach(el => el.classList.remove('active')); document.querySelectorAll('.er-emotion')[i].classList.add('active');
+            setTimeout(() => {
+                document.getElementById('er-select-screen').style.display = 'none';
+                document.getElementById('erBigEmoji').textContent = e.emoji; document.getElementById('erFeelingName').textContent = e.name; document.getElementById('erFeelingName').style.color = e.color;
+                document.getElementById('erFeelingTag').textContent = e.tag; document.getElementById('erFeelingDesc').textContent = e.desc; document.getElementById('erSugIcon').textContent = e.sugIcon; document.getElementById('erSugText').textContent = e.sug;
+                document.getElementById('er-result-screen').classList.add('show');
+            }, 220);
+        }
+        function resetEmotion() { document.getElementById('er-select-screen').style.display = ''; document.getElementById('er-result-screen').classList.remove('show'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+
+        /* ══ OVERTHINKING DETECTOR ══ */
+        const OT_Q = [
+            { q: "After a conversation, you often replay what you said and wonder if it came out wrong.", opts: ["Almost never", "Sometimes", "Often — yes, this is me", "Constantly, for hours"] },
+            { q: "When you have a decision to make, even a small one, you feel the need to consider every single possibility.", opts: ["Not really, I decide quickly", "A little bit", "Yes — I overanalyze most decisions", "Always. Even tiny choices are exhausting"] },
+            { q: "At night, your mind tends to…", opts: ["Switch off fairly easily", "Wander a bit before I sleep", "Go over the day repeatedly", "Race with worries and 'what ifs' for a long time"] },
+            { q: "When something bad might happen, you tend to imagine…", opts: ["That it'll probably be fine", "A couple of possible outcomes", "Multiple scenarios including worst cases", "Every possible thing that could go wrong in vivid detail"] },
+            { q: "You have a good moment — do you trust it, or does a part of you wait for something to go wrong?", opts: ["I enjoy it fully", "I enjoy it but sometimes worry", "Often I feel like something bad is coming", "Almost always — I can't fully enjoy good things"] },
+        ];
+        const OT_LEVELS = [
+            { min: 0, max: 5, emoji: "🌿", level: "Calm Mind", sub: "Low overthinking · Grounded", color: "var(--a2)", meterColor: "linear-gradient(90deg,var(--a2),var(--a4))", desc: "Your mind is generally at peace. You process situations without getting stuck in loops. Keep nurturing this balance — rest, movement, and meaningful connections are doing good work.", tips: ["Keep your journaling habit — reflection without rumination is healthy", "Practice gratitude to anchor your mind in what's going well", "Protect your calm by limiting social media before bed"] },
+            { min: 6, max: 10, emoji: "🌊", level: "Mild Thinker", sub: "Thoughtful · Occasionally loops", color: "var(--a4)", meterColor: "linear-gradient(90deg,var(--a4),var(--a1))", desc: "You think deeply, which is a strength — but sometimes your thoughts run a bit long. The line between useful reflection and overthinking is something you navigate most days.", tips: ["Set a '5-minute worry window' — allow yourself to think, then consciously stop", "When caught in a loop, ask: 'Is this useful thinking or just repeating?'", "Ground yourself with the 5-4-3-2-1 technique (5 things you see, 4 you hear…)"] },
+            { min: 11, max: 15, emoji: "🌀", level: "Active Overthinker", sub: "Mind in overdrive · Needs gentle breaks", color: "var(--a3)", meterColor: "linear-gradient(90deg,var(--a1),var(--a3))", desc: "Your mind is working very hard — often harder than the situation needs. You're not broken; your brain just needs some gentler tools to quiet down.", tips: ["Write your thoughts down to 'extract' them from your head", "Try box breathing: 4 seconds in, hold 4, out 4, hold 4", "Talk to someone you trust — saying thoughts out loud reduces their power", "Challenge 'what if' thoughts: 'What's the most likely outcome actually?'", "Be kind to yourself — overthinking often comes from caring deeply"] },
+        ];
+        let otIdx = 0, otScore = 0, otSel = null;
+        function initOT() { otIdx = 0; otScore = 0; otSel = null; document.getElementById('ot-quiz-screen').style.display = ''; document.getElementById('ot-result-screen').style.display = 'none'; renderOT() }
+        function renderOT() {
+            const q = OT_Q[otIdx]; otSel = null;
+            document.getElementById('otProg').style.width = ((otIdx / 5) * 100) + '%'; document.getElementById('otCount').textContent = `Question ${otIdx + 1} of 5`;
+            document.getElementById('otQ').textContent = q.q; document.getElementById('otNext').classList.remove('show');
+            document.getElementById('otOpts').innerHTML = q.opts.map((o, i) => `<div class="opt" onclick="selectOT(this,${i})">${o}</div>`).join('');
+        }
+        function selectOT(el, score) { document.querySelectorAll('#otOpts .opt').forEach(o => o.classList.remove('sel')); el.classList.add('sel'); otSel = score; document.getElementById('otNext').classList.add('show') }
+        function nextOT() { if (otSel === null) return; otScore += otSel; otIdx++; if (otIdx < OT_Q.length) renderOT(); else showOTResult() }
+        function showOTResult() {
+            document.getElementById('ot-quiz-screen').style.display = 'none';
+            const lvl = OT_LEVELS.find(l => otScore >= l.min && otScore <= l.max) || OT_LEVELS[2];
+            document.getElementById('otEmoji').textContent = lvl.emoji; document.getElementById('otLevel').textContent = lvl.level; document.getElementById('otLevel').style.color = lvl.color;
+            document.getElementById('otSub').textContent = lvl.sub; const pct = Math.round((otScore / 15) * 100);
+            document.getElementById('otMeterFill').style.background = lvl.meterColor; document.getElementById('otPct').textContent = pct + '% of max';
+            document.getElementById('otDesc').textContent = lvl.desc;
+            document.getElementById('otTips').innerHTML = lvl.tips.map((t, i) => `<div class="ot-tip"><div class="ot-tip-num">${i + 1}</div><span>${t}</span></div>`).join('');
+            const res = document.getElementById('ot-result-screen'); res.style.display = 'block'; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => { const f = document.getElementById('otMeterFill'); f.style.width = '0'; requestAnimationFrame(() => { f.style.width = pct + '%' }) }, 200);
+        }
+        function resetOT() { initOT() }
+
+        /* ══ ANTI-BULLYING STORY ══ */
+        const AB_STORY = [
+            { id: 's1', type: 'normal', narration: "It's Monday morning. Layla walks into the classroom alone, looking for a seat. She's new — started last week. She sets her bag down at an empty table.", speeches: [{ who: "Narrator", text: "The room is half-full. People are talking in their groups. Nobody looks up at Layla.", type: "victim" }], choices: [{ text: "👋 Wave at Layla and gesture to the empty seat next to you.", impact: { title: "Ripple of Kindness", text: "Layla's face softens. A tiny wave of relief. She walks over. You don't know it yet, but this becomes the first thread of a real friendship. One small gesture changed her entire week.", positive: true }, next: 's2a' }, { text: "📱 Stay on your phone. It's not your problem.", impact: { title: "The Cost of Silence", text: "Layla sits alone again. It's been like this every day for a week. She starts to believe she just doesn't belong anywhere. Loneliness this young can become a story someone tells themselves for years." }, next: 's2b' }] },
+            { id: 's2a', type: 'good', narration: "You're eating lunch with Layla and a few friends when Omar walks over and starts making loud comments about Layla's accent.", speeches: [{ who: "Omar", text: "'Why do you talk like that? Is that what they speak where you're from?'", type: "bully" }, { who: "Layla", text: "(looks down at her tray, says nothing)", type: "victim" }], choices: [{ text: "🛑 Say calmly: 'That's not cool, Omar. Leave it.'", impact: { title: "Standing Up Works", text: "Omar laughs it off and leaves. But something important happened: Layla saw that someone was in her corner. People who feel protected are more resilient. You made her feel less alone.", positive: true }, next: 's3' }, { text: "😬 Laugh nervously to avoid conflict.", impact: { title: "Accidental Permission", text: "Omar takes the laugh as approval. He continues. Layla quietly moves her tray. The damage isn't always from the bully — sometimes it's from the people who watched and chose not to speak." }, next: 's3' }] },
+            { id: 's2b', type: 'tense', narration: "Later that week, you notice Layla has started eating in the bathroom instead of the cafeteria. A classmate laughs and says she probably just can't handle it.", speeches: [{ who: "Classmate", text: "'She's too sensitive. She should just toughen up.'", type: "bully" }, { who: "You", text: "(you think about whether to say something)", type: "bystander" }], choices: [{ text: "💬 'Actually, avoiding the cafeteria because of how people treat you isn't being sensitive. It's surviving.'", impact: { title: "Naming It Matters", text: "The classmate goes quiet. You've said something that needed to be said. Even if Layla didn't hear it, you changed the conversation in the room.", positive: true }, next: 's3' }, { text: "🤐 Say nothing. Maybe the classmate has a point.", impact: { title: "How Myths Become Rules", text: "When nobody pushes back, these ideas spread. 'Toughen up' becomes the excuse people use to avoid helping. The burden lands entirely on the person who's already struggling." }, next: 's3' }] },
+            { id: 's3', type: 'tense', narration: "You find out that someone made a fake account using Layla's name and has been posting cruel things from it. People at school are believing it and avoiding her.", speeches: [{ who: "Friend", text: "'Did you see what Layla supposedly posted? That's honestly messed up.'", type: "bystander" }, { who: "You", text: "(you know it's not really her)", type: "bystander" }], choices: [{ text: "📣 Tell your friend: 'That account is fake. Someone is impersonating her. Don't share it.'", impact: { title: "Truth Travels Too", text: "Your friend pauses. Then shares what you said. The rumour starts to slow. Layla doesn't know who stopped it — but the tide began to turn because one person decided the truth was worth saying.", positive: true }, next: 's4' }, { text: "😶 Stay quiet. You don't want to be involved.", impact: { title: "Silence as Fuel", text: "The fake account spreads further. Layla is called to the counsellor's office because teachers think the posts are real. Without anyone speaking up, one person's lie becomes everyone's reality." }, next: 's4' }] },
+            { id: 's4', type: 'good', narration: "You decide to tell a trusted teacher about everything that's been happening to Layla. It feels risky — what if people call you a snitch?", speeches: [{ who: "You (thinking)", text: "'Is this the right thing to do? What if it makes things worse?'", type: "bystander" }, { who: "Teacher", text: "'Thank you for telling me. You did the right thing.'", type: "victim" }], choices: [{ text: "✅ Tell the teacher everything — the fake account, the comments, all of it.", impact: { title: "Telling Is Not Snitching", text: "The school investigates. The fake account is taken down. Layla is finally heard by an adult. This is what speaking up actually looks like — not perfect, not easy, but right.", positive: true }, next: 'end_good' }, { text: "❌ Decide it's too risky and say nothing.", impact: { title: "What Could Have Been", text: "Layla transfers schools three weeks later. You never find out if she was okay. The question stays with you: what if someone had spoken up sooner?" }, next: 'end_neutral' }] },
+        ];
+        function initBully() { document.getElementById('abEndCard').classList.remove('show'); renderABScene('s1') }
+        function renderABScene(id) {
+            const scene = AB_STORY.find(s => s.id === id); if (!scene) return;
+            const wrap = document.getElementById('abStory'); wrap.innerHTML = '';
+            const el = document.createElement('div'); el.className = `ab-scene scene-${scene.type}`;
+            el.innerHTML = `<div class="ab-scene-label">📖 Scene</div><p class="ab-narration">${scene.narration}</p>${scene.speeches.map(s => `<div class="ab-speech ${s.type}"><div class="ab-speech-who">${s.who}</div>${s.text}</div>`).join('')}<div class="ab-choices">${scene.choices.map((c, i) => `<div class="ab-choice" onclick="makeABChoice(${i},'${id}')">${c.text}</div>`).join('')}</div><div class="ab-impact" id="abImpact"></div><button class="ab-next-btn" id="abNextBtn">Continue →</button>`;
+            wrap.appendChild(el);
+        }
+        function makeABChoice(idx, sceneId) {
+            const scene = AB_STORY.find(s => s.id === sceneId), choice = scene.choices[idx];
+            document.querySelectorAll('.ab-choice').forEach((el, i) => { el.style.opacity = i === idx ? '1' : '0.4'; el.style.pointerEvents = 'none'; if (i === idx) el.style.borderColor = choice.impact.positive ? 'var(--a2)' : 'var(--a3)' });
+            document.getElementById('abImpact').innerHTML = `<div class="ab-impact-title">${choice.impact.title}</div>${choice.impact.text}`;
+            document.getElementById('abImpact').classList.add('show');
+            const btn = document.getElementById('abNextBtn'); btn.classList.add('show'); btn.onclick = () => advanceABStory(choice.next);
+        }
+        function advanceABStory(nextId) {
+            if (nextId.startsWith('end')) {
+                document.getElementById('abStory').innerHTML = '';
+                document.getElementById('abEndMsg').textContent = nextId === 'end_good' ?
+                    "Every time you spoke up, every small act of kindness, every moment you chose courage over comfort — it mattered. Real change starts with ordinary people deciding that someone else's dignity is worth protecting. That person was you." :
+                    "This story ended quietly. But in real life, stories like this don't end — they continue in the person who carried the hurt. We all have the power to write a different ending. Next time, you'll know.";
+                document.getElementById('abEndCard').classList.add('show'); document.getElementById('abEndCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else { renderABScene(nextId); document.getElementById('abStory').scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+        }
+        function resetBully() { document.getElementById('abEndCard').classList.remove('show'); initBully(); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+
+        window.addEventListener('load', () => { initStrengthCanvas(); setTimeout(() => drawStrength(), 300) });
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

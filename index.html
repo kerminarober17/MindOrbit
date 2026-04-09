@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindOrbit — Portal Between Two Worlds</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --cosmos-bg: #040d1e;
+            --cosmos-mid: #0b1d3a;
+            --cosmos-acc1: #6C63FF;
+            --cosmos-acc2: #00CFFF;
+            --cosmos-acc3: #3a0ca3;
+            --mind-bg: #0f0820;
+            --mind-mid: #1a0d2e;
+            --mind-acc1: #CDB4DB;
+            --mind-acc2: #FFD6E0;
+            --mind-acc3: #A8DADC;
+            --t1: #f4f0ff;
+            --t2: rgba(244, 240, 255, 0.62);
+            --t3: rgba(244, 240, 255, 0.32);
+            --b1: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.15);
+            --center-glow: rgba(180, 140, 255, 0.7);
+            --card-radius: 32px;
+            --transition-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        [data-theme="light"] {
+            --cosmos-bg: #d4e8ff;
+            --cosmos-mid: #b8d4f5;
+            --cosmos-acc1: #4361ee;
+            --cosmos-acc2: #0099cc;
+            --mind-bg: #fce4ec;
+            --mind-mid: #f3d9f8;
+            --mind-acc1: #9c6bb5;
+            --mind-acc2: #e8a0b0;
+            --mind-acc3: #6db5b8;
+            --t1: #1a0a2e;
+            --t2: rgba(26, 10, 46, 0.65);
+            --t3: rgba(26, 10, 46, 0.38);
+            --b1: rgba(100, 60, 180, 0.12);
+            --b2: rgba(100, 60, 180, 0.22);
+            --center-glow: rgba(108, 99, 255, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: #040d1e;
+            color: var(--t1);
+            overflow-x: hidden;
+            cursor: none;
+            transition: background 0.8s ease;
+        }
+
+        [data-theme="light"] body {
+            background: #d4e8ff;
+        }
+
+        /* ── CUSTOM CURSOR ── */
+        #cursor {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(180, 140, 255, 0.95);
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background 0.2s;
+            mix-blend-mode: screen;
+            box-shadow: 0 0 12px rgba(180, 140, 255, 0.6);
+        }
+
+        #cursor-ring {
+            position: fixed;
+            z-index: 9998;
+            pointer-events: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(180, 140, 255, 0.35);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s var(--transition-smooth), height 0.3s var(--transition-smooth), border-color 0.3s;
+        }
+
+        /* ── NOISE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 180px;
+        }
+
+        /* ── CANVAS ── */
+        #hero-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 2.5rem;
+            background: linear-gradient(180deg, rgba(4, 13, 30, 0.92) 0%, transparent 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        [data-theme="light"] nav {
+            background: linear-gradient(180deg, rgba(212, 232, 255, 0.92) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(100, 60, 180, 0.08);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: var(--t1);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+        }
+
+        .nav-orb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #6C63FF, #00CFFF, #CDB4DB, #FFD6E0, #6C63FF);
+            animation: spin 6s linear infinite;
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(108, 99, 255, 0.5);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .nav-logo em {
+            color: transparent;
+            background: linear-gradient(90deg, #6C63FF, #CDB4DB);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem
+        }
+
+        .theme-btn {
+            padding: 0.38rem 1rem;
+            border-radius: 99px;
+            border: 1px solid var(--b1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--t2);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.02em;
+        }
+
+        .theme-btn:hover {
+            border-color: rgba(180, 140, 255, 0.4);
+            color: var(--t1);
+            background: rgba(180, 140, 255, 0.08);
+        }
+
+        /* ── HERO SECTION ── */
+        #hero {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .split-left,
+        .split-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transition: width 0.6s var(--transition-smooth);
+        }
+
+        .split-left {
+            left: 0;
+            background: radial-gradient(ellipse 110% 110% at 0% 50%, rgba(11, 29, 58, 0.85) 0%, transparent 70%)
+        }
+
+        .split-right {
+            right: 0;
+            background: radial-gradient(ellipse 110% 110% at 100% 50%, rgba(26, 13, 46, 0.85) 0%, transparent 70%)
+        }
+
+        /* ── CENTER PORTAL (enhanced) ── */
+        .center-portal {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .portal-line {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(108, 99, 255, 0.2) 12%,
+                    rgba(160, 120, 255, 0.85) 35%,
+                    rgba(220, 180, 255, 1) 50%,
+                    rgba(255, 214, 224, 0.85) 65%,
+                    rgba(168, 218, 220, 0.2) 88%,
+                    transparent 100%);
+            animation: portalPulse 3s ease-in-out infinite;
+            filter: blur(0.5px);
+        }
+
+        /* Outer shimmer glow on the line */
+        .center-portal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(108, 99, 255, 0.06) 15%,
+                    rgba(180, 140, 255, 0.18) 45%,
+                    rgba(255, 214, 224, 0.18) 55%,
+                    rgba(168, 218, 220, 0.06) 85%,
+                    transparent 100%);
+            animation: portalPulse 3s ease-in-out infinite;
+            border-radius: 99px;
+            pointer-events: none;
+        }
+
+        @keyframes portalPulse {
+
+            0%,
+            100% {
+                opacity: 0.55;
+            }
+
+            50% {
+                opacity: 1;
+                filter: drop-shadow(0 0 10px rgba(180, 140, 255, 0.7));
+            }
+        }
+
+        .portal-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(180, 140, 255, 0.2) 0%, transparent 70%);
+            animation: glowBreath 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Portal spark particles */
+        .portal-spark {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(220, 180, 255, 0.9);
+            box-shadow: 0 0 6px rgba(220, 180, 255, 0.8);
+            animation: sparkFloat linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkFloat {
+            0% {
+                opacity: 0;
+                transform: translateX(calc(-50% + var(--sx, 0px))) translateY(var(--sy-start, 60vh));
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(calc(-50% + var(--sx, 0px))) translateY(var(--sy-end, -20vh));
+            }
+        }
+
+        @keyframes glowBreath {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* ── HERO CONTENT ── */
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            max-width: 880px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--t3);
+            border: 1px solid var(--b1);
+            padding: 0.32rem 1rem;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.04);
+            margin-bottom: 2rem;
+            animation: fadeUp 0.7s ease both;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-eyebrow span {
+            color: var(--cosmos-acc1)
+        }
+
+        .hero-eyebrow span.b {
+            color: var(--mind-acc1)
+        }
+
+        .hero-eyebrow .divider {
+            width: 1px;
+            height: 10px;
+            background: var(--b2);
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.4rem, 9.5vw, 7.8rem);
+            line-height: 0.92;
+            letter-spacing: -3px;
+            animation: fadeUp 0.7s 0.1s ease both;
+            position: relative;
+            margin-bottom: 0.1em;
+        }
+
+        .title-beyond {
+            display: block;
+            color: var(--t1);
+            text-shadow: 0 0 80px rgba(180, 140, 255, 0.25), 0 2px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .title-verse {
+            display: block;
+            font-style: italic;
+            background: linear-gradient(105deg, #7B72FF 0%, #B08CFF 30%, #E8C8FF 50%, #FFD6E0 70%, #A8DADC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 220% auto;
+            animation: shimmer 7s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 220% center
+            }
+        }
+
+        .hero-sub {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(0.97rem, 2vw, 1.2rem);
+            color: var(--t2);
+            max-width: 520px;
+            margin: 1.8rem auto 0.6rem;
+            line-height: 1.75;
+            animation: fadeUp 0.7s 0.2s ease both;
+        }
+
+        .hero-lead {
+            font-size: 0.86rem;
+            color: var(--t3);
+            margin-bottom: 2.6rem;
+            animation: fadeUp 0.7s 0.28s ease both;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── CTA BUTTONS (enhanced) ── */
+        .cta-row {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeUp 0.7s 0.35s ease both;
+        }
+
+        .cta-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2.4rem;
+            border-radius: 99px;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s, filter 0.3s;
+            border: none;
+            letter-spacing: 0.03em;
+            overflow: hidden;
+        }
+
+        /* Shimmer sweep on hover */
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transition: left 0.5s ease;
+            pointer-events: none;
+        }
+
+        .cta-btn:hover::after {
+            left: 160%;
+        }
+
+        .cta-cosmos {
+            background: linear-gradient(135deg, #5C54EF, #00CFFF);
+            color: #fff;
+            box-shadow: 0 0 32px rgba(108, 99, 255, 0.5), 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .cta-cosmos:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 0 55px rgba(108, 99, 255, 0.75), 0 10px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-mind {
+            background: linear-gradient(135deg, #D4B8E0, #FFD6E0);
+            color: #1a0830;
+            box-shadow: 0 0 32px rgba(205, 180, 219, 0.45), 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-mind:hover {
+            transform: translateY(-5px) scale(1.03);
+            filter: brightness(1.06);
+            box-shadow: 0 0 55px rgba(205, 180, 219, 0.7), 0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .cta-btn .cta-icon {
+            font-size: 1.1rem;
+            transition: transform 0.3s var(--transition-smooth)
+        }
+
+        .cta-cosmos:hover .cta-icon {
+            transform: translateX(4px)
+        }
+
+        .cta-mind:hover .cta-icon {
+            transform: rotate(20deg) scale(1.15)
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── WORLD LABELS ── */
+        .world-labels {
+            position: absolute;
+            bottom: 3rem;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 3.5rem;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .wlabel {
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeUp 1s 0.6s ease both;
+        }
+
+        .wlabel-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 6px currentColor;
+        }
+
+        .wlabel.cosmos {
+            color: rgba(108, 99, 255, 0.75)
+        }
+
+        .wlabel.cosmos .wlabel-dot {
+            background: #6C63FF
+        }
+
+        .wlabel.mind {
+            color: rgba(205, 180, 219, 0.75)
+        }
+
+        .wlabel.mind .wlabel-dot {
+            background: #CDB4DB
+        }
+
+        /* Scroll hint */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            animation: fadeUp 1s 1s ease both;
+            pointer-events: none;
+        }
+
+        .scroll-hint-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(180, 140, 255, 0.6), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scaleY(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1.1);
+            }
+        }
+
+        /* ── PREVIEW CARDS (enhanced) ── */
+        #cards {
+            position: relative;
+            z-index: 10;
+            padding: 6rem 2rem 5rem;
+            background: linear-gradient(180deg, transparent, rgba(4, 13, 30, 0.97) 18%, rgba(4, 13, 30, 1) 100%);
+        }
+
+        [data-theme="light"] #cards {
+            background: linear-gradient(180deg, transparent, rgba(220, 235, 255, 0.97) 18%, #e8f0ff 100%);
+        }
+
+        .cards-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .section-eyebrow::before,
+        .section-eyebrow::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--b2));
+        }
+
+        .section-eyebrow::after {
+            background: linear-gradient(90deg, var(--b2), transparent);
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .preview-card {
+            border-radius: var(--card-radius);
+            padding: 2.4rem 2.2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--transition-smooth), box-shadow 0.4s;
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+
+        /* Tilt effect via JS class */
+        .preview-card:hover {
+            transform: translateY(-10px) perspective(800px) rotateX(2deg);
+        }
+
+        .preview-card.cosmos-card {
+            background: linear-gradient(145deg, rgba(8, 22, 50, 0.95), rgba(45, 35, 105, 0.8));
+            border: 1px solid rgba(108, 99, 255, 0.22);
+            box-shadow: 0 4px 40px rgba(108, 99, 255, 0.1), inset 0 1px 0 rgba(108, 99, 255, 0.12);
+        }
+
+        .preview-card.cosmos-card:hover {
+            box-shadow: 0 20px 70px rgba(108, 99, 255, 0.35), inset 0 1px 0 rgba(108, 99, 255, 0.2);
+        }
+
+        .preview-card.mind-card {
+            background: linear-gradient(145deg, rgba(20, 10, 42, 0.95), rgba(68, 35, 90, 0.8));
+            border: 1px solid rgba(205, 180, 219, 0.18);
+            box-shadow: 0 4px 40px rgba(205, 180, 219, 0.06), inset 0 1px 0 rgba(205, 180, 219, 0.1);
+        }
+
+        .preview-card.mind-card:hover {
+            box-shadow: 0 20px 70px rgba(205, 180, 219, 0.28), inset 0 1px 0 rgba(205, 180, 219, 0.18);
+        }
+
+        [data-theme="light"] .preview-card.cosmos-card {
+            background: linear-gradient(145deg, rgba(175, 205, 255, 0.85), rgba(145, 165, 255, 0.6));
+            box-shadow: 0 4px 40px rgba(108, 99, 255, 0.15);
+        }
+
+        [data-theme="light"] .preview-card.mind-card {
+            background: linear-gradient(145deg, rgba(255, 215, 232, 0.85), rgba(215, 195, 238, 0.6));
+            box-shadow: 0 4px 40px rgba(205, 180, 219, 0.15);
+        }
+
+        /* Card top accent bar */
+        .preview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
+        }
+
+        .cosmos-card::before {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.6), rgba(0, 207, 255, 0.6));
+        }
+
+        .mind-card::before {
+            background: linear-gradient(90deg, rgba(205, 180, 219, 0.6), rgba(255, 214, 224, 0.6));
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glowBreath 4s ease-in-out infinite;
+        }
+
+        .cosmos-card .card-glow {
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.2), transparent 65%)
+        }
+
+        .mind-card .card-glow {
+            background: radial-gradient(circle, rgba(255, 214, 224, 0.18), transparent 65%)
+        }
+
+        .card-orbit {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 1px dashed rgba(108, 99, 255, 0.18);
+            animation: spin 15s linear infinite;
+        }
+
+        .card-orbit::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--cosmos-acc2);
+            transform: translateX(-50%);
+            box-shadow: 0 0 12px var(--cosmos-acc2), 0 0 4px rgba(0, 207, 255, 0.8);
+        }
+
+        .card-cloud {
+            position: absolute;
+            bottom: 12px;
+            right: 14px;
+            font-size: 3.8rem;
+            opacity: 0.1;
+            animation: floatSlow 5s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatSlow {
+            from {
+                transform: translateY(0) rotate(-6deg)
+            }
+
+            to {
+                transform: translateY(-10px) rotate(6deg)
+            }
+        }
+
+        .card-icon {
+            font-size: 2.6rem;
+            margin-bottom: 1.1rem;
+            display: block;
+            filter: drop-shadow(0 0 12px rgba(108, 99, 255, 0.3));
+        }
+
+        .mind-card .card-icon {
+            filter: drop-shadow(0 0 12px rgba(205, 180, 219, 0.3));
+        }
+
+        .card-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 0.55rem;
+        }
+
+        .cosmos-card .card-label {
+            color: var(--cosmos-acc2)
+        }
+
+        .mind-card .card-label {
+            color: var(--mind-acc1)
+        }
+
+        /* Feature tags on cards */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.18rem 0.6rem;
+            border-radius: 99px;
+        }
+
+        .cosmos-card .card-tag {
+            background: rgba(108, 99, 255, 0.15);
+            border: 1px solid rgba(108, 99, 255, 0.25);
+            color: rgba(0, 207, 255, 0.8);
+        }
+
+        .mind-card .card-tag {
+            background: rgba(205, 180, 219, 0.12);
+            border: 1px solid rgba(205, 180, 219, 0.2);
+            color: var(--mind-acc1);
+        }
+
+        .card-title-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+            letter-spacing: -0.3px;
+        }
+
+        .card-desc {
+            font-size: 0.87rem;
+            color: var(--t2);
+            line-height: 1.7;
+            max-width: 290px;
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1.4rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.5rem 1.2rem;
+            border-radius: 99px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            transition: all 0.25s var(--transition-smooth);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .cosmos-card .card-cta {
+            background: rgba(108, 99, 255, 0.18);
+            color: var(--cosmos-acc2);
+            border: 1px solid rgba(108, 99, 255, 0.28);
+        }
+
+        .cosmos-card .card-cta:hover {
+            background: rgba(108, 99, 255, 0.32);
+            transform: translateX(3px);
+        }
+
+        .mind-card .card-cta {
+            background: rgba(205, 180, 219, 0.13);
+            color: var(--mind-acc1);
+            border: 1px solid rgba(205, 180, 219, 0.22);
+        }
+
+        .mind-card .card-cta:hover {
+            background: rgba(205, 180, 219, 0.26);
+            transform: translateX(3px);
+        }
+
+        /* ── SMART CHOICE (redesigned) ── */
+        #choice {
+            position: relative;
+            z-index: 10;
+            padding: 5rem 2rem 6rem;
+            overflow: hidden;
+        }
+
+        #choice::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #04091a 0%, #060c1e 100%);
+            z-index: -1;
+        }
+
+        [data-theme="light"] #choice::before {
+            background: linear-gradient(180deg, #dde8f8 0%, #d4e0f5 100%);
+        }
+
+        /* Ambient glow behind choice section */
+        #choice::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(108, 99, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .choice-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-q {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+            font-style: italic;
+            margin-bottom: 0.6rem;
+            color: var(--t1);
+            letter-spacing: -0.5px;
+        }
+
+        .choice-sub {
+            font-size: 0.87rem;
+            color: var(--t3);
+            margin-bottom: 2.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        .choice-cards {
+            display: flex;
+            gap: 1.4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+
+        .choice-card {
+            flex: 1;
+            min-width: 210px;
+            max-width: 275px;
+            padding: 2rem 1.6rem;
+            border-radius: 26px;
+            border: 1.5px solid var(--b1);
+            background: rgba(255, 255, 255, 0.035);
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+        }
+
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: var(--b2);
+            border-radius: 26px 26px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--b2);
+            background: rgba(255, 255, 255, 0.055);
+        }
+
+        .choice-card:hover::before {
+            opacity: 1;
+        }
+
+        .choice-card.selected-cosmos {
+            border-color: rgba(108, 99, 255, 0.55);
+            background: rgba(108, 99, 255, 0.1);
+            box-shadow: 0 0 30px rgba(108, 99, 255, 0.15);
+        }
+
+        .choice-card.selected-cosmos::before {
+            background: linear-gradient(90deg, rgba(108, 99, 255, 0.7), rgba(0, 207, 255, 0.5));
+            opacity: 1;
+        }
+
+        .choice-card.selected-mind {
+            border-color: rgba(205, 180, 219, 0.55);
+            background: rgba(205, 180, 219, 0.08);
+            box-shadow: 0 0 30px rgba(205, 180, 219, 0.12);
+        }
+
+        .choice-card.selected-mind::before {
+            background: linear-gradient(90deg, rgba(205, 180, 219, 0.7), rgba(255, 214, 224, 0.5));
+            opacity: 1;
+        }
+
+        .choice-emoji {
+            font-size: 2.1rem;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .choice-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.2px;
+        }
+
+        .choice-hint {
+            font-size: 0.77rem;
+            color: var(--t3);
+            line-height: 1.55;
+        }
+
+        .choice-result {
+            padding: 1.4rem 2rem;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            color: var(--t1);
+            display: none;
+            animation: fadeUp 0.45s var(--transition-smooth) both;
+            border: 1px solid var(--b1);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+            line-height: 1.65;
+        }
+
+        .choice-result.show {
+            display: block;
+        }
+
+        .choice-result strong {
+            display: block;
+            font-size: 1.06rem;
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.2px;
+        }
+
+        .result-cosmos strong {
+            color: var(--cosmos-acc2)
+        }
+
+        .result-mind strong {
+            color: var(--mind-acc1)
+        }
+
+        .choice-result a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            padding: 0.52rem 1.3rem;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Cabinet Grotesk', sans-serif;
+        }
+
+        .result-cosmos a {
+            background: rgba(108, 99, 255, 0.22);
+            color: #00CFFF;
+            border: 1px solid rgba(108, 99, 255, 0.32);
+        }
+
+        .result-cosmos a:hover {
+            background: rgba(108, 99, 255, 0.38);
+        }
+
+        .result-mind a {
+            background: rgba(205, 180, 219, 0.14);
+            color: var(--mind-acc1);
+            border: 1px solid rgba(205, 180, 219, 0.24);
+        }
+
+        .result-mind a:hover {
+            background: rgba(205, 180, 219, 0.28);
+        }
+
+        /* ── FOOTER (upgraded) ── */
+        footer {
+            position: relative;
+            z-index: 10;
+            padding: 2.2rem 2.8rem;
+            background: rgba(2, 7, 18, 0.99);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.4) 25%, rgba(205, 180, 219, 0.4) 75%, transparent);
+        }
+
+        [data-theme="light"] footer {
+            background: rgba(195, 215, 248, 0.99);
+        }
+
+        [data-theme="light"] footer::before {
+            background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.3) 25%, rgba(205, 180, 219, 0.3) 75%, transparent);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            color: var(--t2);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-logo-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #6C63FF, #CDB4DB, #6C63FF);
+            animation: spin 4s linear infinite;
+        }
+
+        .footer-note {
+            font-size: 0.73rem;
+            color: var(--t3);
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .footer-links a {
+            font-size: 0.73rem;
+            color: var(--t3);
+            text-decoration: none;
+            transition: color 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links a:hover {
+            color: var(--t1);
+        }
+
+        /* ── SCROLL-REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease, transform 0.75s var(--transition-smooth);
+        }
+
+        .reveal.vis {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 700px) {
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .world-labels {
+                display: none;
+            }
+
+            .cta-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav {
+                padding: 0.85rem 1.2rem;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-title {
+                letter-spacing: -1.5px;
+            }
+
+            .scroll-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Background canvas -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- NAV -->
+    <nav>
+        <a class="nav-logo" href="#">
+            <div class="nav-orb"></div>
+            Mind<em>Orbit</em>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()">🌐
+                AR</button>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light Mode</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="split-left" id="splitLeft"></div>
+        <div class="split-right" id="splitRight"></div>
+
+        <div class="center-portal">
+            <div class="portal-line"></div>
+            <div class="portal-glow"></div>
+            <div class="portal-spark"
+                style="--sx:-3px;--sy-start:80vh;--sy-end:10vh;animation-duration:4.2s;animation-delay:0s;width:3px;height:3px;">
+            </div>
+            <div class="portal-spark"
+                style="--sx:2px;--sy-start:70vh;--sy-end:5vh;animation-duration:5.1s;animation-delay:1.3s;width:2px;height:2px;background:rgba(255,214,224,0.9);">
+            </div>
+            <div class="portal-spark"
+                style="--sx:-1px;--sy-start:75vh;--sy-end:15vh;animation-duration:3.8s;animation-delay:2.7s;width:3px;height:3px;">
+            </div>
+            <div class="portal-spark"
+                style="--sx:3px;--sy-start:85vh;--sy-end:8vh;animation-duration:6s;animation-delay:0.8s;width:2px;height:2px;background:rgba(168,218,220,0.85);">
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span>Learniverse</span>
+                <span class="divider"></span>
+                <span class="b">Innerverse</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-beyond">Mind</span>
+                <span class="title-verse">Orbit</span>
+            </h1>
+            <p class="hero-sub">Go beyond learning… explore both the universe around you and the world within you.</p>
+            <p class="hero-lead">Choose your path and begin your journey.</p>
+            <div class="cta-row">
+                <a class="cta-btn cta-cosmos" href="learniverse.html">
+                    <span class="cta-icon">🚀</span> Enter Learniverse
+                </a>
+                <a class="cta-btn cta-mind" href="innerverse.html">
+                    <span class="cta-icon">🌿</span> Enter Innerverse
+                </a>
+            </div>
+        </div>
+
+        <div class="world-labels">
+            <div class="wlabel cosmos">
+                <div class="wlabel-dot"></div>
+                Cosmos · Knowledge · Exploration
+            </div>
+            <div class="wlabel mind">
+                Mind · Emotions · Calmness
+                <div class="wlabel-dot"></div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <!-- PREVIEW CARDS -->
+    <section id="cards">
+        <div class="cards-inner">
+            <div class="section-label">
+                <div class="section-eyebrow reveal">Explore Both Worlds</div>
+            </div>
+            <div class="preview-grid">
+                <div class="preview-card cosmos-card reveal" onclick="window.location='learniverse.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-orbit"></div>
+                    <span class="card-icon">🌌</span>
+                    <div class="card-label">Learniverse</div>
+                    <div class="card-tags">
+                        <span class="card-tag">English Learning</span>
+                        <span class="card-tag">Interactive Games</span>
+                        <span class="card-tag">Exploration</span>
+                    </div>
+                    <div class="card-title-text">Knowledge Through Exploration</div>
+                    <p class="card-desc">Learn English through games, adventures and cosmic exploration. Every lesson is
+                        a new planet to discover.</p>
+                    <a class="card-cta" href="learniverse.html">🚀 Launch →</a>
+                </div>
+                <div class="preview-card mind-card reveal" style="transition-delay:0.12s"
+                    onclick="window.location='innerverse.html'">
+                    <div class="card-glow"></div>
+                    <div class="card-cloud">🧠</div>
+                    <span class="card-icon">🧠</span>
+                    <div class="card-label">Innerverse</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Emotions</span>
+                        <span class="card-tag">Mindfulness</span>
+                        <span class="card-tag">Confidence</span>
+                    </div>
+                    <div class="card-title-text">Understand Your Inner World</div>
+                    <p class="card-desc">Understand emotions, build confidence, relax and grow your inner self. The
+                        universe within you is vast.</p>
+                    <a class="card-cta" href="innerverse.html">🌿 Enter →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART CHOICE -->
+    <section id="choice">
+        <div class="choice-inner">
+            <div class="choice-q reveal">What do you need today?</div>
+            <div class="choice-sub reveal">Tell us how you feel and we'll point the way.</div>
+            <div class="choice-cards reveal">
+                <div class="choice-card" id="cc-learn" onclick="pickChoice('learn')">
+                    <span class="choice-emoji">📘</span>
+                    <div class="choice-name">Learn something new</div>
+                    <div class="choice-hint">I want to explore, discover, and expand my knowledge today.</div>
+                </div>
+                <div class="choice-card" id="cc-calm" onclick="pickChoice('calm')">
+                    <span class="choice-emoji">💙</span>
+                    <div class="choice-name">Feel better & calmer</div>
+                    <div class="choice-hint">I need to slow down, understand my feelings, and find peace.</div>
+                </div>
+            </div>
+            <div class="choice-result reveal" id="choiceResult"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <div class="footer-logo-dot"></div>
+            Mind<em>Orbit</em>
+        </div>
+        <div class="footer-note">A portal between two worlds — knowledge and self.</div>
+        <div class="footer-links">
+            <a href="learniverse.html">Learniverse</a>
+            <a href="innerverse.html">Innerverse</a>
+        </div>
+    </footer>
+
+    <script>
+        /* ── CURSOR ── */
+        const cur = document.getElementById('cursor');
+        const ring = document.getElementById('cursor-ring');
+        let mx = -100, my = -100, rx = -100, ry = -100;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY });
+        (function animCursor() {
+            rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+            cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animCursor);
+        })();
+        document.querySelectorAll('a,button,.preview-card,.choice-card').forEach(el => {
+            el.addEventListener('mouseenter', () => { cur.style.width = '22px'; cur.style.height = '22px'; ring.style.width = '60px'; ring.style.height = '60px' });
+            el.addEventListener('mouseleave', () => { cur.style.width = '14px'; cur.style.height = '14px'; ring.style.width = '40px'; ring.style.height = '40px' });
+        });
+
+        /* ── CANVAS: DUAL PARTICLE SYSTEM ── */
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight }
+        resize(); window.addEventListener('resize', resize);
+
+        // Stars (cosmos side — left)
+        const stars = Array.from({ length: 220 }, () => ({
+            x: Math.random() * 0.55,
+            y: Math.random(),
+            r: Math.random() * 1.6 + 0.2,
+            alpha: Math.random() * 0.7 + 0.1,
+            twinkle: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.02 + 0.005
+        }));
+
+        // Soft particles (mind side — right)
+        const motes = Array.from({ length: 80 }, () => ({
+            x: 0.5 + Math.random() * 0.55,
+            y: Math.random(),
+            r: Math.random() * 3 + 1,
+            alpha: Math.random() * 0.4 + 0.05,
+            vx: (Math.random() - 0.5) * 0.0008,
+            vy: -Math.random() * 0.0006 - 0.0001,
+            hue: [320, 300, 180, 200][Math.floor(Math.random() * 4)],
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // Orbiting planets / orbs (cosmos)
+        const orbs = [
+            { cx: 0.12, cy: 0.4, r: 18, color: '#6C63FF', ring: true, speed: 0.0004, angle: 0 },
+            { cx: 0.28, cy: 0.65, r: 11, color: '#00CFFF', ring: false, speed: 0.0007, angle: 1.2 },
+            { cx: 0.08, cy: 0.72, r: 7, color: '#3a0ca3', ring: false, speed: 0.001, angle: 2.5 },
+        ];
+
+        // Floating clouds (mind side)
+        const clouds = Array.from({ length: 4 }, (_, i) => ({
+            x: 0.6 + Math.random() * 0.35,
+            y: 0.15 + Math.random() * 0.7,
+            w: Math.random() * 120 + 80,
+            h: Math.random() * 40 + 20,
+            alpha: Math.random() * 0.07 + 0.02,
+            vx: Math.random() * 0.00015 + 0.00005
+        }));
+
+        // Constellation lines
+        const constellations = [
+            [[0.05, 0.15], [0.12, 0.22], [0.18, 0.18], [0.15, 0.28]],
+            [[0.22, 0.55], [0.3, 0.5], [0.35, 0.58], [0.28, 0.62]],
+        ];
+
+        let mouseX = 0.5, targetSplit = 0.5, currentSplit = 0.5;
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX / window.innerWidth;
+            targetSplit = mouseX;
+        });
+
+        let t = 0;
+        function draw() {
+            t += 0.008;
+            ctx.clearRect(0, 0, W, H);
+            currentSplit += (targetSplit - currentSplit) * 0.04;
+
+            const splitX = currentSplit * W;
+
+            // ── COSMOS BG (left of split) ──
+            const cosmosGrad = ctx.createLinearGradient(0, 0, splitX, H);
+            cosmosGrad.addColorStop(0, '#020b1a');
+            cosmosGrad.addColorStop(0.5, '#050e22');
+            cosmosGrad.addColorStop(1, 'rgba(10,20,50,0.6)');
+            ctx.fillStyle = cosmosGrad;
+            ctx.fillRect(0, 0, splitX, H);
+
+            // Nebula glow cosmos
+            const neb = ctx.createRadialGradient(splitX * 0.3, H * 0.4, 0, splitX * 0.3, H * 0.4, splitX * 0.5);
+            neb.addColorStop(0, 'rgba(108,99,255,0.07)');
+            neb.addColorStop(1, 'transparent');
+            ctx.fillStyle = neb;
+            ctx.fillRect(0, 0, splitX, H);
+
+            // ── MIND BG (right of split) ──
+            const mindGrad = ctx.createLinearGradient(splitX, 0, W, H);
+            mindGrad.addColorStop(0, 'rgba(20,10,40,0.6)');
+            mindGrad.addColorStop(0.5, '#0f0820');
+            mindGrad.addColorStop(1, '#1a0d2e');
+            ctx.fillStyle = mindGrad;
+            ctx.fillRect(splitX, 0, W - splitX, H);
+
+            // Mind pink glow
+            const mindNeb = ctx.createRadialGradient(splitX + (W - splitX) * 0.6, H * 0.5, 0, splitX + (W - splitX) * 0.6, H * 0.5, (W - splitX) * 0.55);
+            mindNeb.addColorStop(0, 'rgba(205,180,219,0.06)');
+            mindNeb.addColorStop(1, 'transparent');
+            ctx.fillStyle = mindNeb;
+            ctx.fillRect(splitX, 0, W - splitX, H);
+
+            // ── CENTER BLEND GRADIENT ──
+            const blendW = Math.min(W * 0.18, 200);
+            const blend = ctx.createLinearGradient(splitX - blendW, 0, splitX + blendW, 0);
+            blend.addColorStop(0, 'rgba(108,99,255,0.0)');
+            blend.addColorStop(0.3, 'rgba(108,99,255,0.06)');
+            blend.addColorStop(0.5, 'rgba(180,140,255,0.12)');
+            blend.addColorStop(0.7, 'rgba(205,180,219,0.06)');
+            blend.addColorStop(1, 'rgba(205,180,219,0.0)');
+            ctx.fillStyle = blend;
+            ctx.fillRect(splitX - blendW, 0, blendW * 2, H);
+
+            // ── STARS ──
+            stars.forEach(s => {
+                s.twinkle += s.speed;
+                const a = s.alpha * (0.6 + 0.4 * Math.sin(s.twinkle));
+                const sx = s.x * W, sy = s.y * H;
+                if (sx > splitX + 30) return; // only cosmos side
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                const tw = Math.sin(s.twinkle) > 0.7 ? 0.3 : 0; // twinkle effect
+                ctx.fillStyle = tw > 0 ? `rgba(200,220,255,${a + tw})` : `rgba(180,200,255,${a})`;
+                ctx.fill();
+            });
+
+            // ── CONSTELLATIONS ──
+            ctx.strokeStyle = 'rgba(108,99,255,0.15)';
+            ctx.lineWidth = 0.8;
+            constellations.forEach(pts => {
+                ctx.beginPath();
+                pts.forEach((p, i) => {
+                    const cx = p[0] * W, cy = p[1] * H;
+                    if (cx < splitX + 20) { i === 0 ? ctx.moveTo(cx, cy) : ctx.lineTo(cx, cy) }
+                });
+                ctx.stroke();
+                pts.forEach(p => {
+                    if (p[0] * W < splitX + 20) {
+                        ctx.beginPath(); ctx.arc(p[0] * W, p[1] * H, 2, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(108,99,255,0.5)'; ctx.fill();
+                    }
+                });
+            });
+
+            // ── PLANETS ──
+            orbs.forEach(o => {
+                o.angle += o.speed * 60 * 0.016;
+                const ox = o.cx * W, oy = o.cy * H;
+                if (ox > splitX + 30) return;
+                // ring
+                if (o.ring) {
+                    ctx.save(); ctx.translate(ox, oy); ctx.scale(1, 0.3);
+                    ctx.beginPath(); ctx.arc(0, 0, o.r * 1.8, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(108,99,255,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+                    ctx.restore();
+                }
+                // glow
+                const pg = ctx.createRadialGradient(ox, oy, 0, ox, oy, o.r * 1.6);
+                pg.addColorStop(0, o.color + 'cc'); pg.addColorStop(1, 'transparent');
+                ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(ox, oy, o.r * 1.6, 0, Math.PI * 2); ctx.fill();
+                // body
+                ctx.beginPath(); ctx.arc(ox, oy, o.r, 0, Math.PI * 2);
+                ctx.fillStyle = o.color; ctx.fill();
+            });
+
+            // ── MIND MOTES ──
+            motes.forEach(m => {
+                m.x += m.vx; m.y += m.vy;
+                m.phase += 0.02;
+                if (m.y < -0.05) m.y = 1.05;
+                if (m.x < 0.5) m.x = 0.5;
+                if (m.x > 1.05) m.x = 0.5 + Math.random() * 0.5;
+                const mx = m.x * W, my = m.y * H;
+                const a = m.alpha * (0.6 + 0.4 * Math.sin(m.phase));
+                const mg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 2);
+                mg.addColorStop(0, `hsla(${m.hue},60%,80%,${a})`);
+                mg.addColorStop(1, 'transparent');
+                ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, m.r * 2, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // ── CLOUDS ──
+            clouds.forEach(c => {
+                c.x += c.vx;
+                if (c.x > 1.1) c.x = 0.5;
+                const cx = c.x * W, cy = c.y * H;
+                if (cx < splitX - 20) return;
+                const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, c.w);
+                cg.addColorStop(0, `rgba(205,180,219,${c.alpha * 1.5})`);
+                cg.addColorStop(0.5, `rgba(255,214,224,${c.alpha})`);
+                cg.addColorStop(1, 'transparent');
+                ctx.fillStyle = cg;
+                ctx.beginPath(); ctx.ellipse(cx, cy, c.w, c.h, 0, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // ── SPLIT DYNAMIC EFFECTS ──
+            // update DOM split overlay
+            const pct = currentSplit * 100;
+            document.getElementById('splitLeft').style.background =
+                `radial-gradient(ellipse ${Math.max(40, pct * 1.1)}% 100% at 0% 50%, rgba(11,29,58,0.75) 0%, transparent 70%)`;
+            document.getElementById('splitRight').style.background =
+                `radial-gradient(ellipse ${Math.max(40, (100 - pct) * 1.1)}% 100% at 100% 50%, rgba(20,10,40,0.75) 0%, transparent 70%)`;
+
+            // cursor color based on side
+            const cursorHue = mouseX < 0.5 ? `rgba(108,99,255,0.9)` : `rgba(205,180,219,0.9)`;
+            document.getElementById('cursor').style.background = cursorHue;
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        /* ── THEME TOGGLE ── */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        /* ── SMART CHOICE ── */
+        function pickChoice(type) {
+            document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected-cosmos', 'selected-mind'));
+            const result = document.getElementById('choiceResult');
+            if (type === 'learn') {
+                document.getElementById('cc-learn').classList.add('selected-cosmos');
+                result.className = 'choice-result result-cosmos show';
+                result.innerHTML = `
+          <strong>🚀 Learniverse is calling you!</strong>
+          Explore the cosmos of knowledge — learn English through interactive games, cosmic adventures, and challenges that make learning feel like exploring another universe.
+          <br><a href="learniverse.html">Enter Learniverse →</a>`;
+            } else {
+                document.getElementById('cc-calm').classList.add('selected-mind');
+                result.className = 'choice-result result-mind show';
+                result.innerHTML = `
+          <strong>🌿 Innerverse awaits you.</strong>
+          Step into a calming space where you understand your emotions, build confidence, breathe deeply, and grow from within. Your inner world is beautiful — let's explore it.
+          <br><a href="innerverse.html">Enter Innerverse →</a>`;
+            }
+        }
+
+        /* ── SCROLL REVEAL ── */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); observer.unobserve(e.target) } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

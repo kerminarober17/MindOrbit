@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Planet Story 🪐 — Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #06091a;
+            --panel: rgba(15, 22, 55, 0.85);
+            --border: rgba(168, 85, 247, 0.25);
+            --purple: #a855f7;
+            --pink: #f472b6;
+            --cyan: #38bdf8;
+            --green: #4ade80;
+            --yellow: #fbbf24;
+            --text: #f0e8ff;
+            --story-bg: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ── CURSOR ── */
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #fff 0%, #a855f7 50%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 16px 6px rgba(168, 85, 247, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ── STARS ── */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--d, 4s) infinite var(--dl, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .1
+            }
+
+            50% {
+                opacity: .85
+            }
+        }
+
+        /* ── FLOATING DUST PARTICLES ── */
+        .dust {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background: var(--c, rgba(168, 85, 247, 0.3));
+            animation: floatDust var(--fd, 20s) linear infinite var(--fdl, 0s);
+            width: var(--fs, 4px);
+            height: var(--fs, 4px);
+        }
+
+        @keyframes floatDust {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-100px) translateX(var(--fsx, 20px)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(6, 9, 26, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--pink);
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--purple);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        main {
+            padding-top: 72px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── PAGE WRAPPER ── */
+        #gameWrapper {
+            width: 100%;
+            max-width: 1050px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        @media(max-width:700px) {
+            #gameWrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── LEFT: PLANET BUILDER ── */
+        #planetSide {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .panel-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ── PLANET CANVAS ── */
+        #planetCanvas {
+            background: radial-gradient(ellipse at 30% 25%, rgba(100, 50, 200, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(50, 100, 200, 0.2) 0%, transparent 60%),
+                linear-gradient(180deg, #0a0820 0%, #06091a 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Planet body */
+        #planetBody {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #b87cf5 0%, #7c3aed 45%, #3730a3 100%);
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.5), 0 0 80px rgba(124, 58, 237, 0.25);
+            position: relative;
+            z-index: 5;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        #planetRing {
+            position: absolute;
+            width: 190px;
+            height: 40px;
+            border-radius: 50%;
+            border: 8px solid rgba(200, 150, 255, 0.25);
+            transform: rotateX(70deg);
+            z-index: 4;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        /* Planet elements (trees, stars, etc.) */
+        .planet-element {
+            position: absolute;
+            font-size: 1.4rem;
+            animation: floatElem var(--fe, 3s) ease-in-out infinite var(--fel, 0s);
+            z-index: 6;
+        }
+
+        @keyframes floatElem {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--fr, 0deg))
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(var(--fr, 0deg))
+            }
+        }
+
+        /* ── SCENE DESCRIPTION ── */
+        #sceneDesc {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.65);
+            min-height: 56px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ── PROGRESS INDICATORS ── */
+        #planetProgress {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .prog-badge {
+            padding: 0.25rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.4s;
+        }
+
+        .prog-badge.unlocked {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: var(--purple);
+            color: var(--purple);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        /* ── RIGHT: QUIZ + STORY ── */
+        #storySide {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        /* ── QUESTION CARD ── */
+        #questionCard {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        #qNumber {
+            font-size: 0.7rem;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        #qType {
+            font-size: 0.72rem;
+            padding: 0.15rem 0.7rem;
+            border-radius: 50px;
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: var(--purple);
+        }
+
+        #questionText {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        #choicesGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        @media(max-width:500px) {
+            #choicesGrid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .choice-btn {
+            padding: 0.7rem 1rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.92rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.3;
+        }
+
+        .choice-btn:hover {
+            background: rgba(168, 85, 247, 0.15);
+            border-color: var(--purple);
+        }
+
+        .choice-btn.selected {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .choice-btn.correct {
+            background: rgba(74, 222, 128, 0.15);
+            border-color: var(--green);
+            color: var(--green);
+            pointer-events: none;
+        }
+
+        .choice-btn.wrong {
+            background: rgba(248, 113, 113, 0.12);
+            border-color: #f87171;
+            color: #f87171;
+            pointer-events: none;
+        }
+
+        #submitBtn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            justify-content: center;
+            width: 100%;
+            padding: 0.85rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--purple), #7c3aed);
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 1rem;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
+        }
+
+        #submitBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.5);
+        }
+
+        #submitBtn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ── STORY PANEL ── */
+        #storyPanel {
+            background: var(--story-bg);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            border-radius: 22px;
+            padding: 1.3rem 1.5rem;
+            min-height: 100px;
+        }
+
+        #storyTitle {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: var(--pink);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #storyLines {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .story-line {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.5rem 0.8rem;
+            border-left: 2px solid var(--purple);
+            background: rgba(168, 85, 247, 0.06);
+            border-radius: 0 8px 8px 0;
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-15px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        /* ── FEEDBACK TOAST ── */
+        #feedbackToast {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 9, 26, 0.97);
+            border-radius: 50px;
+            padding: 0.65rem 1.8rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        #feedbackToast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-8px);
+        }
+
+        #feedbackToast.good {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        #feedbackToast.bad {
+            border-color: #f87171;
+            color: #f87171;
+        }
+
+        /* ── SCREENS ── */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(6, 9, 26, 0.97);
+            backdrop-filter: blur(8px);
+            padding: 1.5rem;
+        }
+
+        .screen-box {
+            max-width: 540px;
+            width: 100%;
+            text-align: center;
+            background: rgba(15, 22, 55, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+        }
+
+        .screen-box .big-icon {
+            font-size: 4.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .screen-box h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .screen-box p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .story-preview {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            text-align: left;
+            margin: 0.8rem 0 1.5rem;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .story-preview p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .btn-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--purple), #7c3aed);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-play:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .score-badge {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.4rem;
+            color: var(--yellow);
+            margin: 0.3rem 0;
+        }
+
+        /* answer reveal */
+        #answerReveal {
+            background: rgba(168, 85, 247, 0.06);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 14px;
+            padding: 0.7rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+            display: none;
+        }
+
+        #answerReveal.show {
+            display: block;
+        }
+
+        #answerReveal strong {
+            color: var(--green);
+        }
+
+        /* creativity meter */
+        #creativityMeter {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.7rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .cr-label {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .cr-track {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cr-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            border-radius: 8px;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .cr-pct {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            color: var(--pink);
+            white-space: nowrap;
+        }
+
+        /* name input styling */
+        .name-input-group {
+            margin: 1rem 0 1.5rem;
+            width: 100%;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .name-input:focus {
+            border-color: var(--purple);
+            background: rgba(168, 85, 247, 0.1);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+        }
+
+        .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="starfield"></div>
+    <div id="feedbackToast"></div>
+
+    <!-- START SCREEN -->
+    <div class="screen" id="startScreen">
+        <div class="screen-box">
+            <div class="big-icon">🪐</div>
+            <h2>Build Your Planet Story</h2>
+            <p>Answer English questions to build your own planet and write a unique story!<br>Every correct answer
+                unlocks a new character, place, or event on your planet. 🌟</p>
+
+            <div class="name-input-group">
+                <input type="text" id="studentNameInput" class="name-input"
+                    placeholder="Enter your name, Space Explorer..." maxlength="20"
+                    onkeydown="if(event.key==='Enter') startGame()">
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.9rem;">
+                <button class="btn-play" onclick="startGame()"><i class="fas fa-wand-magic-sparkles"></i> Build My
+                    Planet</button>
+                <a href="grade9.html" class="btn-secondary"><i class="fas fa-arrow-left"></i> Back to Grade 9</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINISH SCREEN -->
+    <div class="screen" id="finishScreen" style="display:none">
+        <div class="screen-box">
+            <div class="big-icon">🌌</div>
+            <h2>Your Story is Complete!</h2>
+            <div class="score-badge" id="finalScore">⭐ 80 pts</div>
+            <p>You built an amazing planet and told a wonderful story! Here's what happened:</p>
+            <div class="story-preview">
+                <p id="storyPreviewText"></p>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.9rem;">
+                <button class="btn-play" onclick="startGame()"><i class="fas fa-redo"></i> Build Another Story</button>
+                <a href="grade7.html" class="btn-secondary"><i class="fas fa-home"></i> Back to Grade 7</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="logo"><i class="fas fa-rocket"></i> Learniverse</a>
+            <a href="grade7.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Grade 7</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="gameWrapper">
+
+            <!-- LEFT: PLANET -->
+            <div id="planetSide">
+                <div class="panel-title">🪐 Your Planet</div>
+
+                <!-- Planet Canvas -->
+                <div id="planetCanvas">
+                    <div id="planetRing"></div>
+                    <div id="planetBody">🌑</div>
+                </div>
+
+                <!-- Creativity meter -->
+                <div id="creativityMeter">
+                    <div class="cr-label">Creativity Score</div>
+                    <div class="cr-track">
+                        <div class="cr-fill" id="crFill"></div>
+                    </div>
+                    <div class="cr-pct" id="crPct">0%</div>
+                </div>
+
+                <!-- Scene description -->
+                <div id="sceneDesc">Your planet is waiting to be discovered... Answer the questions to bring it to life!
+                </div>
+
+                <!-- Progress badges -->
+                <div id="planetProgress">
+                    <div class="prog-badge" id="badge-name">🌍 Name</div>
+                    <div class="prog-badge" id="badge-char">🧑 Character</div>
+                    <div class="prog-badge" id="badge-setting">🏔️ Setting</div>
+                    <div class="prog-badge" id="badge-event">⚡ Event</div>
+                    <div class="prog-badge" id="badge-ending">🏁 Ending</div>
+                </div>
+
+                <!-- Story Panel -->
+                <div id="storyPanel">
+                    <div id="storyTitle">📖 Your Story So Far…</div>
+                    <div id="storyLines">
+                        <div style="color:rgba(255,255,255,0.3);font-size:0.85rem;font-style:italic;">Your story will
+                            appear here as you answer questions…</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: QUIZ -->
+            <div id="storySide">
+                <div class="panel-title">✨ Story Builder Questions</div>
+
+                <!-- Creativity score small display -->
+                <div style="color:rgba(255,255,255,0.5);font-size:0.82rem;">Answer correctly to unlock more elements for
+                    your planet!</div>
+
+                <!-- Question Card -->
+                <div id="questionCard">
+                    <div id="qNumber">
+                        <span>Question <span id="qNum">1</span> of <span id="qTotal">10</span></span>
+                        <span id="qType">Grammar</span>
+                    </div>
+                    <div id="questionText">Loading question…</div>
+                    <div id="choicesGrid"></div>
+                    <div id="answerReveal"></div>
+                    <button id="submitBtn" onclick="submitAnswer()" disabled>
+                        <i class="fas fa-wand-magic-sparkles"></i> Confirm Answer
+                    </button>
+                </div>
+
+                <!-- Next button -->
+                <button id="nextBtn" onclick="nextQuestion()"
+                    style="display:none;width:100%;padding:0.85rem;border-radius:50px;background:rgba(168,85,247,0.15);border:1px solid var(--purple);color:var(--purple);font-size:1rem;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.2s;">
+                    Continue Story <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ── CURSOR ──
+        const cur = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+
+        // ── STARS ──
+        (function () {
+            const sf = document.getElementById('starfield');
+            for (let i = 0; i < 150; i++) {
+                const s = document.createElement('div'); s.className = 'star';
+                const sz = Math.random() * 2.5 + 0.4;
+                s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 5 + 2}s;--dl:${Math.random() * 6}s;`;
+                sf.appendChild(s);
+            }
+            // Dust
+            const colors = ['rgba(168,85,247,0.3)', 'rgba(244,114,182,0.3)', 'rgba(56,189,248,0.25)'];
+            for (let i = 0; i < 18; i++) {
+                const d = document.createElement('div'); d.className = 'dust';
+                const sz = (Math.random() * 4 + 2) + 'px';
+                d.style.cssText = `left:${Math.random() * 100}%;--fs:${sz};--c:${colors[i % 3]};--fd:${15 + Math.random() * 20}s;--fdl:${Math.random() * 15}s;--fsx:${(Math.random() - 0.5) * 100}px;`;
+                document.body.appendChild(d);
+            }
+        })();
+
+        // ── QUESTIONS BANK ──
+        const QUESTIONS = [
+            {
+                type: 'Vocabulary',
+                text: 'Scientists ............ new planets and stars using powerful telescopes.',
+                choices: ['clean', 'discover', 'build', 'repair'],
+                correct: 1,
+                storyUnlock: 'name',
+                storyLine: 'In the vast observatory of {PLANET_NAME}, the journey of discovery begins...',
+                planetEmoji: '🔭', planetScene: 'A giant telescope points towards the stars!', badge: 'badge-name'
+            },
+            {
+                type: 'Vocabulary',
+                text: 'The museum contains many ............ objects from ancient civilizations.',
+                choices: ['historical', 'plastic', 'modern', 'daily'],
+                correct: 0,
+                storyUnlock: 'char',
+                storyLine: '{CHARACTER} loved exploring historical mysteries, searching for secrets of the past.',
+                planetEmoji: '🏺', planetScene: 'Ancient vases and statues appear!', badge: 'badge-char'
+            },
+            {
+                type: 'Vocabulary',
+                text: 'The pirate played a tune on a strange musical ............ he found on the ship.',
+                choices: ['tool', 'box', 'instrument', 'weapon'],
+                correct: 2,
+                storyUnlock: 'setting',
+                storyLine: 'The sound of the mysterious instrument echoed through the crystal mountains of {PLANET_NAME}.',
+                planetEmoji: '🪕', planetScene: 'Musical notes float through the air!', badge: 'badge-setting'
+            },
+            {
+                type: 'Vocabulary',
+                text: 'Long ago, ............ sailed the oceans searching for treasure and adventure.',
+                choices: ['pirates', 'soldiers', 'farmers', 'travelers'],
+                correct: 0,
+                storyUnlock: 'event',
+                storyLine: 'Suddenly, a group of space pirates landed, looking for the legendary treasure of the galaxy!',
+                planetEmoji: '🏴‍☠️', planetScene: 'A pirate ship lands on the glowing coast!', badge: 'badge-event'
+            },
+            {
+                type: 'Vocabulary',
+                text: 'Climbing a high mountain is one of the greatest ............ for any explorer.',
+                choices: ['games', 'challenges', 'holidays', 'rewards'],
+                correct: 1,
+                storyUnlock: 'ending',
+                storyLine: 'After overcoming many challenges, {CHARACTER} finally reached the peak of the highest mountain.',
+                planetEmoji: '🏔️', planetScene: 'A flag is planted on the highest peak!', badge: 'badge-ending'
+            },
+            {
+                type: 'Vocabulary',
+                text: 'The school trip will ............ a visit to the museum and a boat tour.',
+                choices: ['include', 'miss', 'forget', 'avoid'],
+                correct: 0,
+                storyUnlock: 'bonus',
+                storyLine: 'The adventure will include many surprises that no one expected!',
+                planetEmoji: '🚢', planetScene: 'A futuristic boat sails on a glowing river!', badge: null
+            },
+            {
+                type: 'Vocabulary',
+                text: 'The students designed their projects ............ to impress the judges.',
+                choices: ['slowly', 'carelessly', 'creatively', 'badly'],
+                correct: 2,
+                storyUnlock: 'bonus',
+                storyLine: '{CHARACTER} used their skills to build something truly creative and unique.',
+                planetEmoji: '🎨', planetScene: 'Colorful inventions fill the laboratory!', badge: null
+            },
+            {
+                type: 'Vocabulary',
+                text: 'Ancient ............ often tell stories about heroes and mysterious creatures.',
+                choices: ['legends', 'poems', 'songs', 'letters'],
+                correct: 0,
+                storyUnlock: 'bonus',
+                storyLine: 'The legends of {PLANET_NAME} spoke of a hero who would save the stars.',
+                planetEmoji: '📜', planetScene: 'An ancient scroll unrolls to reveal a map!', badge: null
+            },
+            {
+                type: 'Vocabulary',
+                text: 'The detective followed the ............ to find the missing painting.',
+                choices: ['cars', 'clues', 'flowers', 'songs'],
+                correct: 1,
+                storyUnlock: 'bonus',
+                storyLine: 'By following the hidden clues, {CHARACTER} discovered a secret door behind the waterfall.',
+                planetEmoji: '🔍', planetScene: 'A magnifying glass reveals hidden footprints!', badge: null
+            },
+            {
+                type: 'Vocabulary',
+                text: 'Ancient ............ were found during the excavation of the old temple.',
+                choices: ['clothes', 'artifacts', 'vegetables', 'machines'],
+                correct: 1,
+                storyUnlock: 'bonus',
+                storyLine: 'And so, the artifacts of {PLANET_NAME} were finally returned to their rightful place. 🌌',
+                planetEmoji: '💎', planetScene: 'Glowing artifacts light up the entire galaxy!', badge: null
+            }
+        ];
+
+        // ── PLANET NAMES (random) ──
+        const PLANET_NAMES = ['Zorax', 'Nebulara', 'Crystalis', 'Luminos', 'Astrova', 'Vexara', 'Soluma', 'Prismia'];
+        const CHAR_NAMES = ['Alex', 'Luna', 'Zara', 'Nova', 'Orion', 'Cleo', 'Kai', 'Lyra'];
+
+        // ── STATE ──
+        let state = {
+            score: 0, qIdx: 0, active: false,
+            storyLines: [], planetName: '', charName: '',
+            selected: null, answered: false,
+        };
+
+        function startGame() {
+            const nameInput = document.getElementById('studentNameInput');
+            const studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                showToast('🚀 Please enter your name to start!', 'bad');
+                nameInput.focus();
+                return;
+            }
+
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('finishScreen').style.display = 'none';
+            state = {
+                score: 0, qIdx: 0, active: true,
+                storyLines: [], planetName: PLANET_NAMES[Math.floor(Math.random() * PLANET_NAMES.length)],
+                charName: studentName,
+                selected: null, answered: false,
+            };
+            // reset planet
+            document.getElementById('planetBody').textContent = '🌑';
+            document.getElementById('planetRing').style.opacity = '0';
+            document.getElementById('planetCanvas').querySelectorAll('.planet-element').forEach(e => e.remove());
+            document.getElementById('sceneDesc').textContent = 'Your planet is waiting to be discovered...';
+            document.getElementById('storyLines').innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.85rem;font-style:italic;">Your story will appear here...</div>';
+            document.getElementById('crFill').style.width = '0%';
+            document.getElementById('crPct').textContent = '0%';
+            // reset badges
+            ['badge-name', 'badge-char', 'badge-setting', 'badge-event', 'badge-ending'].forEach(id => {
+                document.getElementById(id).classList.remove('unlocked');
+            });
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            state.selected = null;
+            state.answered = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').style.display = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('answerReveal').className = '';
+
+            if (state.qIdx >= QUESTIONS.length) { finishGame(); return; }
+            const q = QUESTIONS[state.qIdx];
+            document.getElementById('qNum').textContent = state.qIdx + 1;
+            document.getElementById('qTotal').textContent = QUESTIONS.length;
+            document.getElementById('qType').textContent = q.type;
+            document.getElementById('questionText').textContent = q.text;
+
+            const grid = document.getElementById('choicesGrid');
+            grid.innerHTML = '';
+            q.choices.forEach((ch, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = ch;
+                btn.addEventListener('click', () => selectChoice(btn, i));
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectChoice(btn, idx) {
+            if (state.answered) return;
+            document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.selected = idx;
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function submitAnswer() {
+            if (state.answered || state.selected === null) return;
+            state.answered = true;
+            document.getElementById('submitBtn').style.display = 'none';
+            const q = QUESTIONS[state.qIdx];
+            const correct = state.selected === q.correct;
+
+            document.querySelectorAll('.choice-btn').forEach((b, i) => {
+                if (i === q.correct) b.className = 'choice-btn correct';
+                else if (i === state.selected) b.className = 'choice-btn wrong';
+            });
+
+            if (correct) {
+                state.score += 10;
+                showToast('✨ Nice choice! Your story is growing!', 'good');
+                addStoryLine(q.storyLine, q.planetEmoji, q.planetScene, q.badge);
+            } else {
+                state.score += 3; // partial points
+                showToast('💡 Keep going! Every answer builds your world.', 'bad');
+                addStoryLine(q.storyLine, q.planetEmoji, q.planetScene, q.badge); // still adds story
+                const reveal = document.getElementById('answerReveal');
+                reveal.innerHTML = `Correct answer: <strong>${q.choices[q.correct]}</strong>`;
+                reveal.classList.add('show');
+            }
+            updateCreativity();
+
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            state.qIdx++;
+            loadQuestion();
+        }
+
+        function addStoryLine(line, emoji, scene, badgeId) {
+            // Replace placeholders
+            line = line.replace(/{PLANET_NAME}/g, state.planetName).replace(/{CHARACTER}/g, state.charName);
+
+            const linesContainer = document.getElementById('storyLines');
+            if (linesContainer.children.length === 1 && linesContainer.children[0].style.color === 'rgba(255, 255, 255, 0.3)') {
+                linesContainer.innerHTML = '';
+            }
+            const el = document.createElement('div');
+            el.className = 'story-line';
+            el.textContent = line;
+            el.style.animationDelay = '0.1s';
+            linesContainer.appendChild(el);
+            linesContainer.scrollTop = linesContainer.scrollHeight;
+            state.storyLines.push(line);
+
+            // update planet
+            document.getElementById('planetBody').textContent = emoji;
+            document.getElementById('sceneDesc').textContent = scene;
+
+            // show ring after 3rd unlock
+            if (state.qIdx >= 2) document.getElementById('planetRing').style.opacity = '1';
+
+            // add floating element to planet canvas
+            if (state.qIdx < 6) {
+                const emojis = ['🌿', '⭐', '🌸', '🏠', '🔮', '🌊'];
+                const elem = document.createElement('div');
+                elem.className = 'planet-element';
+                const positions = [
+                    { left: '20%', top: '30%' }, { right: '20%', top: '40%' }, { left: '35%', bottom: '25%' },
+                    { right: '30%', bottom: '30%' }, { left: '15%', bottom: '40%' }, { right: '15%', top: '25%' },
+                ];
+                const pos = positions[state.qIdx % positions.length];
+                Object.assign(elem.style, pos, {
+                    position: 'absolute',
+                    '--fe': (2 + Math.random() * 2) + 's',
+                    '--fel': (Math.random() * 1.5) + 's',
+                    '--fr': (Math.random() * 10 - 5) + 'deg',
+                });
+                elem.textContent = emojis[state.qIdx % emojis.length];
+                document.getElementById('planetCanvas').appendChild(elem);
+            }
+
+            // unlock badge
+            if (badgeId && document.getElementById(badgeId)) {
+                document.getElementById(badgeId).classList.add('unlocked');
+            }
+        }
+
+        function updateCreativity() {
+            const pct = Math.min(Math.round((state.qIdx + 1) / QUESTIONS.length * 100), 100);
+            document.getElementById('crFill').style.width = pct + '%';
+            document.getElementById('crPct').textContent = pct + '%';
+        }
+
+        function finishGame() {
+            state.active = false;
+            const fullStory = state.storyLines.join(' ');
+            document.getElementById('storyPreviewText').textContent = fullStory;
+            document.getElementById('finalScore').textContent = '⭐ ' + state.score + ' pts';
+            document.getElementById('finishScreen').style.display = 'flex';
+        }
+
+        function showToast(msg, type) {
+            const t = document.getElementById('feedbackToast');
+            t.textContent = msg; t.className = 'show ' + (type || '');
+            clearTimeout(t._t); t._t = setTimeout(() => t.className = '', 2200);
+        }
+    </script>
+</body>
+
+</html>

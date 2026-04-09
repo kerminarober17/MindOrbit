@@ -1,0 +1,2300 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Mission ðŸª â€” Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #eb5b38;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        .dark-mode {
+            --space-dark: #0a0f2e;
+            --nebula-purple: #3a0ca3;
+            --galaxy-blue: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet-yellow: #f8961e;
+            --light: var(--space-dark);
+            --dark: #ffffff;
+            --gray: #b0b0b0;
+            --gray-light: rgba(255, 255, 255, 0.05);
+            --primary: var(--galaxy-blue);
+            --accent: var(--planet-orange);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.25);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            cursor: none;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--space-dark) 0%, #1c1f4d 100%);
+            background-attachment: fixed;
+        }
+
+        body.shake-screen {
+            animation: screenShake 0.5s ease infinite;
+        }
+
+        @keyframes screenShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0)
+            }
+
+            20% {
+                transform: translate(-10px, 8px)
+            }
+
+            40% {
+                transform: translate(10px, -6px)
+            }
+
+            60% {
+                transform: translate(-8px, -10px)
+            }
+
+            80% {
+                transform: translate(8px, 6px)
+            }
+        }
+
+        body.fade-out {
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1
+            }
+
+            to {
+                opacity: 0
+            }
+        }
+
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 30%, #ff4500 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(255, 165, 0, 0.6), 0 0 60px 15px rgba(255, 69, 0, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            transition: all 0.15s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        .dark-mode .space-cursor {
+            background: radial-gradient(circle, #fff 0%, var(--starlight) 30%, var(--planet-orange) 70%, transparent 100%);
+            box-shadow: 0 0 40px 12px rgba(72, 149, 239, 0.7), 0 0 80px 20px rgba(255, 126, 95, 0.4);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dark-mode .stars {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) infinite var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2)
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode h4 {
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .dark-mode h1 {
+            font-size: 3rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        .dark-mode h2 {
+            font-size: 2.2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .dark-mode p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .dark-mode .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            gap: 0.7rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dark-mode .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .dark-mode .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dark-mode .btn-primary {
+            background: linear-gradient(135deg, var(--galaxy-blue) 0%, var(--nebula-purple) 100%);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .dark-mode .btn-accent {
+            background: linear-gradient(135deg, var(--planet-orange) 0%, var(--comet-yellow) 100%);
+        }
+
+        .btn-accent:hover {
+            background-color: #eb5b38;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(10, 15, 46, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+            padding: 1.2rem 0;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .header-scrolled {
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .logo span {
+            color: var(--starlight);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .dark-mode .logo i {
+            color: var(--planet-orange);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .dark-mode .nav-links {
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .dark-mode .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .dark-mode .nav-links a::after {
+            background: var(--planet-orange);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .dark-mode .nav-links a:hover {
+            color: var(--starlight);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--gray-light);
+        }
+
+        .dark-mode .dark-mode-toggle {
+            color: var(--starlight);
+        }
+
+        .dark-mode .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .dark-mode .mobile-menu-btn {
+            color: var(--starlight);
+            z-index: 1001;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(248, 37, 133, 0.1) 100%);
+            padding-top: 130px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .hero {
+            background: none;
+            padding-top: 100px;
+        }
+
+        .dark-mode .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(67, 97, 238, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+') repeat;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .dark-mode .hero-text {
+            padding-right: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(67, 97, 238, 0.12);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(67, 97, 238, 0.25);
+        }
+
+        .dark-mode .hero-badge {
+            background: rgba(72, 149, 239, 0.15);
+            color: var(--starlight);
+            border-color: rgba(72, 149, 239, 0.3);
+            box-shadow: 0 0 20px rgba(72, 149, 239, 0.15);
+        }
+
+        .hero-title {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .dark-mode .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--starlight) 50%, var(--planet-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 520px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .hero-btns {
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stats strip */
+        .stats-strip {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .stats-strip {
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(67, 97, 238, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .dark-mode .stat-icon {
+            background: rgba(72, 149, 239, 0.15);
+            color: var(--starlight);
+            box-shadow: 0 0 12px rgba(72, 149, 239, 0.2);
+        }
+
+        .stat-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .dark-mode .stat-text {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       GRADE 8 HERO: SOLAR SYSTEM ORRERY
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        .orrery-wrap {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            flex-shrink: 0;
+        }
+
+        .orrery-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            background: radial-gradient(ellipse at 40% 40%, rgba(255, 120, 30, 0.12) 0%, transparent 45%), radial-gradient(ellipse at 60% 60%, rgba(67, 97, 238, 0.18) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(10, 15, 46, 0.98) 0%, #050820 100%);
+            overflow: hidden;
+            box-shadow: 0 0 0 1px rgba(72, 149, 239, 0.15), 0 0 80px rgba(67, 97, 238, 0.2), 0 30px 80px rgba(0, 0, 10, 0.55);
+        }
+
+        /* Sun at center */
+        .solar-sun {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff8d0 0%, #ffd60a 40%, #ff6b2b 80%, #ff4500 100%);
+            box-shadow: 0 0 30px 10px rgba(255, 214, 10, 0.7), 0 0 60px 20px rgba(255, 107, 43, 0.4), 0 0 100px 30px rgba(255, 69, 0, 0.2);
+            z-index: 10;
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px 10px rgba(255, 214, 10, 0.7), 0 0 60px 20px rgba(255, 107, 43, 0.4)
+            }
+
+            50% {
+                box-shadow: 0 0 45px 15px rgba(255, 214, 10, 0.9), 0 0 90px 30px rgba(255, 107, 43, 0.6)
+            }
+        }
+
+        /* Corona rays */
+        .sun-corona {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: transparent;
+            animation: coronaRotate 20s linear infinite;
+        }
+
+        .corona-ray {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 28px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 214, 10, 0.6), transparent);
+            transform-origin: 0 50%;
+            border-radius: 2px;
+        }
+
+        @keyframes coronaRotate {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg)
+            }
+        }
+
+        /* Orbit rings */
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(72, 149, 239, 0.18);
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planets */
+        .planet-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbitSpin var(--period, 10s) linear infinite;
+        }
+
+        .planet-dot {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 8;
+        }
+
+        .planet-dot:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        .planet-dot::after {
+            content: attr(data-name);
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 15, 46, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 3px 10px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .planet-dot:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes orbitSpin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg)
+            }
+        }
+
+        /* Subject label floating */
+        .orbit-subject-label {
+            position: absolute;
+            font-size: 0.62rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            pointer-events: none;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        .orrery-badge {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 15, 46, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50px;
+            padding: 6px 22px;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            z-index: 10;
+            letter-spacing: 0.4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Asteroid belt */
+        .asteroid-belt {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 4px solid transparent;
+            background: transparent;
+            background-image: radial-gradient(circle, rgba(180, 160, 120, 0.08) 1px, transparent 1px);
+            background-size: 8px 8px;
+            animation: orbitSpin 60s linear infinite;
+        }
+
+        /* Mini stars inside */
+        .orrery-star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: cTwinkle var(--dur, 3s) ease-in-out infinite var(--del, 0s);
+        }
+
+        @keyframes cTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.8)
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3)
+            }
+        }
+
+        /* â”€â”€ SECTIONS â”€â”€ */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .dark-mode .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .dark-mode .section-title h2 {
+            background: linear-gradient(90deg, var(--starlight), var(--planet-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dark-mode .section-title h2::after {
+            background: linear-gradient(90deg, var(--starlight), var(--planet-orange));
+            width: 80px;
+            height: 3px;
+            box-shadow: 0 0 12px rgba(72, 149, 239, 0.5);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .dark-mode .activities-grid {
+            gap: 1.8rem;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .activity-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dark-mode .activity-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-icon-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-pink .card-icon-wrap {
+            background: rgba(249, 65, 68, 0.1);
+            color: #f94144;
+        }
+
+        .dark-mode .card-pink .card-icon-wrap {
+            background: rgba(249, 65, 68, 0.15);
+            color: #ff8080;
+            box-shadow: 0 0 16px rgba(249, 65, 68, 0.2);
+        }
+
+        .card-orange .card-icon-wrap {
+            background: rgba(248, 150, 30, 0.1);
+            color: #f8961e;
+        }
+
+        .dark-mode .card-orange .card-icon-wrap {
+            background: rgba(248, 150, 30, 0.15);
+            color: #fbb040;
+            box-shadow: 0 0 16px rgba(248, 150, 30, 0.2);
+        }
+
+        .card-purple .card-icon-wrap {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .dark-mode .card-purple .card-icon-wrap {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.2);
+        }
+
+        .card-teal .card-icon-wrap {
+            background: rgba(76, 201, 240, 0.1);
+            color: #4cc9f0;
+        }
+
+        .dark-mode .card-teal .card-icon-wrap {
+            background: rgba(76, 201, 240, 0.15);
+            color: #7cd4f5;
+            box-shadow: 0 0 16px rgba(76, 201, 240, 0.2);
+        }
+
+        .card-blue .card-icon-wrap {
+            background: rgba(67, 97, 238, 0.1);
+            color: #4361ee;
+        }
+
+        .dark-mode .card-blue .card-icon-wrap {
+            background: rgba(67, 97, 238, 0.15);
+            color: #738ef5;
+            box-shadow: 0 0 16px rgba(67, 97, 238, 0.2);
+        }
+
+        .card-green .card-icon-wrap {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .dark-mode .card-green .card-icon-wrap {
+            background: rgba(34, 197, 94, 0.15);
+            color: #6ee7a0;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.2);
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-bottom: 0.7rem;
+        }
+
+        .tag-game {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .dark-mode .tag-game {
+            background: rgba(67, 97, 238, 0.2);
+            color: var(--starlight);
+        }
+
+        .tag-puzzle {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .dark-mode .tag-puzzle {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        .tag-quiz {
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .dark-mode .tag-quiz {
+            background: rgba(34, 197, 94, 0.2);
+            color: #6ee7a0;
+        }
+
+        .activity-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .dark-mode .activity-card h3 {
+            color: #fff;
+        }
+
+        .activity-card p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-pink {
+            background: rgba(249, 65, 68, 0.12);
+            color: #f94144;
+        }
+
+        .dark-mode .btn-pink {
+            background: rgba(249, 65, 68, 0.2);
+            color: #ff8080;
+        }
+
+        .btn-orange {
+            background: rgba(248, 150, 30, 0.12);
+            color: #f8961e;
+        }
+
+        .dark-mode .btn-orange {
+            background: rgba(248, 150, 30, 0.2);
+            color: #fbb040;
+        }
+
+        .btn-purple {
+            background: rgba(168, 85, 247, 0.12);
+            color: #a855f7;
+        }
+
+        .dark-mode .btn-purple {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        .btn-teal {
+            background: rgba(76, 201, 240, 0.12);
+            color: #4cc9f0;
+        }
+
+        .dark-mode .btn-teal {
+            background: rgba(76, 201, 240, 0.2);
+            color: #7cd4f5;
+        }
+
+        .btn-blue {
+            background: rgba(67, 97, 238, 0.12);
+            color: #4361ee;
+        }
+
+        .dark-mode .btn-blue {
+            background: rgba(67, 97, 238, 0.2);
+            color: #738ef5;
+        }
+
+        .btn-green {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .dark-mode .btn-green {
+            background: rgba(34, 197, 94, 0.2);
+            color: #6ee7a0;
+        }
+
+        .difficulty {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .difficulty .fas {
+            color: #ffd60a;
+        }
+
+        .difficulty .far {
+            color: var(--gray-light);
+        }
+
+        .dark-mode .difficulty .far {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .difficulty span {
+            margin-left: 0.3rem;
+            font-size: 0.75rem;
+        }
+
+        /* Planet badge */
+        .planet-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+        }
+
+        .planet-badge.complete {
+            background: rgba(255, 214, 10, 0.18);
+            border-color: #ffd60a;
+            box-shadow: 0 0 14px rgba(255, 214, 10, 0.5), 0 0 30px rgba(255, 214, 10, 0.25);
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 14px rgba(255, 214, 10, 0.5)
+            }
+
+            50% {
+                box-shadow: 0 0 28px rgba(255, 214, 10, 0.7)
+            }
+        }
+
+        /* Galaxy progress */
+        #galaxyProgressBar {
+            background: rgba(255, 214, 10, 0.04);
+            border: 1px solid rgba(255, 214, 10, 0.18);
+            border-radius: 18px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .gp-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gp-track {
+            flex: 1;
+            min-width: 120px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .gp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd60a, #ff6b2b, #a855f7);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .gp-count {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #ffd60a;
+            white-space: nowrap;
+        }
+
+        .gp-planets {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .gp-planet {
+            font-size: 1.1rem;
+            filter: grayscale(1) brightness(0.35);
+            transition: all 0.5s;
+        }
+
+        .gp-planet.lit {
+            filter: none;
+            animation: pLit 0.6s ease;
+        }
+
+        @keyframes pLit {
+            0% {
+                transform: scale(0.5)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* Galaxy complete overlay */
+        #gcOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 5, 20, 0);
+            pointer-events: none;
+        }
+
+        #gcOverlay.active {
+            display: flex;
+            animation: gcFadeIn 0.8s forwards;
+            pointer-events: all;
+        }
+
+        @keyframes gcFadeIn {
+            0% {
+                background: rgba(3, 5, 20, 0)
+            }
+
+            100% {
+                background: rgba(3, 5, 20, 0.97)
+            }
+        }
+
+        #gcBox {
+            text-align: center;
+            max-width: 560px;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        #gcBox .gcIco {
+            font-size: 6rem;
+            display: block;
+            animation: gcSpin 1s ease forwards;
+        }
+
+        @keyframes gcSpin {
+            0% {
+                transform: scale(0) rotate(-180deg)
+            }
+
+            60% {
+                transform: scale(1.2) rotate(10deg)
+            }
+
+            100% {
+                transform: scale(1) rotate(0)
+            }
+        }
+
+        #gcBox h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ffd60a, #ff6b2b, #a855f7, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0 0.4rem;
+        }
+
+        #gcBox .gcSub {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        #gcBox .gcPlanets {
+            display: flex;
+            justify-content: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        #gcBox .gcPlanet {
+            font-size: 2.2rem;
+            animation: gcPop 0.5s ease both;
+        }
+
+        @keyframes gcPop {
+            0% {
+                transform: scale(0)
+            }
+
+            60% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        #gcBox .gcScore {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #ffd60a;
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .gcBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffd60a, #ff6b2b);
+            color: #1a0900;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 0 28px rgba(255, 214, 10, 0.4);
+            transition: all 0.25s;
+        }
+
+        .gcBtn:hover {
+            transform: translateY(-3px);
+        }
+
+        .gc-confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: cfFall var(--d, 3s) linear var(--dl, 0s) both;
+        }
+
+        @keyframes cfFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        /* Section blocks */
+        .section-block {
+            margin-bottom: 4rem;
+        }
+
+        .dark-mode .section-block {
+            margin-bottom: 5rem;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius);
+            background: rgba(67, 97, 238, 0.06);
+            border-left: 4px solid var(--primary);
+        }
+
+        .dark-mode .block-header {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--starlight);
+            backdrop-filter: blur(8px);
+        }
+
+        .block-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .solo-icon {
+            background: rgba(249, 65, 68, 0.12);
+            color: #f94144;
+        }
+
+        .comp-icon {
+            background: rgba(76, 201, 240, 0.12);
+            color: #4cc9f0;
+        }
+
+        .quiz-icon {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .dark-mode .solo-icon {
+            background: rgba(249, 65, 68, 0.18);
+            color: #ff8080;
+            box-shadow: 0 0 16px rgba(249, 65, 68, 0.2);
+        }
+
+        .dark-mode .comp-icon {
+            background: rgba(76, 201, 240, 0.18);
+            color: #7cd4f5;
+            box-shadow: 0 0 16px rgba(76, 201, 240, 0.2);
+        }
+
+        .dark-mode .quiz-icon {
+            background: rgba(34, 197, 94, 0.18);
+            color: #6ee7a0;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.2);
+        }
+
+        .block-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .dark-mode .block-title {
+            color: #fff;
+        }
+
+        .block-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .dark-mode .block-desc {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Tip section */
+        .tip-section {
+            padding: 4rem 0;
+            background: rgba(67, 97, 238, 0.04);
+        }
+
+        .dark-mode .tip-section {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .dark-mode .tip-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .tip-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .tip-content h3 {
+            color: #fff;
+        }
+
+        /* Progress banner */
+        .progress-banner {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .dark-mode .progress-banner {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.3) 0%, rgba(58, 12, 163, 0.3) 100%);
+            border-top: 1px solid rgba(72, 149, 239, 0.2);
+            border-bottom: 1px solid rgba(72, 149, 239, 0.2);
+        }
+
+        .progress-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .progress-text h2 {
+            color: white;
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-text p {
+            color: rgba(255, 255, 255, 0.85);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .dark-mode footer {
+            background: rgba(5, 8, 32, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .dark-mode .back-to-top {
+            background: var(--galaxy-blue);
+            box-shadow: 0 0 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* Animate on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media(max-width:992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .orrery-wrap {
+                width: 380px;
+                height: 380px;
+            }
+
+            .activities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dark-mode .hero-text {
+                padding-right: 0;
+            }
+        }
+
+        @media(max-width:768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+                gap: 2rem;
+            }
+
+            .dark-mode .nav-links {
+                background: var(--space-dark);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tip-card {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            .progress-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .orrery-wrap {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-cursor" id="spaceCursor"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="learniverse.html" class="logo">
+                    <i class="fas fa-globe-americas" id="logoIcon"></i>
+                    Learniverse
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="learniverse.html">Home</a>
+                    <a href="index.html#grades" class="active">Grades</a>
+                    <a href="#solo">Solo Games</a>
+                    <a href="#competitive">Competitive</a>
+                    <a href="#quizzes">Quizzes</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode"><i
+                            class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i
+                            class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge"><i class="fas fa-satellite"></i> Grade 8 English Mission</div>
+                    <h1 class="hero-title">Grade 8 Mission ðŸª</h1>
+                    <p class="hero-subtitle">
+                        Orbit deeper into English mastery â€” tackle advanced grammar, richer vocabulary,
+                        and powerful writing skills. Every planet you conquer expands your universe of knowledge!
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#activities" class="btn btn-primary"><i class="fas fa-play"></i>&nbsp; Start
+                            Learning</a>
+                        <a href="#tip" class="btn btn-accent"><i class="fas fa-lightbulb"></i>&nbsp; Learning Tips</a>
+                    </div>
+                    <div class="stats-strip">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-gamepad"></i></div><span class="stat-text">7
+                                Activities</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div><span class="stat-text">XP
+                                System</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-bolt"></i></div><span class="stat-text">Instant
+                                Feedback</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOLAR SYSTEM ORRERY VISUAL -->
+                <div class="hero-visual">
+                    <div class="orrery-wrap" id="orreryWrap">
+                        <div class="orrery-canvas" id="orreryCanvas">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="orrery-badge">ðŸª Your Solar Learning System</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALAXY COMPLETE OVERLAY -->
+    <div id="gcOverlay">
+        <div id="gcBox">
+            <span class="gcIco">ðŸŒŒ</span>
+            <h1>Galaxy Complete!</h1>
+            <p class="gcSub">You mastered all 7 planets â€” you are a true Learniverse Explorer! ðŸš€</p>
+            <div class="gcPlanets" id="gcPlanets"></div>
+            <div class="gcScore" id="gcScore">ðŸ† All Planets Unlocked!</div>
+            <button class="gcBtn" onclick="document.getElementById('gcOverlay').classList.remove('active')"><i
+                    class="fas fa-star"></i> Celebrate! âœ¨</button>
+        </div>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <section class="section" id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Activity</h2>
+                <p>Pick a game or quiz, dive in, and level up your English skills â€” one mission at a time!</p>
+            </div>
+
+            <!-- Galaxy Progress -->
+            <div id="galaxyProgressBar">
+                <div class="gp-label">ðŸŒŒ Galaxy Progress</div>
+                <div class="gp-track">
+                    <div class="gp-fill" id="gpFill"></div>
+                </div>
+                <div class="gp-planets" id="gpPlanets">
+                    <span class="gp-planet" data-id="1">ðŸª</span>
+                    <span class="gp-planet" data-id="2">âš¡</span>
+                    <span class="gp-planet" data-id="3">ðŸ”</span>
+                    <span class="gp-planet" data-id="4">ðŸŒŠ</span>
+                    <span class="gp-planet" data-id="5">ðŸš€</span>
+                    <span class="gp-planet" data-id="6">ðŸŒŸ</span>
+                    <span class="gp-planet" data-id="7">ðŸª</span>
+                </div>
+                <div class="gp-count"><span id="gpCount">0</span>/7 planets</div>
+            </div>
+
+            <!-- SOLO GAMES -->
+            <div class="section-block" id="solo">
+                <div class="block-header">
+                    <div class="block-icon solo-icon"><i class="fas fa-user-astronaut"></i></div>
+                    <div>
+                        <h3 class="block-title">ðŸŽ® Solo Games</h3>
+                        <p class="block-desc">Play at your own pace â€” explore, practice, and grow!</p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+                    <div class="activity-card card-pink animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-1" title="Complete to light this planet!">ðŸª</div>
+                        <div class="card-icon-wrap"><i class="fas fa-th"></i></div>
+                        <span class="card-tag tag-game">Solo Â· Game #1</span>
+                        <h3>Memory Flip ðŸ§ </h3>
+                        <p>Flip glowing space tiles and match each word with its meaning. Train your memory and
+                            vocabulary at once!</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/memory-flip.html" class="play-btn btn-pink" onclick="markPlanet(1)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="far fa-star"></i><i
+                                    class="far fa-star"></i><span>Easy</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-orange animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-2" title="Complete to light this planet!">âš¡</div>
+                        <div class="card-icon-wrap"><i class="fas fa-bolt"></i></div>
+                        <span class="card-tag tag-game">Solo Â· Game #2</span>
+                        <h3>Fast Click âš¡</h3>
+                        <p>Answer grammar & vocabulary questions before the clock runs out. Build streaks for bonus
+                            points!</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/fast-click.html" class="play-btn btn-orange" onclick="markPlanet(2)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-purple animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-3" title="Complete to light this planet!">ðŸ”</div>
+                        <div class="card-icon-wrap"><i class="fas fa-search"></i></div>
+                        <span class="card-tag tag-puzzle">Solo Â· Game #3</span>
+                        <h3>Find the Mistake ðŸ”</h3>
+                        <p>A sentence is displayed inside a space cockpit â€” click the wrong word and fix the
+                            transmission!</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/find-the-mistake.html" class="play-btn btn-purple" onclick="markPlanet(3)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-teal animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-4" title="Complete to light this planet!">ðŸŒŠ</div>
+                        <div class="card-icon-wrap"><i class="fas fa-arrows-to-dot"></i></div>
+                        <span class="card-tag tag-game">Solo Â· Game #4</span>
+                        <h3>Grammar Gravity ðŸŒŒ</h3>
+                        <p>Words float in zero gravity! Drag them into the correct order to build perfect sentences
+                            before time runs out.</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/grammar-gravity.html" class="play-btn btn-teal" onclick="markPlanet(4)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-orange animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-5" title="Complete to light this planet!">ðŸš€</div>
+                        <div class="card-icon-wrap"><i class="fas fa-rocket"></i></div>
+                        <span class="card-tag tag-game">Solo Â· Game #5</span>
+                        <h3>Rocket Fuel Quiz ðŸš€</h3>
+                        <p>Answer questions to fill the rocket's fuel tank â€” get it full and watch a spectacular launch
+                            into space! ðŸ”¥</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/rocket-fuel-quiz.html" class="play-btn btn-orange" onclick="markPlanet(5)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-blue animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-6" title="Complete to light this planet!">ðŸŒŸ</div>
+                        <div class="card-icon-wrap"><i class="fas fa-star"></i></div>
+                        <span class="card-tag tag-game">Solo Â· Game #6</span>
+                        <h3>Star Path ðŸŒŸ</h3>
+                        <p>Navigate the galaxy by making correct English choices. Light up every star on your path to
+                            complete the constellation!</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/star-path.html" class="play-btn btn-blue" onclick="markPlanet(6)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="far fa-star"></i><i
+                                    class="far fa-star"></i><span>Easy</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-purple animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-7" title="Complete to light this planet!">ðŸª</div>
+                        <div class="card-icon-wrap"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <span class="card-tag tag-puzzle">Solo Â· Game #7</span>
+                        <h3>Planet Story ðŸª</h3>
+                        <p>Answer English questions to build your own planet and write a unique story! Every correct answer
+                            unlocks a new character, place, or event.</p>
+                        <div class="card-footer">
+                            <a href="grade8-games/build-your-planet-story.html" class="play-btn btn-purple" onclick="markPlanet(7)"><i
+                                    class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPETITIVE -->
+            <div class="section-block" id="competitive">
+                <div class="block-header">
+                    <div class="block-icon comp-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h3 class="block-title">ðŸ† Competitive Games</h3>
+                        <p class="block-desc">Challenge your classmates and race to the top of the leaderboard!</p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+                    <div class="activity-card card-blue animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-swords"></i></div>
+                        <span class="card-tag tag-game">Competitive Â· Game #1</span>
+                        <h3>Vocabulary Battle âš”ï¸</h3>
+                        <p>A real-time synonym race! Be the first to click the correct meaning to win the point.
+                            Split-screen action!</p>
+                        <div class="card-footer"><a href="grade8-games/vocab-battle.html" class="play-btn btn-blue"><i
+                                    class="fas fa-play"></i> Battle Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-teal animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-hand-fist"></i></div>
+                        <span class="card-tag tag-game">Competitive Â· Game #2</span>
+                        <h3>Grammar Duel âš¡</h3>
+                        <p>Turn-based grammar combat! Answer questions to launch laser beams at your opponent's health
+                            bar.</p>
+                        <div class="card-footer"><a href="grade8-games/grammar-duel.html" class="play-btn btn-teal"><i
+                                    class="fas fa-play"></i> Duel Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-green animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-bolt"></i></div>
+                        <span class="card-tag tag-puzzle">Competitive Â· Game #3</span>
+                        <h3>Spot the Mistake! ðŸ”</h3>
+                        <p>Race against a classmate! Who can find the grammar error in the transmission first? Fast
+                            fingers only!</p>
+                        <div class="card-footer"><a href="grade8-games/mistake-challenge.html" class="play-btn btn-green"><i
+                                    class="fas fa-play"></i> Challenge Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><span>Hard</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-orange animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-book-reader"></i></div>
+                        <span class="card-tag tag-game">Competitive Â· Game #4</span>
+                        <h3>Reading Quiz Duel ðŸ“–</h3>
+                        <p>Simultaneous reading comprehension race. Correct answers and speed determine the galaxy's
+                            best reader!</p>
+                        <div class="card-footer"><a href="grade8-games/reading-duel.html" class="play-btn btn-orange"><i
+                                    class="fas fa-play"></i> Start Duel</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUIZZES -->
+            <div class="section-block" id="quizzes">
+                <div class="block-header">
+                    <div class="block-icon quiz-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div>
+                        <h3 class="block-title">ðŸ“ Quizzes</h3>
+                        <p class="block-desc">Test your knowledge and prepare for your next mission â€” topic by topic!
+                        </p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+                    <div class="activity-card card-orange animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-bullseye"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Grammar Challenge</h3>
+                        <p>Test your grammar muscles with tenses, parts of speech, and sentence rules â€” can you ace it?
+                        </p>
+                        <div class="card-footer"><a href="grade8-games/grammar-challenge.html" class="play-btn btn-orange"><i
+                                    class="fas fa-play"></i> Start Quiz</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><span>Hard</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-green animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-pen-fancy"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Grammar Quiz</h3>
+                        <p>A focused, topic-by-topic quiz on key Grade 8 grammar concepts. Perfect for test prep!</p>
+                        <div class="card-footer"><a href="grade8-games/grammar-quiz.html" class="play-btn btn-green"><i
+                                    class="fas fa-play"></i> Start Quiz</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-blue animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-book-open"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Vocabulary Quiz</h3>
+                        <p>Match words to definitions, identify synonyms, and expand your cosmic vocabulary bank!</p>
+                        <div class="card-footer"><a href="grade8-games/vocab-quiz.html" class="play-btn btn-blue"><i
+                                    class="fas fa-play"></i> Start Quiz</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="far fa-star"></i><i
+                                    class="far fa-star"></i><span>Easy</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING TIP -->
+    <section class="tip-section" id="tip">
+        <div class="container">
+            <div class="section-title">
+                <h2>Learning Tip ðŸ’¡</h2>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">ðŸª</div>
+                <div class="tip-content">
+                    <h3>Build Your Orbit â€” Consistency Creates Momentum!</h3>
+                    <p>
+                        Just like planets orbit the sun on a steady path, your learning grows strongest through regular
+                        practice.
+                        Even 15 minutes a day adds up to enormous progress over a month. Set a daily goal,
+                        return to activities that challenge you, and track your galaxy progress. The more orbits you
+                        complete,
+                        the stronger your gravitational pull toward mastery becomes! ðŸŒŸ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRESS BANNER -->
+    <section class="progress-banner">
+        <div class="container">
+            <div class="progress-inner">
+                <div class="progress-text">
+                    <h2>ðŸŽ¯ Ready to Launch Your First Mission?</h2>
+                    <p>Complete all 7 activities to earn the Grade 8 Explorer Badge!</p>
+                </div>
+                <a href="#activities" class="btn btn-accent"><i class="fas fa-rocket"></i>&nbsp; Begin Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo"><i class="fas fa-globe-americas"
+                        style="color:var(--accent);margin-right:0.4rem;"></i>Learniverse</div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#grades">Grades</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="#">About</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Â© 2026 Learniverse Â· All rights reserved || By SPS Technological Development Department Team</p>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        /* Custom cursor */
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('active'); });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        /* Global stars */
+        (function () {
+            const c = document.getElementById('stars');
+            for (let i = 0; i < 180; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--duration:${Math.random() * 4 + 2}s;--delay:${Math.random() * 5}s;`; c.appendChild(s); }
+        })();
+
+        /* Dark mode */
+        const dmToggle = document.getElementById('darkModeToggle');
+        const logoIcon = document.getElementById('logoIcon');
+        const prefDark = window.matchMedia('(prefers-color-scheme: dark)');
+        function applyDM(on) { document.body.classList.toggle('dark-mode', on); dmToggle.innerHTML = on ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; if (logoIcon) logoIcon.className = on ? 'fas fa-rocket' : 'fas fa-globe-americas'; }
+        function initDM() { const s = localStorage.getItem('darkMode'); applyDM(s !== null ? s === 'true' : prefDark.matches); }
+        dmToggle.addEventListener('click', () => { const on = !document.body.classList.contains('dark-mode'); applyDM(on); localStorage.setItem('darkMode', on); });
+        initDM();
+
+        /* Mobile menu */
+        const mmBtn = document.getElementById('mobileMenuBtn'); const nl = document.getElementById('navLinks');
+        mmBtn.addEventListener('click', () => { nl.classList.toggle('active'); mmBtn.innerHTML = nl.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; });
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nl.classList.remove('active'); mmBtn.innerHTML = '<i class="fas fa-bars"></i>'; }));
+
+        /* Header / back-to-top */
+        window.addEventListener('scroll', () => { document.getElementById('header').classList.toggle('header-scrolled', scrollY > 50); document.getElementById('backToTop').classList.toggle('active', scrollY > 300); });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* Smooth scroll */
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) { const t = document.querySelector(this.getAttribute('href')); if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' }); } }));
+
+        /* Card entrance */
+        const cObs = new IntersectionObserver(entries => entries.forEach((en, i) => { if (en.isIntersecting) { setTimeout(() => en.target.classList.add('animate'), i * 100); cObs.unobserve(en.target); } }), { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => cObs.observe(el));
+
+        /* Planet completion */
+        const PLANET_EMOJIS = { 1: 'ðŸª', 2: 'âš¡', 3: 'ðŸ”', 4: 'ðŸŒŠ', 5: 'ðŸš€', 6: 'ðŸŒŸ', 7: 'ðŸª' };
+        const TOTAL_PLANETS = 7;
+        function getCompleted() { try { return JSON.parse(localStorage.getItem('lv_g8_planets') || '[]'); } catch (e) { return []; } }
+        function saveCompleted(arr) { localStorage.setItem('lv_g8_planets', JSON.stringify(arr)); }
+        function markPlanet(id) { const done = getCompleted(); if (!done.includes(id)) { done.push(id); saveCompleted(done); } sessionStorage.setItem('lv_just_played', id); }
+        function updatePlanetUI() {
+            const done = getCompleted();
+            done.forEach(id => { const badge = document.getElementById('pb-' + id); if (badge) badge.classList.add('complete'); });
+            const pct = (done.length / TOTAL_PLANETS) * 100;
+            const fill = document.getElementById('gpFill'); const count = document.getElementById('gpCount');
+            if (fill) fill.style.width = pct + '%'; if (count) count.textContent = done.length;
+            document.querySelectorAll('.gp-planet').forEach(p => { const id = parseInt(p.dataset.id); if (done.includes(id)) p.classList.add('lit'); });
+            if (done.length >= TOTAL_PLANETS) setTimeout(showGalaxyComplete, 800);
+        }
+        function showGalaxyComplete() {
+            const gc = document.getElementById('gcPlanets'); if (gc) { gc.innerHTML = ''; Object.values(PLANET_EMOJIS).forEach((em, i) => { const span = document.createElement('span'); span.className = 'gcPlanet'; span.style.animationDelay = (i * 0.15) + 's'; span.textContent = em; gc.appendChild(span); }); }
+            document.getElementById('gcOverlay').classList.add('active'); spawnConfetti();
+        }
+        function spawnConfetti() { const colors = ['#ffd60a', '#ff6b2b', '#a855f7', '#4361ee', '#06d6a0', '#f472b6']; for (let i = 0; i < 80; i++) { const c = document.createElement('div'); c.className = 'gc-confetti'; c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--d:${2 + Math.random() * 2}s;--dl:${Math.random() * 1.5}s;transform:rotate(${Math.random() * 360}deg);`; document.body.appendChild(c); setTimeout(() => c.remove(), 5000); } }
+        updatePlanetUI();
+
+        /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+           GRADE 8 HERO: SOLAR SYSTEM ORRERY
+           5 subject-planets orbit a glowing sun
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+        (function buildOrrery() {
+            const canvas = document.getElementById('orreryCanvas');
+            if (!canvas) return;
+
+            /* Mini starfield */
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div'); star.className = 'orrery-star';
+                const sz = Math.random() * 2 + 0.5;
+                star.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--dur:${Math.random() * 4 + 2}s;--del:${Math.random() * 6}s;`;
+                canvas.appendChild(star);
+            }
+
+            /* Sun */
+            const sun = document.createElement('div'); sun.className = 'solar-sun'; canvas.appendChild(sun);
+
+            /* Corona */
+            const corona = document.createElement('div'); corona.className = 'sun-corona';
+            for (let i = 0; i < 12; i++) {
+                const ray = document.createElement('div'); ray.className = 'corona-ray';
+                ray.style.transform = `rotate(${i * 30}deg)`;
+                corona.appendChild(ray);
+            }
+            canvas.appendChild(corona);
+
+            /* Planets: subject name, orbit radius %, color, period, size, emoji */
+            const planets = [
+                { name: 'Vocabulary', r: 72, color: '#ff7e5f', period: 12, size: 18, emoji: 'ðŸ“–' },
+                { name: 'Grammar', r: 102, color: '#4361ee', period: 18, size: 20, emoji: 'âœï¸' },
+                { name: 'Reading', r: 132, color: '#22c55e', period: 26, size: 16, emoji: 'ðŸ“š' },
+                { name: 'Spelling', r: 162, color: '#a855f7', period: 35, size: 15, emoji: 'ðŸ”¤' },
+                { name: 'Writing', r: 192, color: '#f8961e', period: 46, size: 22, emoji: 'ðŸ–Šï¸' },
+            ];
+
+            planets.forEach(p => {
+                /* Orbit ring */
+                const ring = document.createElement('div'); ring.className = 'orbit-ring';
+                const d = p.r * 2;
+                ring.style.cssText = `width:${d}px;height:${d}px;`;
+                canvas.appendChild(ring);
+
+                /* Orbit container (rotates) */
+                const orbit = document.createElement('div'); orbit.className = 'planet-orbit';
+                orbit.style.cssText = `width:${d}px;height:${d}px;--period:${p.period}s;`;
+
+                /* Planet dot */
+                const dot = document.createElement('div'); dot.className = 'planet-dot';
+                dot.setAttribute('data-name', p.name + ' ' + p.emoji);
+                dot.style.cssText = `width:${p.size}px;height:${p.size}px;background:radial-gradient(circle at 35% 35%,white,${p.color});box-shadow:0 0 12px ${p.color},0 0 24px ${p.color}55;top:0;left:50%;`;
+                orbit.appendChild(dot);
+                canvas.appendChild(orbit);
+            });
+
+            /* Asteroid belt decoration between Reading & Spelling */
+            const belt = document.createElement('div'); belt.className = 'asteroid-belt';
+            belt.style.cssText = 'width:290px;height:290px;';
+            canvas.appendChild(belt);
+        })();
+    </script>
+</body>
+
+</html>

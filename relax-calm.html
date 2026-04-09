@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnerVerse – Relax & Calm</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #07060F;
+            --bg2: #0D0A1E;
+            --bg3: #120E24;
+            --s1: rgba(255, 255, 255, 0.042);
+            --s2: rgba(255, 255, 255, 0.075);
+            --s3: rgba(255, 255, 255, 0.11);
+            --b1: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.14);
+            --t1: #F0EBF9;
+            --t2: rgba(240, 235, 249, 0.58);
+            --t3: rgba(240, 235, 249, 0.30);
+            --a1: #B08CFF;
+            --a2: #5CE8C2;
+            --a3: #FF8FAB;
+            --a4: #7FCFFF;
+            --a5: #FFD580;
+            --calm1: #7EC8E3;
+            --calm2: #A8EDCE;
+            --calm3: #C5B4E3;
+            --r: 22px;
+            --rl: 34px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.65
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 160px
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 2.8rem;
+            background: rgba(7, 6, 15, 0.85);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.38rem;
+            color: var(--t1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem
+        }
+
+        .logo-orb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--calm1), var(--calm2), var(--calm3), var(--calm1));
+            animation: spin 8s linear infinite;
+            flex-shrink: 0
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo span {
+            color: var(--calm1)
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--t2);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.45rem 1rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            transition: all 0.2s;
+            background: none;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .back-btn:hover {
+            color: var(--t1);
+            border-color: var(--b2)
+        }
+
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2
+        }
+
+        /* HERO */
+        .calm-hero {
+            padding: 5rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 3
+        }
+
+        .calm-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            animation: fadeUp 0.7s ease both
+        }
+
+        .calm-hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--calm1), var(--calm3), var(--calm2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 6s linear infinite
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .calm-hero p {
+            font-size: 1.05rem;
+            color: var(--t2);
+            max-width: 440px;
+            margin: 1rem auto 0;
+            animation: fadeUp 0.7s 0.15s ease both
+        }
+
+        /* SECTION WRAPPER */
+        .sections {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem
+        }
+
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 2rem 2.2rem;
+            backdrop-filter: blur(12px);
+            animation: fadeUp 0.6s ease both
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem
+        }
+
+        .card-title .tag {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--calm1);
+            background: rgba(126, 200, 227, 0.12);
+            padding: 0.25rem 0.65rem;
+            border-radius: 99px;
+            border: 1px solid rgba(126, 200, 227, 0.22)
+        }
+
+        /* ── BREATHING CIRCLE ── */
+        .breath-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.6rem;
+            padding: 1rem 0
+        }
+
+        .breath-wrap {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .breath-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(126, 200, 227, 0.25)
+        }
+
+        .breath-ring:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            animation: pulse-ring 4s ease-in-out infinite
+        }
+
+        .breath-ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            animation: pulse-ring 4s ease-in-out infinite 0.3s
+        }
+
+        @keyframes pulse-ring {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 0.6
+            }
+        }
+
+        .breath-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 35%, rgba(168, 237, 206, 0.35), rgba(126, 200, 227, 0.18) 60%, transparent 80%);
+            border: 2px solid rgba(126, 200, 227, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.1s
+        }
+
+        .breath-circle.expand {
+            animation: breathExpand 4s ease-in-out forwards
+        }
+
+        .breath-circle.hold {
+            animation: breathHold 4s ease-in-out forwards
+        }
+
+        .breath-circle.contract {
+            animation: breathContract 4s ease-in-out forwards
+        }
+
+        @keyframes breathExpand {
+            0% {
+                transform: scale(1)
+            }
+
+            100% {
+                transform: scale(1.45)
+            }
+        }
+
+        @keyframes breathHold {
+
+            0%,
+            100% {
+                transform: scale(1.45)
+            }
+        }
+
+        @keyframes breathContract {
+            0% {
+                transform: scale(1.45)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        .breath-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--t2);
+            text-align: center;
+            height: 1.4em;
+            font-style: italic
+        }
+
+        .breath-phase {
+            font-size: 0.75rem;
+            color: var(--t3);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-align: center
+        }
+
+        .breath-controls {
+            display: flex;
+            gap: 0.8rem
+        }
+
+        .btn-calm {
+            padding: 0.55rem 1.4rem;
+            border-radius: 99px;
+            border: 1.5px solid rgba(126, 200, 227, 0.35);
+            background: rgba(126, 200, 227, 0.08);
+            color: var(--calm1);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s letter-spacing 0.2s
+        }
+
+        .btn-calm:hover {
+            background: rgba(126, 200, 227, 0.15);
+            border-color: rgba(126, 200, 227, 0.55)
+        }
+
+        .btn-calm.active {
+            background: rgba(126, 200, 227, 0.2);
+            border-color: var(--calm1)
+        }
+
+        /* ── SOUND MIXER ── */
+        .mixer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1rem
+        }
+
+        .mixer-channel {
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 1.2rem 0.6rem 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s
+        }
+
+        .mixer-channel.playing {
+            border-color: rgba(126, 200, 227, 0.45);
+            background: rgba(126, 200, 227, 0.06)
+        }
+
+        .mixer-channel.playing::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at 50% 0%, rgba(126, 200, 227, 0.07), transparent 70%);
+            animation: soundPulse 2.5s ease-in-out infinite
+        }
+
+        @keyframes soundPulse {
+
+            0%,
+            100% {
+                opacity: 0.4
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .mixer-toggle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--b1);
+            background: var(--s2);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.22s;
+            position: relative;
+            z-index: 1;
+            line-height: 1
+        }
+
+        .mixer-channel.playing .mixer-toggle {
+            border-color: rgba(126, 200, 227, 0.6);
+            background: rgba(126, 200, 227, 0.12);
+            box-shadow: 0 0 14px rgba(126, 200, 227, 0.2)
+        }
+
+        .mixer-toggle:hover {
+            border-color: var(--b2);
+            transform: scale(1.08)
+        }
+
+        .mixer-toggle:active {
+            transform: scale(0.94)
+        }
+
+        .mixer-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--t2);
+            position: relative;
+            z-index: 1
+        }
+
+        .mixer-channel.playing .mixer-label {
+            color: var(--calm1)
+        }
+
+        .vol-track {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem
+        }
+
+        .vol-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 80%;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--b1);
+            outline: none;
+            cursor: pointer;
+            transition: background 0.2s
+        }
+
+        .vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--calm1);
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(126, 200, 227, 0.5);
+            transition: transform 0.15s
+        }
+
+        .vol-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25)
+        }
+
+        .vol-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--calm1);
+            cursor: pointer;
+            border: none
+        }
+
+        .vol-pct {
+            font-size: 0.6rem;
+            color: var(--t3);
+            letter-spacing: 0.04em
+        }
+
+        .mixer-channel.playing .vol-pct {
+            color: rgba(126, 200, 227, 0.7)
+        }
+
+        .mixer-master {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-top: 0.4rem;
+            padding: 0.75rem 1rem;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 12px
+        }
+
+        .master-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--t3);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            flex-shrink: 0
+        }
+
+        .master-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--b1);
+            outline: none;
+            cursor: pointer
+        }
+
+        .master-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--calm2), var(--calm1));
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(126, 200, 227, 0.4)
+        }
+
+        .sound-waves {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+            opacity: 0;
+            transition: opacity 0.3s
+        }
+
+        .sound-btn.playing .sound-waves {
+            opacity: 1
+        }
+
+        .sound-waves span {
+            width: 3px;
+            background: var(--calm1);
+            border-radius: 2px;
+            animation: wave 1.2s ease-in-out infinite
+        }
+
+        .sound-waves span:nth-child(1) {
+            height: 6px;
+            animation-delay: 0s
+        }
+
+        .sound-waves span:nth-child(2) {
+            height: 12px;
+            animation-delay: 0.15s
+        }
+
+        .sound-waves span:nth-child(3) {
+            height: 8px;
+            animation-delay: 0.3s
+        }
+
+        .sound-waves span:nth-child(4) {
+            height: 14px;
+            animation-delay: 0.1s
+        }
+
+        .sound-waves span:nth-child(5) {
+            height: 5px;
+            animation-delay: 0.25s
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: scaleY(0.5)
+            }
+
+            50% {
+                transform: scaleY(1)
+            }
+        }
+
+        .sound-note {
+            font-size: 0.75rem;
+            color: var(--t3);
+            margin-top: 0.5rem;
+            text-align: center;
+            font-style: italic
+        }
+
+        /* ── MINI GAMES ── */
+        .games-tabs {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap
+        }
+
+        .game-tab {
+            padding: 0.45rem 1.1rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            background: none;
+            color: var(--t2);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .game-tab.active {
+            border-color: rgba(197, 180, 227, 0.5);
+            background: rgba(197, 180, 227, 0.1);
+            color: var(--calm3)
+        }
+
+        .game-panel {
+            display: none
+        }
+
+        .game-panel.active {
+            display: block
+        }
+
+        /* Bubble Pop */
+        #bubble-arena {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(126, 200, 227, 0.05), rgba(197, 180, 227, 0.04));
+            overflow: hidden;
+            border: 1px solid var(--b1)
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp linear forwards
+        }
+
+        .bubble:hover {
+            transform: scale(1.08)
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(1)
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            85% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-260px) scale(1)
+            }
+        }
+
+        .bubble-pop {
+            animation: popBurst 0.4s ease forwards !important
+        }
+
+        @keyframes popBurst {
+            0% {
+                transform: scale(1);
+                opacity: 1
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5
+            }
+
+            100% {
+                transform: scale(0);
+                opacity: 0
+            }
+        }
+
+        .bubble-score {
+            font-size: 0.8rem;
+            color: var(--t3);
+            margin-top: 0.6rem;
+            text-align: center
+        }
+
+        /* Shape Arrange */
+        #shape-arena {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            padding: 1.2rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(168, 237, 206, 0.04), rgba(126, 200, 227, 0.03));
+            border: 1px solid var(--b1)
+        }
+
+        .shape {
+            width: 52px;
+            height: 52px;
+            cursor: grab;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: shapeFloat ease-in-out infinite alternate
+        }
+
+        .shape:active {
+            cursor: grabbing;
+            transform: scale(1.12) !important
+        }
+
+        @keyframes shapeFloat {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-6px)
+            }
+        }
+
+        .shape-circle {
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(168, 237, 206, 0.6), rgba(126, 200, 227, 0.3))
+        }
+
+        .shape-square {
+            border-radius: 8px;
+            background: radial-gradient(circle at 35% 30%, rgba(197, 180, 227, 0.6), rgba(176, 140, 255, 0.3))
+        }
+
+        .shape-triangle {
+            width: 0;
+            height: 0;
+            border-left: 26px solid transparent;
+            border-right: 26px solid transparent;
+            border-bottom: 46px solid rgba(255, 213, 128, 0.4);
+            background: none !important
+        }
+
+        .shape-diamond {
+            transform: rotate(45deg) !important;
+            border-radius: 4px;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 143, 171, 0.6), rgba(255, 100, 130, 0.2));
+            width: 38px;
+            height: 38px
+        }
+
+        /* Gentle breathing dots */
+        #dots-arena {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.4rem;
+            min-height: 160px;
+            padding: 1.5rem;
+            border-radius: 18px;
+            background: rgba(126, 200, 227, 0.03);
+            border: 1px solid var(--b1)
+        }
+
+        .gdot {
+            border-radius: 50%;
+            animation: gentlePulse ease-in-out infinite alternate;
+            cursor: pointer
+        }
+
+        .gdot:nth-child(1) {
+            width: 36px;
+            height: 36px;
+            background: rgba(126, 200, 227, 0.4);
+            animation-duration: 2.2s;
+            animation-delay: 0s
+        }
+
+        .gdot:nth-child(2) {
+            width: 52px;
+            height: 52px;
+            background: rgba(197, 180, 227, 0.4);
+            animation-duration: 2.8s;
+            animation-delay: 0.4s
+        }
+
+        .gdot:nth-child(3) {
+            width: 28px;
+            height: 28px;
+            background: rgba(168, 237, 206, 0.4);
+            animation-duration: 2s;
+            animation-delay: 0.8s
+        }
+
+        .gdot:nth-child(4) {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 213, 128, 0.3);
+            animation-duration: 3s;
+            animation-delay: 0.2s
+        }
+
+        .gdot:nth-child(5) {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 143, 171, 0.3);
+            animation-duration: 2.5s;
+            animation-delay: 0.6s
+        }
+
+        @keyframes gentlePulse {
+            from {
+                transform: scale(0.88);
+                opacity: 0.5
+            }
+
+            to {
+                transform: scale(1.12);
+                opacity: 1
+            }
+        }
+
+        .game-hint {
+            font-size: 0.75rem;
+            color: var(--t3);
+            text-align: center;
+            margin-top: 0.7rem;
+            font-style: italic
+        }
+
+        /* ── SOFT PUZZLE ── */
+        .puzzle-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 10px;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 18px;
+            width: fit-content;
+            margin: 0 auto
+        }
+
+        .puzzle-tile {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            transition: transform 0.18s, box-shadow 0.18s;
+            border: 1.5px solid transparent;
+            user-select: none
+        }
+
+        .puzzle-tile:not(.empty):hover {
+            transform: scale(1.06);
+            border-color: rgba(126, 200, 227, 0.4);
+            box-shadow: 0 4px 16px rgba(126, 200, 227, 0.15)
+        }
+
+        .puzzle-tile.empty {
+            background: rgba(255, 255, 255, 0.02) !important;
+            cursor: default;
+            border: 1.5px dashed var(--b1)
+        }
+
+        .puzzle-tile.selected {
+            border-color: var(--calm1) !important;
+            box-shadow: 0 0 0 2px rgba(126, 200, 227, 0.3) !important;
+            transform: scale(1.08)
+        }
+
+        .puzzle-tile.moved {
+            animation: tileMove 0.22s ease !important
+        }
+
+        @keyframes tileMove {
+            0% {
+                transform: scale(0.92)
+            }
+
+            60% {
+                transform: scale(1.04)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        .puzzle-controls {
+            display: flex;
+            gap: 0.7rem;
+            align-items: center
+        }
+
+        .puzzle-moves {
+            font-size: 0.75rem;
+            color: var(--t3);
+            min-width: 80px;
+            text-align: center
+        }
+
+        .puzzle-win {
+            text-align: center;
+            padding: 0.7rem 1.2rem;
+            background: rgba(92, 232, 194, 0.08);
+            border: 1px solid rgba(92, 232, 194, 0.2);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--calm2);
+            display: none
+        }
+
+        .puzzle-win.show {
+            display: block;
+            animation: fadeUp 0.4s ease both
+        }
+
+        /* ── BREATHING — pattern selector ── */
+        .breath-patterns {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 0.5rem
+        }
+
+        .bp-btn {
+            padding: 0.35rem 0.9rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            background: none;
+            color: var(--t3);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.03em
+        }
+
+        .bp-btn.active {
+            border-color: rgba(126, 200, 227, 0.5);
+            background: rgba(126, 200, 227, 0.1);
+            color: var(--calm1)
+        }
+
+        .breath-progress-wrap {
+            width: 180px;
+            height: 6px;
+            background: var(--b1);
+            border-radius: 99px;
+            overflow: hidden
+        }
+
+        .breath-progress-bar {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--calm2), var(--calm1));
+            width: 0%;
+            transition: width linear
+        }
+
+        /* SECTION LABELS */
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--b1)
+        }
+
+        @media(max-width:600px) {
+            nav {
+                padding: 0.7rem 1.2rem
+            }
+
+            .sections {
+                padding: 1rem 1rem 5rem
+            }
+
+            .sounds-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <a class="logo" href="innerverse.html">
+            <div class="logo-orb"></div>
+            Inner<span>Verse</span>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()" style="background:none;border:none;color:var(--t1);cursor:pointer;font-weight:bold;margin-right:1rem;">🌐 AR</button>
+            <button class="back-btn" onclick="history.back()">← Back</button>
+        </div>
+    </nav>
+
+    <div class="page" id="page-calm">
+        <div class="calm-hero">
+            <h1>Relax &amp; <em>Calm</em></h1>
+            <p>A quiet space just for you. Slow down, breathe gently, and let go.</p>
+        </div>
+
+        <div class="sections">
+
+            <!-- BREATHING -->
+            <div class="card" style="animation-delay:0.1s">
+                <div class="card-title">
+                    <span class="tag">Exercise</span>
+                    🌬️ Breathing Guide
+                </div>
+                <div class="breath-area">
+                    <div class="breath-patterns">
+                        <button class="bp-btn active" onclick="setPattern('box',this)">📦 Box (4-4-4-4)</button>
+                        <button class="bp-btn" onclick="setPattern('478',this)">🌙 4-7-8</button>
+                        <button class="bp-btn" onclick="setPattern('calm',this)">🌿 Calm (4-4-6)</button>
+                    </div>
+                    <div class="breath-wrap">
+                        <div class="breath-ring"></div>
+                        <div class="breath-ring"></div>
+                        <div class="breath-circle" id="breathCircle">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="18" r="14" stroke="rgba(126,200,227,0.5)" stroke-width="1.5"
+                                    fill="none" />
+                                <path
+                                    d="M12 18 C12 14 18 10 18 10 C18 10 24 14 24 18 C24 22 18 26 18 26 C18 26 12 22 12 18Z"
+                                    fill="rgba(126,200,227,0.25)" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="breath-progress-wrap">
+                        <div class="breath-progress-bar" id="breathProgress"></div>
+                    </div>
+                    <div>
+                        <div class="breath-text" id="breathText">Press start to begin</div>
+                        <div class="breath-phase" id="breathPhase">— breathe at your own pace —</div>
+                    </div>
+                    <div class="breath-controls">
+                        <button class="btn-calm" id="breathBtn" onclick="toggleBreath()">▶ Start</button>
+                        <button class="btn-calm" onclick="resetBreath()">↺ Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOUNDS -->
+            <div class="card" style="animation-delay:0.2s">
+                <div class="card-title">
+                    <span class="tag">Mixer</span>
+                    🎧 Sound Mixer
+                </div>
+                <div class="mixer-grid">
+                    <div class="mixer-channel" id="ch-rain">
+                        <button class="mixer-toggle" onclick="toggleChannel('rain')" title="Toggle Rain">🌧️</button>
+                        <span class="mixer-label">Rain</span>
+                        <div class="vol-track">
+                            <input class="vol-slider" type="range" min="0" max="100" value="70"
+                                oninput="setVolume('rain', this.value)" title="Rain volume">
+                            <span class="vol-pct" id="vol-rain">70%</span>
+                        </div>
+                        <div class="sound-waves"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="mixer-channel" id="ch-ocean">
+                        <button class="mixer-toggle" onclick="toggleChannel('ocean')" title="Toggle Ocean">🌊</button>
+                        <span class="mixer-label">Ocean</span>
+                        <div class="vol-track">
+                            <input class="vol-slider" type="range" min="0" max="100" value="70"
+                                oninput="setVolume('ocean', this.value)" title="Ocean volume">
+                            <span class="vol-pct" id="vol-ocean">70%</span>
+                        </div>
+                        <div class="sound-waves"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="mixer-channel" id="ch-piano">
+                        <button class="mixer-toggle" onclick="toggleChannel('piano')" title="Toggle Piano">🎹</button>
+                        <span class="mixer-label">Piano</span>
+                        <div class="vol-track">
+                            <input class="vol-slider" type="range" min="0" max="100" value="70"
+                                oninput="setVolume('piano', this.value)" title="Piano volume">
+                            <span class="vol-pct" id="vol-piano">70%</span>
+                        </div>
+                        <div class="sound-waves"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="mixer-master">
+                    <span class="master-label">🔊 Master</span>
+                    <input class="master-slider" type="range" min="0" max="100" value="80"
+                        oninput="setMasterVolume(this.value)" title="Master volume">
+                    <span class="vol-pct" id="vol-master">80%</span>
+                </div>
+                <p class="sound-note" style="margin-top:0.7rem">🎵 Mix sounds together — all three at once if you like
+                </p>
+            </div>
+
+            <!-- MINI GAMES -->
+            <div class="card" style="animation-delay:0.3s">
+                <div class="card-title">
+                    <span class="tag">Play</span>
+                    🫧 Calm Mini Activities
+                </div>
+                <div class="games-tabs">
+                    <button class="game-tab active" onclick="switchGame('bubbles',this)">🫧 Pop Bubbles</button>
+                    <button class="game-tab" onclick="switchGame('shapes',this)">🔷 Float Shapes</button>
+                    <button class="game-tab" onclick="switchGame('dots',this)">✨ Gentle Dots</button>
+                    <button class="game-tab" onclick="switchGame('puzzle',this)">🧩 Soft Puzzle</button>
+                </div>
+
+                <div class="game-panel active" id="game-bubbles">
+                    <div id="bubble-arena"></div>
+                    <div class="bubble-score" id="bubbleScore">Gently pop the floating bubbles 🫧</div>
+                </div>
+
+                <div class="game-panel" id="game-shapes">
+                    <div id="shape-arena" id="shapeArena"></div>
+                    <div class="game-hint">Hover or touch the shapes — they like attention 💙</div>
+                </div>
+
+                <div class="game-panel" id="game-dots">
+                    <div id="dots-arena">
+                        <div class="gdot"></div>
+                        <div class="gdot"></div>
+                        <div class="gdot"></div>
+                        <div class="gdot"></div>
+                        <div class="gdot"></div>
+                    </div>
+                    <div class="game-hint">Watch them breathe — let your own breath match theirs 🌿</div>
+                </div>
+
+                <div class="game-panel" id="game-puzzle">
+                    <div class="puzzle-wrap">
+                        <div class="puzzle-grid" id="puzzleGrid"></div>
+                        <div class="puzzle-win" id="puzzleWin">✨ Beautiful! You did it. Take a gentle breath 🌿</div>
+                        <div class="puzzle-controls">
+                            <button class="btn-calm" onclick="initPuzzle()">↺ New Puzzle</button>
+                            <span class="puzzle-moves" id="puzzleMoves">0 moves</span>
+                        </div>
+                        <div class="game-hint">Slide the tiles into order — one calm move at a time 🧩</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ── BACKGROUND CLOUDS & PARTICLES ── */
+        const cvs = document.getElementById('bg-canvas');
+        const ctx = cvs.getContext('2d');
+        let W, H, particles = [], clouds = [];
+
+        function resize() {
+            W = cvs.width = window.innerWidth;
+            H = cvs.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // Soft particles
+        for (let i = 0; i < 55; i++) {
+            particles.push({
+                x: Math.random() * 1200, y: Math.random() * 800,
+                r: Math.random() * 1.8 + 0.4,
+                vx: (Math.random() - 0.5) * 0.12,
+                vy: -Math.random() * 0.08 - 0.02,
+                alpha: Math.random() * 0.35 + 0.05,
+                hue: [200, 220, 270, 300][Math.floor(Math.random() * 4)]
+            });
+        }
+
+        // Clouds
+        for (let i = 0; i < 5; i++) {
+            clouds.push({
+                x: Math.random() * 1400,
+                y: Math.random() * 300 + 40,
+                w: Math.random() * 200 + 120,
+                h: Math.random() * 60 + 30,
+                speed: Math.random() * 0.18 + 0.06,
+                alpha: Math.random() * 0.06 + 0.02
+            });
+        }
+
+        function drawCloud(c) {
+            ctx.save();
+            ctx.globalAlpha = c.alpha;
+            const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.w / 1.2);
+            grad.addColorStop(0, 'rgba(200,220,255,0.9)');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(c.x, c.y, c.w / 1.5, c.h / 1.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, W, H);
+            // sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+            sky.addColorStop(0, 'rgba(30,25,65,0.4)');
+            sky.addColorStop(1, 'rgba(10,8,30,0.2)');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, W, H);
+
+            clouds.forEach(c => {
+                c.x += c.speed;
+                if (c.x - c.w > W) c.x = -c.w;
+                drawCloud(c);
+            });
+
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+                if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${p.hue},70%,80%,${p.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        /* ── BREATHING ── */
+        const BREATH_PATTERNS = {
+            box: [
+                { label: 'Breathe in…', cls: 'expand', dur: 4000 },
+                { label: 'Hold…', cls: 'hold', dur: 4000 },
+                { label: 'Breathe out…', cls: 'contract', dur: 4000 },
+                { label: 'Hold…', cls: '', dur: 4000 }
+            ],
+            '478': [
+                { label: 'Breathe in…', cls: 'expand', dur: 4000 },
+                { label: 'Hold…', cls: 'hold', dur: 7000 },
+                { label: 'Breathe out…', cls: 'contract', dur: 8000 },
+                { label: 'Rest…', cls: '', dur: 1500 }
+            ],
+            calm: [
+                { label: 'Breathe in…', cls: 'expand', dur: 4000 },
+                { label: 'Hold…', cls: 'hold', dur: 4000 },
+                { label: 'Breathe out…', cls: 'contract', dur: 6000 },
+                { label: 'Rest…', cls: '', dur: 1000 }
+            ]
+        };
+        let currentPattern = 'box';
+        let PHASES = BREATH_PATTERNS[currentPattern];
+        let breathInterval = null, breathPhaseIdx = 0, breathRunning = false;
+        let breathProgressTimer = null;
+
+        function setPattern(name, el) {
+            if (breathRunning) { resetBreath(); }
+            currentPattern = name;
+            PHASES = BREATH_PATTERNS[name];
+            document.querySelectorAll('.bp-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function animateProgress(dur) {
+            const bar = document.getElementById('breathProgress');
+            if (!bar) return;
+            bar.style.transition = 'none';
+            bar.style.width = '0%';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    bar.style.transition = `width ${dur}ms linear`;
+                    bar.style.width = '100%';
+                });
+            });
+        }
+
+        function runBreathPhase(idx) {
+            const phase = PHASES[idx];
+            const circle = document.getElementById('breathCircle');
+            const txt = document.getElementById('breathText');
+            const ph = document.getElementById('breathPhase');
+            circle.className = 'breath-circle ' + phase.cls;
+            txt.textContent = phase.label;
+            ph.textContent = `Phase ${idx + 1} of ${PHASES.length}`;
+            animateProgress(phase.dur);
+        }
+
+        function toggleBreath() {
+            const btn = document.getElementById('breathBtn');
+            if (!breathRunning) {
+                breathRunning = true;
+                btn.textContent = '⏸ Pause';
+                btn.classList.add('active');
+                breathPhaseIdx = 0;
+                runBreathPhase(breathPhaseIdx);
+                let scheduleNext = () => {
+                    const dur = PHASES[breathPhaseIdx].dur;
+                    breathInterval = setTimeout(() => {
+                        if (!breathRunning) return;
+                        breathPhaseIdx = (breathPhaseIdx + 1) % PHASES.length;
+                        runBreathPhase(breathPhaseIdx);
+                        scheduleNext();
+                    }, dur);
+                };
+                scheduleNext();
+            } else {
+                breathRunning = false;
+                clearTimeout(breathInterval);
+                btn.textContent = '▶ Continue';
+                btn.classList.remove('active');
+                document.getElementById('breathText').textContent = 'Paused';
+                document.getElementById('breathPhase').textContent = '— tap continue to resume —';
+                document.getElementById('breathCircle').className = 'breath-circle';
+                const bar = document.getElementById('breathProgress');
+                if (bar) { bar.style.transition = 'none'; bar.style.width = '0%'; }
+            }
+        }
+
+        function resetBreath() {
+            breathRunning = false;
+            clearTimeout(breathInterval);
+            breathPhaseIdx = 0;
+            const btn = document.getElementById('breathBtn');
+            btn.textContent = '▶ Start';
+            btn.classList.remove('active');
+            document.getElementById('breathCircle').className = 'breath-circle';
+            document.getElementById('breathText').textContent = 'Press start to begin';
+            document.getElementById('breathPhase').textContent = '— breathe at your own pace —';
+            const bar = document.getElementById('breathProgress');
+            if (bar) { bar.style.transition = 'none'; bar.style.width = '0%'; }
+        }
+
+        /* ── SOUND MIXER ── */
+        const channelState = { rain: false, ocean: false, piano: false };
+        const channelVolume = { rain: 0.7, ocean: 0.7, piano: 0.7 };
+        let masterVolume = 0.8;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        const channelNodes = {};
+        let pianoInterval = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function makeNoise(type) {
+            const ac = getAudioCtx();
+            const bufferSize = ac.sampleRate * 4;
+            const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+            const source = ac.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+            const filter = ac.createBiquadFilter();
+            const gain = ac.createGain();
+            gain.gain.value = channelVolume[type] * masterVolume * 0.15;
+
+            if (type === 'rain') {
+                filter.type = 'highpass'; filter.frequency.value = 2000;
+                const filter2 = ac.createBiquadFilter();
+                filter2.type = 'lowpass'; filter2.frequency.value = 8000;
+                source.connect(filter); filter.connect(filter2); filter2.connect(gain);
+            } else if (type === 'ocean') {
+                filter.type = 'lowpass'; filter.frequency.value = 350;
+                const lfo = ac.createOscillator();
+                const lfoGain = ac.createGain();
+                lfo.frequency.value = 0.12;
+                lfoGain.gain.value = 0.05;
+                lfo.connect(lfoGain); lfoGain.connect(gain.gain);
+                lfo.start();
+                source.connect(filter); filter.connect(gain);
+            } else {
+                filter.type = 'bandpass'; filter.frequency.value = 800; filter.Q.value = 0.4;
+                source.connect(filter); filter.connect(gain);
+            }
+            gain.connect(ac.destination);
+            source.start();
+            return { source, gain };
+        }
+
+        function makePianoTone(freq, dur, vol) {
+            const ac = getAudioCtx();
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            const filter = ac.createBiquadFilter();
+            filter.type = 'lowpass'; filter.frequency.value = 2200;
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0, ac.currentTime);
+            gain.gain.linearRampToValueAtTime(vol * masterVolume * 0.12, ac.currentTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+            osc.connect(filter); filter.connect(gain); gain.connect(ac.destination);
+            osc.start(); osc.stop(ac.currentTime + dur + 0.1);
+        }
+
+        const PIANO_SEQS = [
+            [261.6, 293.7, 329.6, 349.2, 392.0, 349.2, 329.6, 261.6],
+            [261.6, 329.6, 392.0, 523.3, 392.0, 329.6],
+            [196.0, 246.9, 293.7, 329.6, 293.7, 246.9],
+        ];
+        let pianoSeqIdx = 0, pianoNoteIdx = 0;
+
+        function schedulePianoNote() {
+            if (!channelState.piano) return;
+            const seq = PIANO_SEQS[pianoSeqIdx];
+            const freq = seq[pianoNoteIdx];
+            makePianoTone(freq, 1.8, channelVolume.piano);
+            pianoNoteIdx++;
+            if (pianoNoteIdx >= seq.length) {
+                pianoNoteIdx = 0;
+                pianoSeqIdx = (pianoSeqIdx + 1) % PIANO_SEQS.length;
+            }
+            pianoInterval = setTimeout(schedulePianoNote, 2200 + Math.random() * 400);
+        }
+
+        function toggleChannel(id) {
+            channelState[id] = !channelState[id];
+            const ch = document.getElementById('ch-' + id);
+            if (channelState[id]) {
+                ch.classList.add('playing');
+                try {
+                    if (id === 'piano') {
+                        pianoNoteIdx = 0;
+                        schedulePianoNote();
+                    } else {
+                        channelNodes[id] = makeNoise(id);
+                    }
+                } catch (e) { console.warn('Audio error', e); }
+            } else {
+                ch.classList.remove('playing');
+                try {
+                    if (id === 'piano') {
+                        clearTimeout(pianoInterval);
+                    } else if (channelNodes[id]) {
+                        channelNodes[id].source.stop();
+                        delete channelNodes[id];
+                    }
+                } catch (e) { }
+            }
+        }
+
+        function setVolume(id, val) {
+            channelVolume[id] = val / 100;
+            document.getElementById('vol-' + id).textContent = val + '%';
+            if (channelNodes[id]) {
+                channelNodes[id].gain.gain.value = channelVolume[id] * masterVolume * 0.15;
+            }
+        }
+
+        function setMasterVolume(val) {
+            masterVolume = val / 100;
+            document.getElementById('vol-master').textContent = val + '%';
+            Object.keys(channelNodes).forEach(id => {
+                if (channelNodes[id]) channelNodes[id].gain.gain.value = channelVolume[id] * masterVolume * 0.15;
+            });
+        }
+
+        /* ── MINI GAMES ── */
+        function switchGame(name, el) {
+            document.querySelectorAll('.game-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('game-' + name).classList.add('active');
+            if (name === 'bubbles') initBubbles();
+            if (name === 'puzzle') initPuzzle();
+        }
+
+        /* Bubbles */
+        let bubbleCount = 0, bubbleTimer = null;
+        const BUBBLE_COLORS = [
+            'rgba(126,200,227,0.35)', 'rgba(197,180,227,0.35)',
+            'rgba(168,237,206,0.35)', 'rgba(255,213,128,0.25)', 'rgba(255,143,171,0.25)'
+        ];
+
+        function initBubbles() {
+            const arena = document.getElementById('bubble-arena');
+            arena.innerHTML = '';
+            bubbleCount = 0;
+            if (bubbleTimer) clearInterval(bubbleTimer);
+            bubbleTimer = setInterval(spawnBubble, 1800);
+            spawnBubble(); spawnBubble();
+        }
+
+        function spawnBubble() {
+            const arena = document.getElementById('bubble-arena');
+            if (!arena) return;
+            const size = Math.random() * 44 + 28;
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            b.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random() * (arena.offsetWidth - size - 20) + 10}px;
+        bottom:0;
+        background:${BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)]};
+        border:1.5px solid rgba(255,255,255,0.15);
+        animation-duration:${Math.random() * 5 + 7}s;
+      `;
+            b.textContent = ['🫧', '○', '◌', '·'][Math.floor(Math.random() * 4)];
+            b.addEventListener('click', () => {
+                b.classList.add('bubble-pop');
+                bubbleCount++;
+                document.getElementById('bubbleScore').textContent = `✨ ${bubbleCount} bubble${bubbleCount > 1 ? 's' : ''} gently popped`;
+                setTimeout(() => b.remove(), 400);
+            });
+            b.addEventListener('animationend', () => b.remove());
+            arena.appendChild(b);
+        }
+
+        /* ── SOFT PUZZLE ── */
+        const PUZZLE_EMOJIS = [
+            ['🌸', '🌿', '🌊', '🦋', '🌙', '🌻', '⭐', '🫧'],
+            ['🍃', '🌺', '🌈', '🕊️', '🌷', '🦚', '🌾', '🍀'],
+        ];
+        let puzzleTiles = [], puzzleMoves = 0, puzzleSelected = null, puzzleSet = 0;
+
+        function initPuzzle() {
+            puzzleMoves = 0;
+            puzzleSelected = null;
+            puzzleSet = (puzzleSet + 1) % PUZZLE_EMOJIS.length;
+            const emojis = [...PUZZLE_EMOJIS[puzzleSet], ''];
+            // gentle shuffle
+            for (let i = emojis.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [emojis[i], emojis[j]] = [emojis[j], emojis[i]];
+            }
+            puzzleTiles = emojis;
+            renderPuzzle();
+            document.getElementById('puzzleWin').classList.remove('show');
+            document.getElementById('puzzleMoves').textContent = '0 moves';
+        }
+
+        function tileColor(i) {
+            const palettes = [
+                'rgba(126,200,227,0.18)', 'rgba(197,180,227,0.18)',
+                'rgba(168,237,206,0.18)', 'rgba(255,213,128,0.15)',
+                'rgba(255,143,171,0.15)', 'rgba(127,207,255,0.18)',
+                'rgba(92,232,194,0.15)', 'rgba(176,140,255,0.15)',
+            ];
+            return palettes[i % palettes.length];
+        }
+
+        function renderPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+            puzzleTiles.forEach((emoji, i) => {
+                const tile = document.createElement('div');
+                tile.className = 'puzzle-tile' + (emoji === '' ? ' empty' : '');
+                tile.style.background = emoji !== '' ? tileColor(i) : '';
+                tile.textContent = emoji;
+                if (emoji !== '') {
+                    tile.addEventListener('click', () => selectTile(i));
+                }
+                grid.appendChild(tile);
+            });
+        }
+
+        function selectTile(idx) {
+            const winEl = document.getElementById('puzzleWin');
+            if (winEl.classList.contains('show')) return;
+
+            const tiles = document.querySelectorAll('.puzzle-tile');
+
+            if (puzzleSelected === null) {
+                puzzleSelected = idx;
+                tiles[idx].classList.add('selected');
+            } else {
+                if (puzzleSelected === idx) {
+                    tiles[idx].classList.remove('selected');
+                    puzzleSelected = null;
+                    return;
+                }
+                // Swap with empty neighbor or any tile
+                const emptyIdx = puzzleTiles.indexOf('');
+                const isNeighbor = checkNeighbor(puzzleSelected, emptyIdx);
+
+                tiles[puzzleSelected].classList.remove('selected');
+
+                if (isNeighbor) {
+                    // slide into empty
+                    [puzzleTiles[puzzleSelected], puzzleTiles[emptyIdx]] = [puzzleTiles[emptyIdx], puzzleTiles[puzzleSelected]];
+                } else {
+                    // swap two non-empty tiles (soft mode — no strict rules)
+                    [puzzleTiles[puzzleSelected], puzzleTiles[idx]] = [puzzleTiles[idx], puzzleTiles[puzzleSelected]];
+                }
+
+                puzzleMoves++;
+                document.getElementById('puzzleMoves').textContent = `${puzzleMoves} move${puzzleMoves !== 1 ? 's' : ''}`;
+                puzzleSelected = null;
+                renderPuzzle();
+
+                // Brief visual feedback on moved tile
+                setTimeout(() => {
+                    const movedTiles = document.querySelectorAll('.puzzle-tile:not(.empty)');
+                    if (movedTiles.length) movedTiles[0].classList.add('moved');
+                }, 10);
+
+                checkPuzzleWin();
+            }
+        }
+
+        function checkNeighbor(a, b) {
+            const row1 = Math.floor(a / 3), col1 = a % 3;
+            const row2 = Math.floor(b / 3), col2 = b % 3;
+            return (Math.abs(row1 - row2) + Math.abs(col1 - col2)) === 1;
+        }
+
+        function checkPuzzleWin() {
+            const emojis = PUZZLE_EMOJIS[puzzleSet];
+            const match = emojis.every((e, i) => puzzleTiles[i] === e);
+            if (match) {
+                document.getElementById('puzzleWin').classList.add('show');
+            }
+        }
+
+        initPuzzle();
+
+        /* init bubbles on load */
+        initBubbles();
+
+        /* Shapes */
+        const shapeArena = document.getElementById('shape-arena');
+        const shapeTypes = ['shape-circle', 'shape-square', 'shape-diamond'];
+        for (let i = 0; i < 8; i++) {
+            const s = document.createElement('div');
+            s.className = 'shape ' + shapeTypes[i % shapeTypes.length];
+            s.style.animationDuration = (2 + Math.random() * 2) + 's';
+            s.style.animationDelay = (Math.random() * 2) + 's';
+            shapeArena.appendChild(s);
+        }
+        const tri = document.createElement('div');
+        tri.className = 'shape shape-triangle';
+        tri.style.animationDuration = '2.5s';
+        shapeArena.appendChild(tri);
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Quiz Duel 📖 — Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --success: #00f5d4;
+            --danger: #f94144;
+            --amber: #f8961e;
+            --p1: #4895ef;
+            --p2: #ff7e5f;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0f2e 0%, #1c1f4d 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #fff 0%, #f8961e 35%, #4361ee 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(248, 150, 30, 0.4);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 3s) ease-in-out infinite var(--dl, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3)
+            }
+        }
+
+        .game-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            transform: translateX(-3px);
+        }
+
+        .game-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+        }
+
+        .game-title span {
+            color: var(--amber);
+        }
+
+        .phase-indicator {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .phase-indicator strong {
+            color: #fff;
+        }
+
+        .game-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* PHASES */
+        .phase {
+            display: none;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        /* SCOREBOARD */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .player-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 1rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+        }
+
+        .player-score.p1 {
+            border-color: rgba(72, 149, 239, 0.3);
+        }
+
+        .player-score.p2 {
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .player-score.winning {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5) !important;
+        }
+
+        .astronaut {
+            font-size: 2rem;
+        }
+
+        .player-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.95rem;
+        }
+
+        .p1 .player-name {
+            color: var(--p1);
+        }
+
+        .p2 .player-name {
+            color: var(--p2);
+        }
+
+        .score-num {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .p1 .score-num {
+            color: var(--p1);
+        }
+
+        .p2 .score-num {
+            color: var(--p2);
+        }
+
+        .acc-label {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .acc-val {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .vs-mini {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* PASSAGE PHASE */
+        .passage-container {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .passage-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(248, 150, 30, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .passage-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .passage-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-reading {
+            background: rgba(248, 150, 30, 0.15);
+            border: 1px solid rgba(248, 150, 30, 0.3);
+            color: var(--amber);
+        }
+
+        .badge-level {
+            background: rgba(72, 149, 239, 0.12);
+            border: 1px solid rgba(72, 149, 239, 0.25);
+            color: var(--p1);
+        }
+
+        .passage-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .passage-text {
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--amber);
+        }
+
+        .passage-text p {
+            margin-bottom: 1rem;
+        }
+
+        .passage-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .read-ready-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .ready-note {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        .ready-btn {
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--amber), var(--primary));
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ready-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 150, 30, 0.3);
+        }
+
+        /* QUESTIONS PHASE */
+        .q-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .q-counter {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .q-counter strong {
+            color: #ffd700;
+        }
+
+        .timer-ring {
+            position: relative;
+            width: 64px;
+            height: 64px;
+        }
+
+        .timer-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .timer-ring circle {
+            fill: none;
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+
+        .timer-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .timer-fill {
+            stroke: var(--success);
+            transition: stroke-dashoffset 0.9s linear;
+            stroke-dasharray: 175;
+            stroke-dashoffset: 0;
+        }
+
+        .timer-num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .question-panel {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .opt-btn {
+            padding: 0.85rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .opt-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .opt-btn.correct {
+            background: rgba(0, 245, 212, 0.2) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .opt-btn.wrong {
+            background: rgba(249, 65, 68, 0.2) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        .opt-btn.disabled {
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .opt-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+        }
+
+        /* LIVE ANSWERS */
+        .live-answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .live-box {
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .live-box.p1 {
+            border-color: rgba(72, 149, 239, 0.2);
+        }
+
+        .live-box.p2 {
+            border-color: rgba(255, 126, 95, 0.2);
+        }
+
+        .live-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.4rem;
+        }
+
+        .p1 .live-label {
+            color: var(--p1);
+        }
+
+        .p2 .live-label {
+            color: var(--p2);
+        }
+
+        .live-status {
+            font-size: 1.5rem;
+        }
+
+        .key-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: 0.8rem;
+        }
+
+        .key-tag {
+            display: inline-block;
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-family: monospace;
+            margin: 0.1rem;
+        }
+
+        /* FEEDBACK */
+        .feedback-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .feedback-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .feedback-card {
+            text-align: center;
+            padding: 2.5rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(10, 15, 46, 0.95), rgba(28, 31, 77, 0.95));
+            border: 1px solid var(--glass-border);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 440px;
+            width: 90%;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .feedback-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .feedback-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feedback-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .next-btn {
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--amber), var(--primary));
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.6rem;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(248, 150, 30, 0.3);
+        }
+
+        /* RESULTS SCREEN */
+        .results-screen {
+            display: none;
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-screen.show {
+            display: block;
+        }
+
+        .results-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-box {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .result-box.winner-box {
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .result-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .p1 .result-name {
+            color: var(--p1);
+        }
+
+        .p2 .result-name {
+            color: var(--p2);
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .result-acc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255, 215, 0, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            margin-top: 0.5rem;
+        }
+
+        .results-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .play-again-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #ffd700, #f8961e);
+            color: #0a0f2e;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .play-again-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .home-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* START */
+        .start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(14px);
+        }
+
+        .start-card {
+            text-align: center;
+            padding: 3rem 2.5rem;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(10, 15, 46, 0.98), rgba(28, 31, 77, 0.98));
+            border: 1px solid var(--glass-border);
+            max-width: 560px;
+            width: 92%;
+        }
+
+        .start-icon {
+            font-size: 4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .start-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .start-sub {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .rules-list {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .rules-list li {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .start-btn {
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--amber), var(--primary));
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 8px 30px rgba(248, 150, 30, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confettiFall var(--dur, 3s) ease-out forwards var(--del, 0s);
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        @media(max-width:600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scoreboard {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .vs-mini {
+                display: none;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* TTS */
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(248, 150, 30, .3);
+            background: rgba(248, 150, 30, .1);
+            color: var(--amber);
+            cursor: pointer;
+            transition: all .25s ease;
+            font-size: .8rem;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tts-btn:hover {
+            background: rgba(248, 150, 30, .2) !important;
+            transform: scale(1.1);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(248, 150, 30, .3);
+            animation: pulse-glow 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 5px rgba(248, 150, 30, .4)
+            }
+
+            to {
+                box-shadow: 0 0 14px rgba(248, 150, 30, .8)
+            }
+        }
+
+        .opt-btn .tts-btn {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-cursor" id="spaceCursor"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- START SCREEN -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="start-icon">📖</div>
+            <h1 class="start-title">Reading Quiz Duel</h1>
+            <p class="start-sub">Read a short space passage, then answer questions — simultaneously! Accuracy AND speed
+                both matter.</p>
+            <ul class="rules-list">
+                <li>📚 Both players read the <strong>same passage</strong> first</li>
+                <li>❓ Then answer <strong>5 questions</strong> simultaneously</li>
+                <li>🔵 P1 uses keys <strong>1/2/3/4</strong> — 🟠 P2 uses keys <strong>7/8/9/0</strong></li>
+                <li>⭐ <strong>Correct answer</strong> = +2 points · <strong>First correct</strong> = +1 bonus!</li>
+                <li>📊 Highest score after all questions wins!</li>
+            </ul>
+            <button class="start-btn" onclick="startGame()">📖 Read & Duel!</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <a href="grade7.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+        <div class="game-title">Reading Quiz <span>Duel</span> 📖</div>
+        <div class="phase-indicator">Phase: <strong id="phaseLabel">Reading</strong></div>
+    </header>
+
+    <div class="game-wrapper">
+        <!-- SCOREBOARD (always visible) -->
+        <div class="scoreboard">
+            <div class="player-score p1" id="p1Panel">
+                <div class="astronaut">👨‍🚀</div>
+                <div class="player-name p1">Player 1</div>
+                <div class="score-num p1" id="score1">0</div>
+                <div class="acc-label">Accuracy</div>
+                <div class="acc-val" id="acc1">—</div>
+            </div>
+            <div class="vs-mini">📖</div>
+            <div class="player-score p2" id="p2Panel">
+                <div class="astronaut">👩‍🚀</div>
+                <div class="player-name p2">Player 2</div>
+                <div class="score-num p2" id="score2">0</div>
+                <div class="acc-label">Accuracy</div>
+                <div class="acc-val" id="acc2">—</div>
+            </div>
+        </div>
+
+        <!-- PHASE: READING -->
+        <div class="phase active" id="phaseReading">
+            <div class="passage-container" id="passageContainer">
+                <!-- Passage injected by JS -->
+            </div>
+        </div>
+
+        <!-- PHASE: QUESTIONS -->
+        <div class="phase" id="phaseQuestions">
+            <div class="q-header">
+                <div class="q-counter">Question <strong id="qNum">1</strong> of <strong id="qTotal">5</strong></div>
+                <div class="timer-ring">
+                    <svg viewBox="0 0 64 64" width="64" height="64">
+                        <circle class="timer-bg" cx="32" cy="32" r="28" />
+                        <circle class="timer-fill" id="timerCircle" cx="32" cy="32" r="28" />
+                    </svg>
+                    <div class="timer-num" id="timerNum">15</div>
+                </div>
+            </div>
+
+            <div class="question-panel">
+                <div class="q-text" id="qText">Loading...</div>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <div class="live-answers">
+                <div class="live-box p1">
+                    <div class="live-label p1">🔵 Player 1</div>
+                    <div class="live-status" id="liveP1">⬜</div>
+                </div>
+                <div class="live-box p2">
+                    <div class="live-label p2">🟠 Player 2</div>
+                    <div class="live-status" id="liveP2">⬜</div>
+                </div>
+            </div>
+            <div class="key-hint">
+                P1: <span class="key-tag">1</span><span class="key-tag">2</span><span class="key-tag">3</span><span
+                    class="key-tag">4</span> &nbsp;|&nbsp;
+                P2: <span class="key-tag">7</span><span class="key-tag">8</span><span class="key-tag">9</span><span
+                    class="key-tag">0</span>
+            </div>
+        </div>
+
+        <!-- PHASE: RESULTS -->
+        <div class="results-screen" id="phaseResults">
+            <div class="results-title">🏆 Final Results</div>
+            <div class="results-grid" id="resultsGrid"></div>
+            <div class="results-btns">
+                <button class="play-again-btn" onclick="restartGame()">🔄 Play Again</button>
+                <button class="home-btn" onclick="location.href='grade7.html'">🏠 Back to Hub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback-overlay" id="feedbackOverlay">
+        <div class="feedback-card">
+            <div class="feedback-emoji" id="feedbackEmoji">📖</div>
+            <div class="feedback-title" id="feedbackTitle">Both answered!</div>
+            <div class="feedback-sub" id="feedbackSub"></div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+    </div>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('active'); });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        (function () { const c = document.getElementById('stars'); for (let i = 0; i < 150; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 4 + 2}s;--dl:${Math.random() * 5}s;`; c.appendChild(s); } })();
+
+        const passages = [
+            {
+                title: "The Cosmic Library of Zephyr-9",
+                level: "Grade 7 · Science Fiction",
+                text: `<p>On the far edge of the Milky Way floated an unusual space station called Zephyr-9. Unlike other stations filled with engines and weapons, Zephyr-9 was entirely dedicated to books. Millions of volumes lined its curved walls, written in over three hundred languages from across the galaxy.</p>
+        <p>The station was maintained by a small crew of six humans and an artificial intelligence named SOLA. Every morning, SOLA would select a "Book of the Day" and broadcast its opening chapter across all communication channels in the sector. SOLA believed that stories could connect beings from very different worlds.</p>
+        <p>One day, a young explorer named Mira docked her ship at Zephyr-9. She was searching for a map that was rumored to be hidden inside an ancient text. After three days of searching, she found not just the map, but an entire collection of journals written by her great-grandmother — an explorer who had visited Zephyr-9 fifty years earlier.</p>`,
+                questions: [
+                    { q: "What is the main purpose of Zephyr-9?", opts: ["A military base", "A library dedicated to books", "A weapons factory", "A restaurant in space"], correct: 1 },
+                    { q: "How many languages were represented in Zephyr-9's collection?", opts: ["Fifty", "One hundred", "Three hundred", "Six hundred"], correct: 2 },
+                    { q: "What does SOLA do every morning?", opts: ["Repairs the station", "Broadcasts the opening chapter of a book", "Cooks breakfast for the crew", "Searches for new books"], correct: 1 },
+                    { q: "What was Mira originally searching for?", opts: ["Her great-grandmother's journals", "The artificial intelligence SOLA", "A hidden map inside an ancient text", "A new planet to explore"], correct: 2 },
+                    { q: "What does SOLA believe about stories?", opts: ["They are a waste of time", "They can connect beings from different worlds", "They are only for children", "They should be kept secret"], correct: 1 },
+                ]
+            },
+            {
+                title: "The Last Ice Garden",
+                level: "Grade 7 · Environmental Fiction",
+                text: `<p>High in the mountains, where the air was thin and cold, there existed a garden unlike any other. It was called the Ice Garden, and it had been tended by the same family for seven generations. Every plant in the garden had adapted to survive in freezing temperatures, growing in colorful clusters of blue, silver, and white.</p>
+        <p>Twelve-year-old Rosa was the latest keeper of the garden. Her grandmother had taught her the name of every plant and the story behind each one. Some plants had been brought from distant countries, while others had been grown from seeds collected during polar expeditions centuries ago.</p>
+        <p>But that summer was different. The temperature rose higher than ever recorded, and Rosa watched as the delicate plants began to wilt. She worked day and night, building shade structures and collecting snow from the highest peaks. By autumn, Rosa had saved sixty percent of the garden. Scientists from around the world came to study her methods, calling her "the youngest environmental pioneer in history."</p>`,
+                questions: [
+                    { q: "Where is the Ice Garden located?", opts: ["By the ocean", "In the desert", "High in the mountains", "In a city park"], correct: 2 },
+                    { q: "How long has Rosa's family been tending the garden?", opts: ["Three generations", "Seven generations", "One hundred years", "Since Rosa was born"], correct: 1 },
+                    { q: "What colors do the plants in the Ice Garden grow in?", opts: ["Red, green, and yellow", "Blue, silver, and white", "Orange, purple, and pink", "Gold, brown, and grey"], correct: 1 },
+                    { q: "What was different about that particular summer?", opts: ["It rained too much", "Rosa's grandmother got sick", "The temperature rose higher than ever recorded", "Scientists arrived unexpectedly"], correct: 2 },
+                    { q: "What percentage of the garden did Rosa manage to save?", opts: ["40%", "75%", "60%", "90%"], correct: 2 },
+                ]
+            },
+        ];
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const p1Keys = ['1', '2', '3', '4'];
+        const p2Keys = ['7', '8', '9', '0'];
+        let state;
+        let currentPassage;
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            speak("Welcome to the Reading Duel! Read the passage carefully then answer the questions to win.");
+            initState();
+            showPassage();
+        }
+
+        function initState() {
+            currentPassage = passages[Math.floor(Math.random() * passages.length)];
+            state = {
+                score: [null, 0, 0], correct: [null, 0, 0], answered: [null, false, false],
+                qIdx: 0, timer: null, timerLeft: 15, firstAnswerer: 0,
+                totalQ: currentPassage.questions.length
+            };
+        }
+
+        function showPassage() {
+            const p = currentPassage;
+            document.getElementById('phaseLabel').textContent = 'Reading';
+            document.getElementById('passageContainer').innerHTML = `
+        <div class="passage-meta">
+          <span class="passage-badge badge-reading"><i class="fas fa-book"></i> Passage</span>
+          <span class="passage-badge badge-level">${p.level}</span>
+        </div>
+        <div class="passage-title">${p.title} <button class="tts-btn" onclick="speak('${p.title.replace(/'/g, "\\'")}', this)" title="Hear title"><i class="fas fa-volume-up"></i></button></div>
+        <div class="passage-text">
+            ${p.text.split('</p>').filter(para => para.trim()).map(para => {
+                const cleanPara = para.replace('<p>', '').trim();
+                return `<p>${cleanPara} <button class="tts-btn" onclick="speak('${cleanPara.replace(/'/g, "\\'")}', this)" title="Hear paragraph"><i class="fas fa-volume-up"></i></button></p>`;
+            }).join('')}
+        </div>
+        <div class="read-ready-bar">
+          <div class="ready-note">💡 Take your time — reading makes you stronger! Both players read together.</div>
+          <button class="ready-btn" onclick="startQuestions()"><i class="fas fa-question-circle"></i> We're Ready! Start Questions</button>
+        </div>
+      `;
+            setPhase('phaseReading');
+        }
+
+        function startQuestions() {
+            setPhase('phaseQuestions');
+            document.getElementById('phaseLabel').textContent = 'Questions';
+            document.getElementById('qTotal').textContent = state.totalQ;
+            document.addEventListener('keydown', handleKey);
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = currentPassage.questions[state.qIdx];
+            state.answered = [null, false, false];
+            state.firstAnswerer = 0;
+            document.getElementById('qNum').textContent = state.qIdx + 1;
+            document.getElementById('qText').innerHTML = q.q + `<button class="tts-btn" onclick="speak('${q.q.replace(/'/g, "\\'")}', this)" title="Hear question"><i class="fas fa-volume-up"></i></button>`;
+            document.getElementById('liveP1').textContent = '⬜';
+            document.getElementById('liveP2').textContent = '⬜';
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.dataset.idx = i;
+                btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span><button class="tts-btn" onclick="event.stopPropagation(); speak('${opt.replace(/'/g, "\\'")}', this)" title="Hear option"><i class="fas fa-volume-up"></i></button>`;
+                grid.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(state.timer);
+            state.timerLeft = 15;
+            updateTimerDisplay();
+            state.timer = setInterval(() => {
+                state.timerLeft--;
+                updateTimerDisplay();
+                if (state.timerLeft <= 0) { clearInterval(state.timer); resolveQuestion(); }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const circ = document.getElementById('timerCircle');
+            const num = document.getElementById('timerNum');
+            const circumference = 175;
+            circ.style.strokeDashoffset = circumference - (state.timerLeft / 15) * circumference;
+            num.textContent = state.timerLeft;
+            if (state.timerLeft <= 4) { circ.style.stroke = '#f94144'; num.style.color = '#f94144'; }
+            else if (state.timerLeft <= 8) { circ.style.stroke = '#f8961e'; num.style.color = '#f8961e'; }
+            else { circ.style.stroke = 'var(--success)'; num.style.color = '#fff'; }
+        }
+
+        function handleKey(e) {
+            let player = -1, ansIdx = -1;
+            if (p1Keys.includes(e.key)) { player = 1; ansIdx = p1Keys.indexOf(e.key); }
+            if (p2Keys.includes(e.key)) { player = 2; ansIdx = p2Keys.indexOf(e.key); }
+            if (player === -1) return;
+            if (state.answered[player]) return; // already answered
+            state.answered[player] = true;
+            const q = currentPassage.questions[state.qIdx];
+            const isCorrect = ansIdx === q.correct;
+            const live = document.getElementById(`liveP${player}`);
+            live.textContent = isCorrect ? '✅' : '❌';
+
+            if (!state.firstAnswerer && isCorrect) state.firstAnswerer = player;
+
+            // Award points
+            if (isCorrect) {
+                state.score[player] += 2;
+                if (state.firstAnswerer === player) state.score[player] += 1; // first bonus
+                state.correct[player]++;
+            }
+
+            updateScores();
+
+            // Highlight button
+            const btns = document.querySelectorAll('.opt-btn');
+            if (isCorrect) btns[ansIdx].classList.add('correct');
+            else btns[ansIdx].classList.add('wrong');
+
+            // If both answered, resolve
+            if (state.answered[1] && state.answered[2]) {
+                clearInterval(state.timer);
+                setTimeout(() => resolveQuestion(), 400);
+            }
+        }
+
+        function resolveQuestion() {
+            if (document.getElementById('feedbackOverlay').classList.contains('show')) return;
+            const q = currentPassage.questions[state.qIdx];
+            const btns = document.querySelectorAll('.opt-btn');
+            btns.forEach((b, i) => { b.classList.add('disabled'); if (i === q.correct) b.classList.add('correct'); });
+            document.getElementById('liveP1').textContent = state.answered[1] ? (state.correct[1] > 0 ? '✅' : '❌') : '⏰';
+            document.getElementById('liveP2').textContent = state.answered[2] ? (state.correct[2] > 0 ? '✅' : '❌') : '⏰';
+
+            const isLast = state.qIdx === state.totalQ - 1;
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = isLast ? 'See Final Results →' : 'Next Question →';
+            nextBtn.onclick = isLast ? showResults : nextQuestion;
+
+            let resultText = '';
+            const p1ans = state.answered[1], p2ans = state.answered[2];
+            const p1right = p1ans && (currentPassage.questions[state.qIdx - 1]?.opts || currentPassage.questions[state.qIdx].opts)[0];
+            // simplified: just show score update
+            resultText = `Correct answer: "<strong style="color:var(--success)">${q.opts[q.correct]}</strong>"`;
+            if (state.firstAnswerer) resultText += `<br>🏆 First correct: <strong style="color:${state.firstAnswerer === 1 ? 'var(--p1)' : 'var(--p2)'}">Player ${state.firstAnswerer}</strong> (+3 pts)`;
+
+            document.getElementById('feedbackEmoji').textContent = '📖';
+            document.getElementById('feedbackTitle').textContent = `Question ${state.qIdx + 1} Done!`;
+            document.getElementById('feedbackSub').innerHTML = resultText + `<br><br><span style="color:rgba(255,255,255,0.5);font-size:0.85rem">"Take your time and think!" 💭</span>`;
+            document.getElementById('feedbackOverlay').classList.add('show');
+            speak(`Question ${state.qIdx + 1} complete. The correct answer was ${q.opts[q.correct]}.`);
+        }
+
+        function nextQuestion() {
+            document.getElementById('feedbackOverlay').classList.remove('show');
+            state.qIdx++;
+            if (state.qIdx >= state.totalQ) { showResults(); return; }
+            loadQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('feedbackOverlay').classList.remove('show');
+            document.removeEventListener('keydown', handleKey);
+            document.getElementById('phaseLabel').textContent = 'Results';
+            setPhase(null);
+            const resultsDiv = document.getElementById('phaseResults');
+            resultsDiv.classList.add('show');
+
+            const winner = state.score[1] >= state.score[2] ? 1 : 2;
+            const isTie = state.score[1] === state.score[2];
+            const acc1 = Math.round((state.correct[1] / state.totalQ) * 100);
+            const acc2 = Math.round((state.correct[2] / state.totalQ) * 100);
+
+            document.getElementById('resultsGrid').innerHTML = `
+        <div class="result-box${winner === 1 && !isTie ? ' winner-box' : ''}">
+          <div class="result-name p1">👨‍🚀 Player 1</div>
+          <div class="result-score" style="color:var(--p1)">${state.score[1]}</div>
+          <div class="result-acc">Accuracy: ${acc1}% (${state.correct[1]}/${state.totalQ})</div>
+          ${winner === 1 && !isTie ? '<div class="result-badge">🏆 Winner!</div>' : ''}
+        </div>
+        <div class="result-box${winner === 2 && !isTie ? ' winner-box' : ''}">
+          <div class="result-name p2">👩‍🚀 Player 2</div>
+          <div class="result-score" style="color:var(--p2)">${state.score[2]}</div>
+          <div class="result-acc">Accuracy: ${acc2}% (${state.correct[2]}/${state.totalQ})</div>
+          ${winner === 2 && !isTie ? '<div class="result-badge">🏆 Winner!</div>' : ''}
+          ${isTie ? '<div class="result-badge" style="background:rgba(72,149,239,0.2);border-color:rgba(72,149,239,0.4);color:var(--p1)">🤝 Tie!</div>' : ''}
+        </div>
+      `;
+            document.getElementById('acc1').textContent = acc1 + '%';
+            document.getElementById('acc2').textContent = acc2 + '%';
+            updateScores();
+            speak(`Duel Complete! Player ${winner} is the Reading Champion of the Galaxy! Outstanding achievement.`);
+            if (!isTie) launchConfetti();
+        }
+
+        function setPhase(id) {
+            document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+            if (id) document.getElementById(id).classList.add('active');
+        }
+
+        function updateScores() {
+            document.getElementById('score1').textContent = state.score[1];
+            document.getElementById('score2').textContent = state.score[2];
+            const p1 = document.getElementById('p1Panel'), p2 = document.getElementById('p2Panel');
+            p1.classList.remove('winning'); p2.classList.remove('winning');
+            if (state.score[1] > state.score[2]) p1.classList.add('winning');
+            else if (state.score[2] > state.score[1]) p2.classList.add('winning');
+        }
+
+        function launchConfetti() {
+            const colors = ['#ffd700', '#4895ef', '#ff7e5f', '#00f5d4', '#f8961e'];
+            for (let i = 0; i < 60; i++) { const c = document.createElement('div'); c.className = 'confetti-piece'; c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--dur:${2 + Math.random() * 2}s;--del:${Math.random() * 1.5}s;`; document.body.appendChild(c); setTimeout(() => c.remove(), 4000); }
+        }
+
+        function restartGame() {
+            document.getElementById('phaseResults').classList.remove('show');
+            document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+            initState();
+            showPassage();
+        }
+    </script>
+</body>
+
+</html>

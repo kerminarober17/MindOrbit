@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnerVerse – Social Life</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #07060F;
+            --bg2: #0D0A1E;
+            --bg3: #120E24;
+            --s1: rgba(255, 255, 255, 0.042);
+            --s2: rgba(255, 255, 255, 0.075);
+            --s3: rgba(255, 255, 255, 0.11);
+            --b1: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.14);
+            --t1: #F0EBF9;
+            --t2: rgba(240, 235, 249, 0.58);
+            --t3: rgba(240, 235, 249, 0.30);
+            --a1: #B08CFF;
+            --a2: #5CE8C2;
+            --a3: #FF8FAB;
+            --a4: #7FCFFF;
+            --a5: #FFD580;
+            --soc1: #FF8FAB;
+            --soc2: #FFD580;
+            --soc3: #7FCFFF;
+            --r: 22px;
+            --rl: 34px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.65
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 160px
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 2.8rem;
+            background: rgba(7, 6, 15, 0.85);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.38rem;
+            color: var(--t1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem
+        }
+
+        .logo-orb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--soc1), var(--soc2), var(--soc3), var(--soc1));
+            animation: spin 8s linear infinite;
+            flex-shrink: 0
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo span {
+            color: var(--soc1)
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--t2);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.45rem 1rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            transition: all 0.2s;
+            background: none;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .back-btn:hover {
+            color: var(--t1);
+            border-color: var(--b2)
+        }
+
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2
+        }
+
+        .hero {
+            padding: 5rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 3
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            animation: fadeUp 0.7s ease both
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--soc1), var(--soc2), var(--soc3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--t2);
+            max-width: 440px;
+            margin: 1rem auto 0;
+            animation: fadeUp 0.7s 0.15s ease both
+        }
+
+        .sections {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem
+        }
+
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 2rem 2.2rem;
+            backdrop-filter: blur(12px);
+            animation: fadeUp 0.6s ease both
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.4rem
+        }
+
+        .card-title .tag {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--soc1);
+            background: rgba(255, 143, 171, 0.1);
+            padding: 0.25rem 0.65rem;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 143, 171, 0.22)
+        }
+
+        /* ── SCENE DISPLAY ── */
+        .scene-display {
+            border-radius: var(--r);
+            background: linear-gradient(135deg, rgba(255, 143, 171, 0.05), rgba(127, 207, 255, 0.04));
+            border: 1px solid var(--b1);
+            padding: 1.6rem;
+            margin-bottom: 1.4rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .scene-display::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 213, 128, 0.08), transparent 60%);
+            pointer-events: none
+        }
+
+        .scene-chars {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.2rem;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+
+        .char {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem
+        }
+
+        .char-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 2px solid var(--b1);
+            background: var(--s1);
+            animation: charFloat ease-in-out infinite alternate
+        }
+
+        @keyframes charFloat {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-5px)
+            }
+        }
+
+        .char-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--t3);
+            text-align: center
+        }
+
+        .char.active .char-avatar {
+            border-color: rgba(255, 143, 171, 0.5);
+            background: rgba(255, 143, 171, 0.08);
+            box-shadow: 0 0 18px rgba(255, 143, 171, 0.2)
+        }
+
+        .char.active .char-name {
+            color: var(--soc1)
+        }
+
+        .scene-bubble {
+            background: var(--s2);
+            border-radius: 18px 18px 18px 4px;
+            padding: 1rem 1.2rem;
+            font-size: 0.92rem;
+            color: var(--t1);
+            line-height: 1.55;
+            border: 1px solid var(--b1);
+            position: relative;
+            animation: bubblePop 0.35s cubic-bezier(.34, 1.56, .64, 1) both
+        }
+
+        @keyframes bubblePop {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0)
+            }
+        }
+
+        .scene-context {
+            font-size: 0.75rem;
+            color: var(--t3);
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem
+        }
+
+        .scene-context span {
+            background: var(--s2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            border: 1px solid var(--b1)
+        }
+
+        /* ── CHOICES ── */
+        .choices-area {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem
+        }
+
+        .choice-btn {
+            padding: 0.85rem 1.15rem;
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.88rem;
+            color: var(--t1);
+            transition: all 0.22s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            line-height: 1.4
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--b2);
+            background: var(--s2);
+            transform: translateX(4px)
+        }
+
+        .choice-btn.good {
+            border-color: rgba(92, 232, 194, 0.6);
+            background: rgba(92, 232, 194, 0.1);
+            color: #5CE8C2
+        }
+
+        .choice-btn.okay {
+            border-color: rgba(255, 213, 128, 0.55);
+            background: rgba(255, 213, 128, 0.08);
+            color: var(--soc2)
+        }
+
+        .choice-btn.risky {
+            border-color: rgba(255, 143, 171, 0.5);
+            background: rgba(255, 143, 171, 0.08);
+            color: var(--soc1)
+        }
+
+        .choice-btn:disabled {
+            opacity: 0.7;
+            cursor: default;
+            transform: none !important
+        }
+
+        .choice-icon {
+            font-size: 1.1rem;
+            flex-shrink: 0
+        }
+
+        /* ── FEEDBACK ── */
+        .feedback-box {
+            margin-top: 1.1rem;
+            padding: 1rem 1.2rem;
+            border-radius: var(--r);
+            border: 1px solid var(--b1);
+            background: var(--s1);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            display: none;
+            animation: fadeUp 0.3s ease both
+        }
+
+        .feedback-box.show {
+            display: block
+        }
+
+        .feedback-box .fb-head {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem
+        }
+
+        .feedback-box.fb-good {
+            border-color: rgba(92, 232, 194, 0.3);
+            background: rgba(92, 232, 194, 0.06)
+        }
+
+        .feedback-box.fb-good .fb-head {
+            color: #5CE8C2
+        }
+
+        .feedback-box.fb-okay {
+            border-color: rgba(255, 213, 128, 0.3);
+            background: rgba(255, 213, 128, 0.05)
+        }
+
+        .feedback-box.fb-okay .fb-head {
+            color: var(--soc2)
+        }
+
+        .feedback-box.fb-risky {
+            border-color: rgba(255, 143, 171, 0.3);
+            background: rgba(255, 143, 171, 0.05)
+        }
+
+        .feedback-box.fb-risky .fb-head {
+            color: var(--soc1)
+        }
+
+        .next-btn {
+            margin-top: 0.9rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 99px;
+            border: none;
+            background: linear-gradient(135deg, rgba(255, 143, 171, 0.3), rgba(127, 207, 255, 0.2));
+            color: var(--t1);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .next-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 143, 171, 0.45), rgba(127, 207, 255, 0.3))
+        }
+
+        /* Scenario nav */
+        .scene-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap
+        }
+
+        .scene-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1.5px solid var(--b1);
+            background: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--t2);
+            transition: all 0.2s;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .scene-dot.active {
+            border-color: var(--soc1);
+            background: rgba(255, 143, 171, 0.12);
+            color: var(--soc1)
+        }
+
+        .scene-dot.done {
+            border-color: rgba(92, 232, 194, 0.5);
+            background: rgba(92, 232, 194, 0.08);
+            color: #5CE8C2
+        }
+
+        /* ── CONFIDENCE BUILDER ── */
+        .challenges-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem
+        }
+
+        .challenge-item {
+            padding: 1rem 1.2rem;
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .challenge-item:hover {
+            border-color: var(--b2);
+            background: var(--s2)
+        }
+
+        .challenge-item.done {
+            border-color: rgba(255, 213, 128, 0.4);
+            background: rgba(255, 213, 128, 0.06)
+        }
+
+        .challenge-item.done::after {
+            content: '✓';
+            position: absolute;
+            right: 1.2rem;
+            font-size: 1rem;
+            color: var(--soc2);
+            font-weight: 800
+        }
+
+        .ch-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0
+        }
+
+        .ch-text {
+            flex: 1
+        }
+
+        .ch-title {
+            font-size: 0.9rem;
+            font-weight: 600
+        }
+
+        .ch-desc {
+            font-size: 0.75rem;
+            color: var(--t3);
+            margin-top: 0.1rem
+        }
+
+        .ch-xp {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--soc2);
+            background: rgba(255, 213, 128, 0.1);
+            padding: 0.2rem 0.55rem;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 213, 128, 0.2)
+        }
+
+        .conf-score {
+            text-align: center;
+            margin-top: 1.2rem;
+            padding: 1rem;
+            border-radius: var(--r);
+            background: var(--s1);
+            border: 1px solid var(--b1)
+        }
+
+        .conf-bar-wrap {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--b1);
+            overflow: hidden;
+            margin: 0.6rem 0
+        }
+
+        .conf-bar {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--soc1), var(--soc2));
+            transition: width 0.8s cubic-bezier(.23, 1, .32, 1)
+        }
+
+        .conf-label {
+            font-size: 0.8rem;
+            color: var(--t2)
+        }
+
+        /* SCORE STARS */
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-top: 0.5rem
+        }
+
+        .star {
+            font-size: 1.2rem;
+            filter: grayscale(1);
+            opacity: 0.3;
+            transition: all 0.3s
+        }
+
+        .star.on {
+            filter: grayscale(0);
+            opacity: 1;
+            transform: scale(1.1)
+        }
+
+        @media(max-width:600px) {
+            nav {
+                padding: 0.7rem 1.2rem
+            }
+
+            .sections {
+                padding: 1rem 1rem 5rem
+            }
+
+            .scene-chars {
+                gap: 0.6rem
+            }
+
+            .char-avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 1.3rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <a class="logo" href="innerverse.html">
+            <div class="logo-orb"></div>
+            Inner<span>Verse</span>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()" style="background:none;border:none;color:var(--t1);cursor:pointer;font-weight:bold;margin-right:1rem;">🌐 AR</button>
+            <button class="back-btn" onclick="history.back()">← Back</button>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="hero">
+            <h1>Social <em>Life</em></h1>
+            <p>Practice conversations, build confidence, and handle real situations safely.</p>
+        </div>
+
+        <div class="sections">
+
+            <!-- DIALOGUE SIMULATOR -->
+            <div class="card" style="animation-delay:0.1s">
+                <div class="card-title"><span class="tag">Simulate</span> 💬 Dialogue Simulator</div>
+
+                <div class="scene-nav" id="sceneNav"></div>
+
+                <div id="sceneArea"></div>
+            </div>
+
+            <!-- CONFIDENCE BUILDER -->
+            <div class="card" style="animation-delay:0.2s">
+                <div class="card-title"><span class="tag">Build</span> 💪 Confidence Challenges</div>
+                <div class="challenges-list" id="challengesList"></div>
+                <div class="conf-score">
+                    <div class="conf-label" id="confLabel">Confidence Level: <strong>0%</strong></div>
+                    <div class="conf-bar-wrap">
+                        <div class="conf-bar" id="confBar" style="width:0%"></div>
+                    </div>
+                    <div class="stars" id="confStars">
+                        <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span
+                            class="star">⭐</span><span class="star">⭐</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONFLICT HANDLING -->
+            <div class="card" style="animation-delay:0.3s">
+                <div class="card-title"><span class="tag">Handle</span> 🤝 Conflict Situations</div>
+                <div id="conflictArea"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ── BACKGROUND ── */
+        const cvs = document.getElementById('bg-canvas'), ctx = cvs.getContext('2d');
+        let W, H;
+        const pts = Array.from({ length: 50 }, () => ({ x: Math.random() * 1400, y: Math.random() * 900, r: Math.random() * 1.6 + 0.4, vx: (Math.random() - 0.5) * 0.1, vy: -Math.random() * 0.1 - 0.02, alpha: Math.random() * 0.25 + 0.05, hue: [340, 40, 200][Math.floor(Math.random() * 3)] }));
+        function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight } resize(); window.addEventListener('resize', resize);
+        function bgLoop() { ctx.clearRect(0, 0, W, H); const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(25,12,30,0.3)'); g.addColorStop(1, 'rgba(8,6,20,0.2)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W } ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `hsla(${p.hue},75%,78%,${p.alpha})`; ctx.fill() }); requestAnimationFrame(bgLoop) } bgLoop();
+
+        /* ── SCENARIOS ── */
+        const SCENARIOS = [
+            {
+                id: 0, title: 'New Student', context: '📚 Classroom', emoji: '🎓',
+                chars: [{ name: 'You', emoji: '🙂', active: true }, { name: 'Alex', emoji: '😊', active: false }],
+                prompt: 'A new student just joined your class and is sitting alone at lunch. What do you do?',
+                choices: [
+                    { icon: '👋', text: 'Walk over and say "Hi, I\'m [name]! Want to sit with us?"', type: 'good' },
+                    { icon: '😶', text: 'Wait and see if they find someone themselves', type: 'okay' },
+                    { icon: '📱', text: 'Stay on your phone — someone else will talk to them', type: 'risky' },
+                ],
+                feedback: {
+                    good: { head: '🌟 Great choice!', body: 'Introducing yourself shows kindness and courage. The new student will feel welcome and remembered. This small act can mean everything to someone new.' },
+                    okay: { head: '💛 That\'s okay', body: 'It\'s natural to feel shy. But sometimes waiting means no one ever reaches out. Next time, try taking that small first step — it gets easier every time!' },
+                    risky: { head: '💭 Let\'s think...', body: 'Ignoring someone who\'s alone can make them feel invisible. You don\'t have to be their best friend — just one kind word can change their whole day.' },
+                }
+            },
+            {
+                id: 1, title: 'Group Work', context: '🏫 School Project', emoji: '📋',
+                chars: [{ name: 'You', emoji: '🙂', active: true }, { name: 'Jamie', emoji: '😤', active: false }, { name: 'Sam', emoji: '😟', active: false }],
+                prompt: 'Your group partner keeps dismissing your ideas and taking over. How do you respond?',
+                choices: [
+                    { icon: '🗣️', text: '"I\'d like to share my idea — can I have a moment please?"', type: 'good' },
+                    { icon: '😤', text: 'Get frustrated and argue back loudly', type: 'risky' },
+                    { icon: '🤐', text: 'Stay quiet and just let them take over everything', type: 'okay' },
+                ],
+                feedback: {
+                    good: { head: '✨ Excellent!', body: 'Calmly asking for your turn shows assertiveness without aggression. You respected yourself and the group. This is a skill that will serve you for life!' },
+                    okay: { head: '💛 Understood', body: 'It\'s tempting to avoid conflict, but staying silent too long can build up frustration. Your ideas matter! Practice speaking up a little — even just one small point at a time.' },
+                    risky: { head: '🌡️ Pause and breathe', body: 'Arguing loudly rarely helps and can make things worse. Try taking a breath first — then express your feelings calmly. You can be firm without being aggressive.' },
+                }
+            },
+            {
+                id: 2, title: 'Compliment', context: '🌸 Hallway', emoji: '💬',
+                chars: [{ name: 'You', emoji: '🙂', active: true }, { name: 'Riley', emoji: '🥲', active: false }],
+                prompt: 'Your classmate Riley looks sad today. You notice their drawing is really good. What do you say?',
+                choices: [
+                    { icon: '😊', text: '"Hey, your drawing is amazing — you\'re really talented!"', type: 'good' },
+                    { icon: '🤔', text: 'Think about saying something but don\'t want to be awkward', type: 'okay' },
+                    { icon: '👀', text: 'Look at their drawing and walk past without saying anything', type: 'risky' },
+                ],
+                feedback: {
+                    good: { head: '💖 Beautiful!', body: 'A genuine compliment can lift someone\'s spirit on a hard day. You noticed something real about Riley and shared it — that takes kindness and confidence. Well done!' },
+                    okay: { head: '💛 You\'re trying!', body: 'It\'s normal to feel awkward, but most people love receiving sincere compliments. The more you practice, the more natural it feels. Try saying it — you won\'t regret it.' },
+                    risky: { head: '🌱 Small steps', body: 'It\'s okay to feel unsure. But Riley might have needed that encouragement today. Try starting with a smile next time — you\'re more capable of kindness than you think.' },
+                }
+            },
+            {
+                id: 3, title: 'Peer Pressure', context: '⚠️ After School', emoji: '🛡️',
+                chars: [{ name: 'You', emoji: '🙂', active: true }, { name: 'Group', emoji: '😬', active: false }],
+                prompt: 'Your friends dare you to do something you\'re uncomfortable with. They say "Don\'t be a coward!" What do you do?',
+                choices: [
+                    { icon: '🛡️', text: '"No thanks — I\'m not comfortable with that, but I\'ll hang out with you doing something else"', type: 'good' },
+                    { icon: '😰', text: 'Go along with it even though it feels wrong', type: 'risky' },
+                    { icon: '🚶', text: 'Just walk away without saying anything', type: 'okay' },
+                ],
+                feedback: {
+                    good: { head: '🏆 So strong!', body: 'Saying no calmly and offering an alternative shows real maturity. True friends will respect your boundaries. Standing firm under pressure is one of the bravest things you can do.' },
+                    okay: { head: '👍 You stayed safe', body: 'Walking away is better than doing something harmful! Next time, try adding a calm "no" — it will help you feel even more in control of the situation.' },
+                    risky: { head: '💭 Your comfort matters', body: 'Going along when you\'re uncomfortable can lead to regret and broken trust — in yourself. Your feelings are a signal. Practice saying no: "I\'m not up for that today."' },
+                }
+            },
+        ];
+
+        const CONFLICTS = [
+            {
+                emoji: '🥊', title: 'The Argument',
+                context: 'You and your best friend disagree about something small and it turns into a big fight. They said something mean. Now there\'s silence between you.',
+                choices: [
+                    { icon: '🕊️', text: '"I didn\'t like what you said earlier, but I don\'t want us to fight — can we talk?"', type: 'good' },
+                    { icon: '⏳', text: 'Wait a day and hope they reach out first', type: 'okay' },
+                    { icon: '📢', text: 'Tell other friends about the fight to get them on your side', type: 'risky' },
+                ],
+                feedback: {
+                    good: { head: '💚 Healthy resolution!', body: 'Addressing the issue with an "I" statement shows emotional maturity. Opening the door to talk, not fight, builds stronger friendships. This is exactly what conflict resolution looks like.' },
+                    okay: { head: '💛 Sometimes waiting helps', body: 'A short cool-down can be useful — but make sure to actually talk after. Silence that goes on for days can become a wall between you. Reach out when you feel ready.' },
+                    risky: { head: '⚠️ This could backfire', body: 'Bringing others into a conflict usually makes it worse, not better. It can hurt trust and expand the problem. Try to resolve it directly between you first.' },
+                }
+            },
+            {
+                emoji: '🚫', title: 'Bullying Situation',
+                context: 'You see someone being teased and left out at school. The person looks embarrassed and upset. Nobody else is stepping in.',
+                choices: [
+                    { icon: '🤝', text: 'Go over and include them: "Hey, come hang out with us"', type: 'good' },
+                    { icon: '👨‍🏫', text: 'Tell a trusted teacher or adult about what you saw', type: 'good' },
+                    { icon: '😶', text: 'Walk by — it\'s not really your problem', type: 'risky' },
+                ],
+                feedback: {
+                    good: { head: '🌟 You\'re a changemaker!', body: 'Standing up for someone — whether directly or by getting help — breaks the cycle of bullying. Being an upstander (not a bystander) takes real courage. The person will never forget your kindness.' },
+                    okay: { head: '💛 Good start!', body: 'Getting an adult is a smart and safe choice. You recognized something wrong and acted. That\'s what responsible bystanders do — and it matters more than you know.' },
+                    risky: { head: '💭 You have more power than you think', body: 'Staying silent feels safe, but it can make the person feel even more alone. You don\'t have to confront the bully — even a small act of kindness to the person being hurt makes a real difference.' },
+                }
+            }
+        ];
+
+        /* ── DIALOGUE SIMULATOR ── */
+        let currentScene = 0;
+        let scenesDone = new Set(JSON.parse(localStorage.getItem('innerverse_soc_scenes')) || []);
+
+        function saveSocState() {
+            localStorage.setItem('innerverse_soc_scenes', JSON.stringify([...scenesDone]));
+            localStorage.setItem('innerverse_soc_challenges', JSON.stringify(CHALLENGES));
+            localStorage.setItem('innerverse_soc_conf', confScore);
+        }
+
+        function loadSocState() {
+            const savedChallenges = JSON.parse(localStorage.getItem('innerverse_soc_challenges'));
+            if (savedChallenges) {
+                savedChallenges.forEach((c, i) => { if (CHALLENGES[i]) CHALLENGES[i].done = c.done; });
+            }
+            confScore = parseInt(localStorage.getItem('innerverse_soc_conf')) || 0;
+            updateConfScore();
+        }
+
+        function buildSceneNav() {
+            const nav = document.getElementById('sceneNav');
+            nav.innerHTML = SCENARIOS.map((s, i) => `
+        <button class="scene-dot${i === currentScene ? ' active' : ''}${scenesDone.has(i) ? ' done' : ''}" onclick="loadScene(${i})">${i + 1}</button>
+      `).join('');
+        }
+
+        function loadScene(idx) {
+            currentScene = idx;
+            buildSceneNav();
+            const s = SCENARIOS[idx];
+            const area = document.getElementById('sceneArea');
+            area.innerHTML = `
+        <div class="scene-context">
+          <span>${s.context}</span>
+          <span>${s.title}</span>
+        </div>
+        <div class="scene-display">
+          <div class="scene-chars">
+            ${s.chars.map(c => `<div class="char${c.active ? ' active' : ''}">
+              <div class="char-avatar" style="animation-delay:${Math.random() * 1}s">${c.emoji}</div>
+              <div class="char-name">${c.name}</div>
+            </div>`).join('')}
+          </div>
+          <div class="scene-bubble">${s.prompt}</div>
+        </div>
+        <div class="choices-area" id="choicesArea">
+          ${s.choices.map((c, ci) => `
+            <button class="choice-btn" onclick="pickDialogue(${idx},${ci})">
+              <span class="choice-icon">${c.icon}</span>
+              <span>${c.text}</span>
+            </button>`).join('')}
+        </div>
+        <div class="feedback-box" id="dialogFeedback"></div>
+      `;
+        }
+
+        function pickDialogue(sceneidx, choiceIdx) {
+            const s = SCENARIOS[sceneidx];
+            const choice = s.choices[choiceIdx];
+            const type = choice.type;
+            const feedback = s.feedback[type];
+
+            document.querySelectorAll('.choice-btn').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === choiceIdx) btn.classList.add(type);
+            });
+
+            const fb = document.getElementById('dialogFeedback');
+            fb.className = `feedback-box fb-${type} show`;
+            fb.innerHTML = `
+        <div class="fb-head">${feedback.head}</div>
+        <div>${feedback.body}</div>
+        ${sceneidx < SCENARIOS.length - 1 ? `<button class="next-btn" onclick="nextScene(${sceneidx})">Next Scenario →</button>` : `<div style="color:var(--a2);font-weight:700;margin-top:0.6rem">🎉 You completed all scenarios!</div>`}
+      `;
+            scenesDone.add(sceneidx);
+            buildSceneNav();
+            saveSocState();
+        }
+
+        function nextScene(current) {
+            if (current < SCENARIOS.length - 1) loadScene(current + 1);
+        }
+
+        /* ── CONFIDENCE CHALLENGES ── */
+        const CHALLENGES = [
+            { icon: '😊', title: 'Say something nice', desc: 'Give a genuine compliment to someone today', xp: '+10 XP', done: false },
+            { icon: '🗣️', title: 'Speak up in class', desc: 'Answer one question or share one idea', xp: '+15 XP', done: false },
+            { icon: '👀', title: 'Make eye contact', desc: 'Hold eye contact for 3 seconds while talking', xp: '+8 XP', done: false },
+            { icon: '🤝', title: 'Introduce yourself', desc: 'Say your name to someone you don\'t know well', xp: '+12 XP', done: false },
+            { icon: '🙏', title: 'Ask for help', desc: 'Ask a teacher or classmate for help with something', xp: '+10 XP', done: false },
+        ];
+        let confScore = 0;
+
+        function renderChallenges() {
+            document.getElementById('challengesList').innerHTML = CHALLENGES.map((c, i) => `
+        <div class="challenge-item${c.done ? ' done' : ''}" onclick="completeChallenge(${i})">
+          <span class="ch-icon">${c.icon}</span>
+          <div class="ch-text">
+            <div class="ch-title">${c.title}</div>
+            <div class="ch-desc">${c.desc}</div>
+          </div>
+          <span class="ch-xp">${c.done ? 'Done ✓' : c.xp}</span>
+        </div>`).join('');
+            updateConfScore();
+        }
+
+        function completeChallenge(i) {
+            if (CHALLENGES[i].done) return;
+            CHALLENGES[i].done = true;
+            confScore = Math.round((CHALLENGES.filter(c => c.done).length / CHALLENGES.length) * 100);
+            renderChallenges();
+            saveSocState();
+        }
+
+        function updateConfScore() {
+            const bar = document.getElementById('confBar');
+            const label = document.getElementById('confLabel');
+            const stars = document.querySelectorAll('.star');
+            bar.style.width = confScore + '%';
+            label.innerHTML = `Confidence Level: <strong>${confScore}%</strong>`;
+            const starsOn = Math.round(confScore / 20);
+            stars.forEach((s, i) => s.classList.toggle('on', i < starsOn));
+        }
+
+        /* ── CONFLICT HANDLING ── */
+        let currentConflict = 0;
+        function renderConflict() {
+            const c = CONFLICTS[currentConflict];
+            const area = document.getElementById('conflictArea');
+            area.innerHTML = `
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem">
+          ${CONFLICTS.map((_, i) => `<button style="padding:0.3rem 0.8rem;border-radius:99px;border:1.5px solid var(--b1);background:${i === currentConflict ? 'rgba(255,143,171,0.12)' : 'none'};color:${i === currentConflict ? 'var(--soc1)' : 'var(--t2)'};font-family:'Cabinet Grotesk',sans-serif;font-size:0.78rem;cursor:pointer;font-weight:600;transition:all 0.2s" onclick="switchConflict(${i})">${CONFLICTS[i].emoji} ${CONFLICTS[i].title}</button>`).join('')}
+        </div>
+        <div class="scene-display">
+          <div style="font-size:2rem;text-align:center;margin-bottom:0.8rem">${c.emoji}</div>
+          <div class="scene-bubble" style="border-radius:18px">${c.context}</div>
+        </div>
+        <div class="choices-area" id="conflictChoices">
+          ${c.choices.map((ch, ci) => `
+            <button class="choice-btn" onclick="pickConflict(${ci})">
+              <span class="choice-icon">${ch.icon}</span>
+              <span>${ch.text}</span>
+            </button>`).join('')}
+        </div>
+        <div class="feedback-box" id="conflictFeedback"></div>
+      `;
+        }
+
+        function switchConflict(i) { currentConflict = i; renderConflict(); }
+
+        function pickConflict(ci) {
+            const c = CONFLICTS[currentConflict];
+            const choice = c.choices[ci];
+            const type = choice.type;
+            const fb = c.feedback[type];
+            document.querySelectorAll('#conflictChoices .choice-btn').forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === ci) btn.classList.add(type);
+            });
+            const fbEl = document.getElementById('conflictFeedback');
+            fbEl.className = `feedback-box fb-${type} show`;
+            fbEl.innerHTML = `<div class="fb-head">${fb.head}</div><div>${fb.body}</div>
+        <button class="next-btn" onclick="switchConflict(${(currentConflict + 1) % CONFLICTS.length})">Try another situation →</button>`;
+        }
+
+        /* ── INIT ── */
+        loadSocState();
+        buildSceneNav();
+        loadScene(0);
+        renderChallenges();
+        renderConflict();
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

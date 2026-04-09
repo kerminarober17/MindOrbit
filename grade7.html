@@ -1,0 +1,2648 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 Mission 🚀 — Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── CSS VARIABLES (identical to homepage) ── */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #eb5b38;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        .dark-mode {
+            --space-dark: #0a0f2e;
+            --nebula-purple: #3a0ca3;
+            --galaxy-blue: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet-yellow: #f8961e;
+            --light: var(--space-dark);
+            --dark: #ffffff;
+            --gray: #b0b0b0;
+            --gray-light: rgba(255, 255, 255, 0.05);
+            --primary: var(--galaxy-blue);
+            --accent: var(--planet-orange);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.25);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            cursor: none;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--space-dark) 0%, #1c1f4d 100%);
+            background-attachment: fixed;
+        }
+
+        /* ── CUSTOM CURSOR ── */
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 30%, #ff4500 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(255, 165, 0, 0.6), 0 0 60px 15px rgba(255, 69, 0, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            transition: all 0.15s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        .dark-mode .space-cursor {
+            background: radial-gradient(circle, #fff 0%, var(--starlight) 30%, var(--planet-orange) 70%, transparent 100%);
+            box-shadow: 0 0 40px 12px rgba(72, 149, 239, 0.7), 0 0 80px 20px rgba(255, 126, 95, 0.4);
+        }
+
+        /* ── STARS ── */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dark-mode .stars {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) infinite var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ── TYPOGRAPHY ── */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode h3,
+        .dark-mode h4 {
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .dark-mode h1 {
+            font-size: 3rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        .dark-mode h2 {
+            font-size: 2.2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        .dark-mode p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .dark-mode .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            gap: 0.7rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dark-mode .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .dark-mode .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dark-mode .btn-primary {
+            background: linear-gradient(135deg, var(--galaxy-blue) 0%, var(--nebula-purple) 100%);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .dark-mode .btn-accent {
+            background: linear-gradient(135deg, var(--planet-orange) 0%, var(--comet-yellow) 100%);
+        }
+
+        .btn-accent:hover {
+            background-color: #eb5b38;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(10, 15, 46, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+            padding: 1.2rem 0;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .header-scrolled {
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .logo span {
+            color: var(--starlight);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .dark-mode .logo i {
+            color: var(--planet-orange);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .dark-mode .nav-links {
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .dark-mode .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .dark-mode .nav-links a::after {
+            background: var(--planet-orange);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .dark-mode .nav-links a:hover {
+            color: var(--starlight);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--gray-light);
+        }
+
+        .dark-mode .dark-mode-toggle {
+            color: var(--starlight);
+        }
+
+        .dark-mode .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .dark-mode .mobile-menu-btn {
+            color: var(--starlight);
+            z-index: 1001;
+        }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(248, 37, 133, 0.1) 100%);
+            padding-top: 130px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .hero {
+            background: none;
+            padding-top: 100px;
+        }
+
+        .dark-mode .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(67, 97, 238, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+') repeat;
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .dark-mode .hero-text {
+            padding-right: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(67, 97, 238, 0.12);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(67, 97, 238, 0.25);
+        }
+
+        .dark-mode .hero-badge {
+            background: rgba(72, 149, 239, 0.15);
+            color: var(--starlight);
+            border-color: rgba(72, 149, 239, 0.3);
+            box-shadow: 0 0 20px rgba(72, 149, 239, 0.15);
+        }
+
+        .hero-title {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .dark-mode .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--starlight) 50%, var(--planet-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 520px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .hero-btns {
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        /* ── HERO VISUAL — INTERACTIVE CONSTELLATION ── */
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .constellation-wrap {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            flex-shrink: 0;
+        }
+
+        .constellation-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            background: radial-gradient(ellipse at 30% 20%, rgba(58, 12, 163, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 75% 70%, rgba(67, 97, 238, 0.2) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 50%, rgba(10, 15, 46, 0.98) 0%, #050820 100%);
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(72, 149, 239, 0.15),
+                0 0 80px rgba(67, 97, 238, 0.2),
+                0 30px 80px rgba(0, 0, 10, 0.55);
+        }
+
+        /* Mini starfield inside the constellation */
+        .constellation-star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: cTwinkle var(--dur, 3s) ease-in-out infinite var(--del, 0s);
+        }
+
+        @keyframes cTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3);
+            }
+        }
+
+        /* SVG constellation lines */
+        .constellation-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .constellation-line {
+            stroke: rgba(72, 149, 239, 0.35);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: drawLine 2s ease forwards;
+            filter: drop-shadow(0 0 4px rgba(72, 149, 239, 0.4));
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Constellation node (star + label) */
+        .constellation-node {
+            position: absolute;
+            z-index: 5;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .constellation-node:hover {
+            transform: translate(-50%, -50%) scale(1.18);
+        }
+
+        .node-star {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+            position: relative;
+            box-shadow: 0 0 20px var(--glow), 0 0 40px var(--glow);
+            animation: starPulse 3s ease-in-out infinite var(--pulse-del, 0s);
+        }
+
+        .node-star::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            opacity: 0.4;
+            animation: starPulse 3s ease-in-out infinite var(--pulse-del, 0s);
+        }
+
+        /* 4-point star burst */
+        .node-star::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background:
+                linear-gradient(0deg, transparent 42%, var(--glow) 48%, var(--glow) 52%, transparent 58%),
+                linear-gradient(90deg, transparent 42%, var(--glow) 48%, var(--glow) 52%, transparent 58%);
+            opacity: 0.25;
+            pointer-events: none;
+            animation: starRotate 12s linear infinite;
+        }
+
+        @keyframes starPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px var(--glow), 0 0 30px var(--glow);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 25px var(--glow), 0 0 50px var(--glow);
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes starRotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .node-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* Floating subject tooltip */
+        .node-tooltip {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background: rgba(10, 15, 46, 0.92);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 8px 16px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .constellation-node:hover .node-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Shooting star animation */
+        .shooting-star {
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+            border-radius: 2px;
+            opacity: 0;
+            z-index: 3;
+            animation: shootingStar var(--shoot-dur, 1.5s) ease-in var(--shoot-del, 3s) infinite;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                opacity: 0;
+                transform: translateX(0) translateY(0) rotate(var(--shoot-angle, -35deg));
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(250px) translateY(150px) rotate(var(--shoot-angle, -35deg));
+            }
+        }
+
+        /* Badge below constellation */
+        .constellation-badge {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 15, 46, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50px;
+            padding: 6px 22px;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            z-index: 10;
+            letter-spacing: 0.4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Orbiting particle ring around the constellation */
+        .orbit-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--particle-color, rgba(72, 149, 239, 0.6));
+            box-shadow: 0 0 6px var(--particle-color, rgba(72, 149, 239, 0.6));
+            z-index: 1;
+            animation: orbitAround var(--orbit-dur, 20s) linear infinite;
+            offset-path: ellipse(250px 240px at 250px 250px);
+        }
+
+        @keyframes orbitAround {
+            to {
+                offset-distance: 100%;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .constellation-wrap {
+                width: 380px;
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .constellation-wrap {
+                width: 300px;
+                height: 300px;
+            }
+
+            .node-star {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+
+            .node-label {
+                font-size: 0.6rem;
+            }
+        }
+
+        /* Stats strip */
+        .stats-strip {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .dark-mode .stat-icon {
+            background: rgba(72, 149, 239, 0.15);
+            color: var(--starlight);
+            box-shadow: 0 0 12px rgba(72, 149, 239, 0.2);
+        }
+
+        .stat-text {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .dark-mode .stat-text {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .dark-mode .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dark-mode .section-title {
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dark-mode .section-title h2 {
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .dark-mode .section-title h2::after {
+            bottom: 0;
+            width: 100px;
+            background: var(--planet-orange);
+        }
+
+        .section-title p {
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+        }
+
+        /* ── ACTIVITIES GRID ── */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ── ACTIVITY CARD ── */
+        .activity-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .activity-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dark-mode .activity-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .activity-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(67, 97, 238, 0.15);
+            border-color: rgba(67, 97, 238, 0.2);
+        }
+
+        .dark-mode .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(67, 97, 238, 0.3), 0 0 0 1px rgba(72, 149, 239, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* glow pulse on hover */
+        .dark-mode .activity-card:hover::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(72, 149, 239, 0.4), rgba(255, 126, 95, 0.3)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .card-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .activity-card:hover .card-icon-wrap {
+            transform: scale(1.12) rotate(-5deg);
+        }
+
+        /* per-card accent colors */
+        .card-blue .card-icon-wrap {
+            background: rgba(67, 97, 238, 0.12);
+            color: #4361ee;
+        }
+
+        .card-orange .card-icon-wrap {
+            background: rgba(255, 126, 95, 0.12);
+            color: #ff7e5f;
+        }
+
+        .card-purple .card-icon-wrap {
+            background: rgba(58, 12, 163, 0.12);
+            color: #7209b7;
+        }
+
+        .card-teal .card-icon-wrap {
+            background: rgba(76, 201, 240, 0.12);
+            color: #4cc9f0;
+        }
+
+        .card-green .card-icon-wrap {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .card-pink .card-icon-wrap {
+            background: rgba(249, 65, 68, 0.12);
+            color: #f94144;
+        }
+
+        .dark-mode .card-blue .card-icon-wrap {
+            background: rgba(67, 97, 238, 0.2);
+            color: #6a85ff;
+            box-shadow: 0 0 20px rgba(67, 97, 238, 0.25);
+        }
+
+        .dark-mode .card-orange .card-icon-wrap {
+            background: rgba(255, 126, 95, 0.2);
+            color: #ff9a84;
+            box-shadow: 0 0 20px rgba(255, 126, 95, 0.25);
+        }
+
+        .dark-mode .card-purple .card-icon-wrap {
+            background: rgba(114, 9, 183, 0.2);
+            color: #b080ff;
+            box-shadow: 0 0 20px rgba(114, 9, 183, 0.25);
+        }
+
+        .dark-mode .card-teal .card-icon-wrap {
+            background: rgba(76, 201, 240, 0.2);
+            color: #7cd4f5;
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.25);
+        }
+
+        .dark-mode .card-green .card-icon-wrap {
+            background: rgba(34, 197, 94, 0.2);
+            color: #6ee7a0;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .dark-mode .card-pink .card-icon-wrap {
+            background: rgba(249, 65, 68, 0.2);
+            color: #ff8080;
+            box-shadow: 0 0 20px rgba(249, 65, 68, 0.25);
+        }
+
+        .card-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 0.7rem;
+        }
+
+        .tag-game {
+            background: rgba(67, 97, 238, 0.12);
+            color: #4361ee;
+        }
+
+        .tag-quiz {
+            background: rgba(255, 126, 95, 0.12);
+            color: #ff7e5f;
+        }
+
+        .tag-puzzle {
+            background: rgba(114, 9, 183, 0.12);
+            color: #7209b7;
+        }
+
+        .dark-mode .tag-game {
+            background: rgba(67, 97, 238, 0.2);
+            color: #8ca5ff;
+        }
+
+        .dark-mode .tag-quiz {
+            background: rgba(255, 126, 95, 0.2);
+            color: #ffb3a0;
+        }
+
+        .dark-mode .tag-puzzle {
+            background: rgba(114, 9, 183, 0.2);
+            color: #c090ff;
+        }
+
+        .activity-card h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .activity-card h3 {
+            color: white;
+        }
+
+        .activity-card p {
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .play-btn:hover::before {
+            opacity: 1;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #4361ee, #3f37c9);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ff7e5f, #f8961e);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #7209b7, #3a0ca3);
+        }
+
+        .btn-teal {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #f94144, #c9184a);
+        }
+
+        /* difficulty stars */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .difficulty {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .difficulty i {
+            color: var(--warning);
+            font-size: 0.75rem;
+        }
+
+        .dark-mode .difficulty {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ── LEARNING TIP ── */
+        .tip-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.06) 0%, rgba(255, 126, 95, 0.06) 100%);
+        }
+
+        .dark-mode .tip-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .tip-card {
+            max-width: 820px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2.8rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        .dark-mode .tip-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--planet-orange);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .tip-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+            animation: tipBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes tipBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(8deg);
+            }
+        }
+
+        .tip-content h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .tip-content h3 {
+            color: var(--planet-orange);
+            text-shadow: 0 0 10px rgba(255, 126, 95, 0.3);
+        }
+
+        .tip-content p {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        /* ── PROGRESS BANNER ── */
+        .progress-banner {
+            padding: 3.5rem 0;
+        }
+
+        .progress-inner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            padding: 2.5rem 3rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .progress-inner {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.6) 0%, rgba(58, 12, 163, 0.7) 100%);
+            border: 1px solid rgba(72, 149, 239, 0.25);
+            box-shadow: 0 20px 60px rgba(67, 97, 238, 0.3);
+        }
+
+        .progress-inner::after {
+            content: '🌌';
+            position: absolute;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 5rem;
+            opacity: 0.15;
+        }
+
+        .progress-text h2 {
+            color: white;
+            margin: 0 0 0.4rem;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .progress-text p {
+            color: rgba(255, 255, 255, 0.82);
+            margin: 0;
+        }
+
+        .progress-text {
+            flex: 1;
+        }
+
+        .progress-banner .btn-accent {
+            flex-shrink: 0;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .dark-mode footer {
+            background: rgba(5, 8, 25, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ── BACK TO TOP ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-4px);
+        }
+
+        .dark-mode .back-to-top {
+            background: linear-gradient(135deg, var(--galaxy-blue), var(--nebula-purple));
+            box-shadow: 0 0 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column;
+            }
+
+            .hero-visual {
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .galaxy-card {
+                transform: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .dark-mode h1 {
+                font-size: 2.4rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+
+            .dark-mode .nav-links {
+                background: rgba(10, 15, 46, 0.96);
+                backdrop-filter: blur(14px);
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tip-card {
+                flex-direction: column;
+                padding: 2rem;
+            }
+
+            .progress-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-strip {
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ══ PLANET BADGE on each card ══ */
+        .planet-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+        }
+
+        .planet-badge.complete {
+            background: rgba(255, 214, 10, 0.18);
+            border-color: #ffd60a;
+            box-shadow: 0 0 14px rgba(255, 214, 10, 0.5), 0 0 30px rgba(255, 214, 10, 0.25);
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 14px rgba(255, 214, 10, 0.5)
+            }
+
+            50% {
+                box-shadow: 0 0 28px rgba(255, 214, 10, 0.7)
+            }
+        }
+
+        /* ══ GALAXY PROGRESS BAR ══ */
+        #galaxyProgressBar {
+            background: rgba(255, 214, 10, 0.04);
+            border: 1px solid rgba(255, 214, 10, 0.18);
+            border-radius: 18px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .gp-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gp-track {
+            flex: 1;
+            min-width: 120px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .gp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd60a, #ff6b2b, #a855f7);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .gp-count {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #ffd60a;
+            white-space: nowrap;
+        }
+
+        .gp-planets {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .gp-planet {
+            font-size: 1.1rem;
+            filter: grayscale(1) brightness(0.35);
+            transition: all 0.5s;
+        }
+
+        .gp-planet.lit {
+            filter: none;
+            animation: pLit 0.6s ease;
+        }
+
+        @keyframes pLit {
+            0% {
+                transform: scale(0.5)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* ══ GALAXY COMPLETE OVERLAY ══ */
+        #gcOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 5, 20, 0);
+            pointer-events: none;
+        }
+
+        #gcOverlay.active {
+            display: flex;
+            animation: gcFadeIn 0.8s forwards;
+            pointer-events: all;
+        }
+
+        @keyframes gcFadeIn {
+            0% {
+                background: rgba(3, 5, 20, 0)
+            }
+
+            100% {
+                background: rgba(3, 5, 20, 0.97)
+            }
+        }
+
+        #gcBox {
+            text-align: center;
+            max-width: 560px;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        #gcBox .gcIco {
+            font-size: 6rem;
+            display: block;
+            animation: gcSpin 1s ease forwards;
+        }
+
+        @keyframes gcSpin {
+            0% {
+                transform: scale(0) rotate(-180deg)
+            }
+
+            60% {
+                transform: scale(1.2) rotate(10deg)
+            }
+
+            100% {
+                transform: scale(1) rotate(0)
+            }
+        }
+
+        #gcBox h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ffd60a, #ff6b2b, #a855f7, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0 0.4rem;
+        }
+
+        #gcBox .gcSub {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        #gcBox .gcPlanets {
+            display: flex;
+            justify-content: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        #gcBox .gcPlanet {
+            font-size: 2.2rem;
+            animation: gcPop 0.5s ease both;
+        }
+
+        @keyframes gcPop {
+            0% {
+                transform: scale(0)
+            }
+
+            60% {
+                transform: scale(1.2)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        #gcBox .gcScore {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #ffd60a;
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .gcBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffd60a, #ff6b2b);
+            color: #1a0900;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 0 28px rgba(255, 214, 10, 0.4);
+            transition: all 0.25s;
+        }
+
+        .gcBtn:hover {
+            transform: translateY(-3px);
+        }
+
+        .gc-confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: cfFall var(--d, 3s) linear var(--dl, 0s) both;
+        }
+
+        @keyframes cfFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        /* ── SECTION BLOCKS (Solo / Competitive / Quizzes) ── */
+        .section-block {
+            margin-bottom: 4rem;
+        }
+
+        .dark-mode .section-block {
+            margin-bottom: 5rem;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--radius);
+            background: rgba(67, 97, 238, 0.06);
+            border-left: 4px solid var(--primary);
+        }
+
+        .dark-mode .block-header {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--starlight);
+            backdrop-filter: blur(8px);
+        }
+
+        .block-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .solo-icon {
+            background: rgba(249, 65, 68, 0.12);
+            color: #f94144;
+        }
+
+        .comp-icon {
+            background: rgba(76, 201, 240, 0.12);
+            color: #4cc9f0;
+        }
+
+        .quiz-icon {
+            background: rgba(34, 197, 94, 0.12);
+            color: #22c55e;
+        }
+
+        .dark-mode .solo-icon {
+            background: rgba(249, 65, 68, 0.18);
+            color: #ff8080;
+            box-shadow: 0 0 16px rgba(249, 65, 68, 0.2);
+        }
+
+        .dark-mode .comp-icon {
+            background: rgba(76, 201, 240, 0.18);
+            color: #7cd4f5;
+            box-shadow: 0 0 16px rgba(76, 201, 240, 0.2);
+        }
+
+        .dark-mode .quiz-icon {
+            background: rgba(34, 197, 94, 0.18);
+            color: #6ee7a0;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.2);
+        }
+
+        .block-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.15rem;
+        }
+
+        .dark-mode .block-title {
+            color: #fff;
+        }
+
+        .block-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        .dark-mode .block-desc {
+            color: rgba(255, 255, 255, 0.55);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="space-cursor" id="spaceCursor"></div>
+
+    <!-- Stars background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="learniverse.html" class="logo">
+                    <i class="fas fa-globe-americas" id="logoIcon"></i>
+                    Learniverse
+                </a>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="learniverse.html">Home</a>
+                    <a href="index.html#grades" class="active">Grades</a>
+                    <a href="#solo">Solo Games</a>
+                    <a href="#competitive">Competitive</a>
+                    <a href="#quizzes">Quizzes</a>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Text -->
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-rocket"></i>
+                        Grade 7 English Mission
+                    </div>
+                    <h1 class="hero-title">Grade 7 Mission 🚀</h1>
+                    <p class="hero-subtitle">
+                        Start your journey with grammar, vocabulary, and fun interactive games.
+                        Every challenge you complete brings you one star closer to mastery!
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#activities" class="btn btn-primary">
+                            <i class="fas fa-play"></i>&nbsp; Start Learning
+                        </a>
+                        <a href="#tip" class="btn btn-accent">
+                            <i class="fas fa-lightbulb"></i>&nbsp; Learning Tips
+                        </a>
+                    </div>
+
+                    <!-- Quick stats -->
+                    <div class="stats-strip">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                            <span class="stat-text">6 Activities</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <span class="stat-text">XP System</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                            <span class="stat-text">Instant Feedback</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual — Interactive Constellation -->
+                <div class="hero-visual">
+                    <div class="constellation-wrap" id="constellationWrap">
+                        <div class="constellation-canvas" id="constellationCanvas">
+                            <!-- Stars, lines, and nodes injected by JS -->
+                        </div>
+                        <div class="constellation-badge">✨ Your Learning Constellation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ GALAXY COMPLETE OVERLAY ═══════════════════ -->
+    <div id="gcOverlay">
+        <div id="gcBox">
+            <span class="gcIco">🌌</span>
+            <h1>Galaxy Complete!</h1>
+            <p class="gcSub">You mastered all 6 planets — you are a true Learniverse Explorer! 🚀</p>
+            <div class="gcPlanets" id="gcPlanets"></div>
+            <div class="gcScore" id="gcScore">🏆 All Planets Unlocked!</div>
+            <button class="gcBtn" onclick="document.getElementById('gcOverlay').classList.remove('active')">
+                <i class="fas fa-star"></i> Celebrate! ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ ACTIVITIES — 3 SECTIONS ═══════════════════ -->
+    <section class="section" id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Activity</h2>
+                <p>Pick a game or quiz, dive in, and level up your English skills — one mission at a time!</p>
+            </div>
+
+            <!-- ── GALAXY PROGRESS ── -->
+            <div id="galaxyProgressBar">
+                <div class="gp-label">🌌 Galaxy Progress</div>
+                <div class="gp-track">
+                    <div class="gp-fill" id="gpFill"></div>
+                </div>
+                <div class="gp-planets" id="gpPlanets">
+                    <span class="gp-planet" data-id="1">🌍</span>
+                    <span class="gp-planet" data-id="2">⚡</span>
+                    <span class="gp-planet" data-id="3">🔍</span>
+                    <span class="gp-planet" data-id="4">🌌</span>
+                    <span class="gp-planet" data-id="5">🚀</span>
+                    <span class="gp-planet" data-id="6">🌟</span>
+                </div>
+                <div class="gp-count"><span id="gpCount">0</span>/6 planets</div>
+            </div>
+
+            <!-- ───────── SOLO GAMES ───────── -->
+            <div class="section-block" id="solo">
+                <div class="block-header">
+                    <div class="block-icon solo-icon"><i class="fas fa-user-astronaut"></i></div>
+                    <div>
+                        <h3 class="block-title">🎮 Solo Games</h3>
+                        <p class="block-desc">Play at your own pace — explore, practice, and grow!</p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+
+                    <!-- Memory Flip -->
+                    <div class="activity-card card-pink animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-1" title="Complete to light this planet!">🌍</div>
+                        <div class="card-icon-wrap"><i class="fas fa-th"></i></div>
+                        <span class="card-tag tag-game">Solo · Game #1</span>
+                        <h3>Memory Flip 🧠</h3>
+                        <p>Flip glowing space tiles and match each word with its meaning. Train your memory and
+                            vocabulary at once!
+                        </p>
+                        <div class="card-footer">
+                            <a href="grade7-games/memory-flip.html" class="play-btn btn-pink" onclick="markPlanet(1)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                                <span>Easy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fast Click Challenge -->
+                    <div class="activity-card card-orange animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-2" title="Complete to light this planet!">⚡</div>
+                        <div class="card-icon-wrap"><i class="fas fa-bolt"></i></div>
+                        <span class="card-tag tag-game">Solo · Game #2</span>
+                        <h3>Fast Click ⚡</h3>
+                        <p>Answer grammar &amp; vocabulary questions before the clock runs out. Build streaks for bonus
+                            points!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/fast-click.html" class="play-btn btn-orange" onclick="markPlanet(2)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Find the Mistake -->
+                    <div class="activity-card card-purple animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-3" title="Complete to light this planet!">🔍</div>
+                        <div class="card-icon-wrap"><i class="fas fa-search"></i></div>
+                        <span class="card-tag tag-puzzle">Solo · Game #3</span>
+                        <h3>Find the Mistake 🔍</h3>
+                        <p>A sentence is displayed inside a space cockpit — click the wrong word and fix the
+                            transmission!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/find-the-mistake.html" class="play-btn btn-purple" onclick="markPlanet(3)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Gravity -->
+                    <div class="activity-card card-teal animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-4" title="Complete to light this planet!">🌌</div>
+                        <div class="card-icon-wrap"><i class="fas fa-arrows-to-dot"></i></div>
+                        <span class="card-tag tag-game">Solo · Game #4</span>
+                        <h3>Grammar Gravity 🌌</h3>
+                        <p>Words float in zero gravity! Drag them into the correct order to build perfect sentences
+                            before time runs
+                            out.</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/grammar-gravity.html" class="play-btn btn-teal" onclick="markPlanet(4)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rocket Fuel Quiz -->
+                    <div class="activity-card card-orange animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-5" title="Complete to light this planet!">🚀</div>
+                        <div class="card-icon-wrap"><i class="fas fa-rocket"></i></div>
+                        <span class="card-tag tag-game">Solo · Game #5</span>
+                        <h3>Rocket Fuel Quiz 🚀</h3>
+                        <p>Answer questions to fill the rocket's fuel tank — get it full and watch a spectacular launch
+                            into space!
+                            🔥</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/rocket-fuel-quiz.html" class="play-btn btn-orange" onclick="markPlanet(5)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Star Path -->
+                    <div class="activity-card card-blue animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-6" title="Complete to light this planet!">🌟</div>
+                        <div class="card-icon-wrap"><i class="fas fa-star"></i></div>
+                        <span class="card-tag tag-game">Solo · Game #6</span>
+                        <h3>Star Path 🌟</h3>
+                        <p>Navigate the galaxy by making correct English choices. Light up every star on your path to
+                            complete the
+                            constellation!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/star-path.html" class="play-btn btn-blue" onclick="markPlanet(6)">
+                                <i class="fas fa-play"></i> Play Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                                <span>Easy</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card card-purple animate-on-scroll" style="position:relative">
+                        <div class="planet-badge" id="pb-7" title="Complete to light this planet!">🪐</div>
+                        <div class="card-icon-wrap"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <span class="card-tag tag-puzzle">Solo · Game #7</span>
+                        <h3>Planet Story 🪐</h3>
+                        <p>Answer English questions to build your own planet and write a unique story! Every correct
+                            answer
+                            unlocks a new character, place, or event.</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/build-your-planet-story.html" class="play-btn btn-purple"
+                                onclick="markPlanet(7)"><i class="fas fa-play"></i> Play Now</a>
+                            <div class="difficulty"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="far fa-star"></i><span>Medium</span></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /solo -->
+
+            <!-- ───────── COMPETITIVE GAMES ───────── -->
+            <div class="section-block" id="competitive">
+                <div class="block-header">
+                    <div class="block-icon comp-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <h3 class="block-title">🏆 Competitive Games</h3>
+                        <p class="block-desc">Challenge your classmates and race to the top of the leaderboard!</p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+
+                    <!-- Vocabulary Battle (Competitive Game #1) -->
+                    <div class="activity-card card-blue animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-swords"></i></div>
+                        <span class="card-tag tag-game">Competitive · Game #1</span>
+                        <h3>Vocabulary Battle ⚔️</h3>
+                        <p>A real-time synonym race! Be the first to click the correct meaning to win the point.
+                            Split-screen
+                            action!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/vocab-battle.html" class="play-btn btn-blue">
+                                <i class="fas fa-play"></i> Battle Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Duel (Competitive Game #2) -->
+                    <div class="activity-card card-teal animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-hand-fist"></i></div>
+                        <span class="card-tag tag-game">Competitive · Game #2</span>
+                        <h3>Grammar Duel ⚡</h3>
+                        <p>Turn-based grammar combat! Answer questions to launch laser beams at your opponent's health
+                            bar.</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/grammar-duel.html" class="play-btn btn-teal">
+                                <i class="fas fa-play"></i> Duel Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mistake Challenge (Competitive Game #3) -->
+                    <div class="activity-card card-green animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-bolt"></i></div>
+                        <span class="card-tag tag-puzzle">Competitive · Game #3</span>
+                        <h3>Spot the Mistake! 🔍</h3>
+                        <p>Race against a classmate! Who can find the grammar error in the transmission first? Fast
+                            fingers only!
+                        </p>
+                        <div class="card-footer">
+                            <a href="grade7-games/mistake-challenge.html" class="play-btn btn-green">
+                                <i class="fas fa-play"></i> Challenge Now
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>Hard</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading Duel (Competitive Game #4) -->
+                    <div class="activity-card card-orange animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-book-reader"></i></div>
+                        <span class="card-tag tag-game">Competitive · Game #4</span>
+                        <h3>Reading Quiz Duel 📖</h3>
+                        <p>Simultaneous reading comprehension race. Correct answers and speed determine the galaxy's
+                            best reader!
+                        </p>
+                        <div class="card-footer">
+                            <a href="grade7-games/reading-duel.html" class="play-btn btn-orange">
+                                <i class="fas fa-play"></i> Start Duel
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /competitive -->
+
+            <!-- ───────── QUIZZES ───────── -->
+            <div class="section-block" id="quizzes">
+                <div class="block-header">
+                    <div class="block-icon quiz-icon"><i class="fas fa-clipboard-check"></i></div>
+                    <div>
+                        <h3 class="block-title">📝 Quizzes</h3>
+                        <p class="block-desc">Test your knowledge and prepare for your next mission — topic by topic!
+                        </p>
+                    </div>
+                </div>
+                <div class="activities-grid">
+
+                    <!-- Grammar Challenge -->
+                    <div class="activity-card card-orange animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-bullseye"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Grammar Challenge</h3>
+                        <p>Test your grammar muscles with tenses, parts of speech, and sentence rules — can you ace it?
+                        </p>
+                        <div class="card-footer">
+                            <a href="grade7-games/grammar-challenge.html" class="play-btn btn-orange">
+                                <i class="fas fa-play"></i> Start Quiz
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span>Hard</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grammar Quiz -->
+                    <div class="activity-card card-green animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-pen-fancy"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Grammar Quiz</h3>
+                        <p>A focused, topic-by-topic quiz on key Grade 7 grammar concepts. Perfect for test prep!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/grammar-quiz.html" class="play-btn btn-green">
+                                <i class="fas fa-play"></i> Start Quiz
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                <span>Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vocabulary Quiz -->
+                    <div class="activity-card card-blue animate-on-scroll">
+                        <div class="card-icon-wrap"><i class="fas fa-book-open"></i></div>
+                        <span class="card-tag tag-quiz">Quiz</span>
+                        <h3>Vocabulary Quiz</h3>
+                        <p>Match words to definitions, identify synonyms, and expand your cosmic vocabulary bank!</p>
+                        <div class="card-footer">
+                            <a href="grade7-games/vocab-quiz.html" class="play-btn btn-blue">
+                                <i class="fas fa-play"></i> Start Quiz
+                            </a>
+                            <div class="difficulty">
+                                <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                                <span>Easy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /quizzes -->
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════ LEARNING TIP ═══════════════════ -->
+    <section class="tip-section" id="tip">
+        <div class="container">
+            <div class="section-title">
+                <h2>Learning Tip 💡</h2>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🧠</div>
+                <div class="tip-content">
+                    <h3>You Learn Differently — and That's Your Superpower!</h3>
+                    <p>
+                        Everyone learns differently — try different games and discover what works best for you!
+                        Some students think in pictures, others learn through patterns, and many learn best by
+                        <em>doing</em>. Don't rush. Explore each activity, notice which ones feel exciting,
+                        and come back to them. Progress is personal, and every star you earn is real progress. 🌟
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ PROGRESS BANNER ═══════════════════ -->
+    <section class="progress-banner">
+        <div class="container">
+            <div class="progress-inner">
+                <div class="progress-text">
+                    <h2>🎯 Ready to Launch Your First Mission?</h2>
+                    <p>Complete all 6 activities to earn the Grade 7 Explorer Badge!</p>
+                </div>
+                <a href="#activities" class="btn btn-accent">
+                    <i class="fas fa-rocket"></i>&nbsp; Begin Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas" style="color:var(--accent);margin-right:0.4rem;"></i>
+                    Learniverse
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#grades">Grades</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="#">About</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Learniverse · All rights reserved || By SPS Technological Development Department Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+    <script>
+        /* ── Custom cursor ── */
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.classList.add('active');
+        });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        /* ── Global stars ── */
+        (function () {
+            const c = document.getElementById('stars');
+            for (let i = 0; i < 180; i++) {
+                const s = document.createElement('div'); s.className = 'star';
+                const sz = Math.random() * 3 + 1;
+                s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--duration:${Math.random() * 4 + 2}s;--delay:${Math.random() * 5}s;`;
+                c.appendChild(s);
+            }
+        })();
+
+        /* ── Dark mode ── */
+        const dmToggle = document.getElementById('darkModeToggle');
+        const logoIcon = document.getElementById('logoIcon');
+        const prefDark = window.matchMedia('(prefers-color-scheme: dark)');
+        function applyDM(on) {
+            document.body.classList.toggle('dark-mode', on);
+            dmToggle.innerHTML = on ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            if (logoIcon) logoIcon.className = on ? 'fas fa-rocket' : 'fas fa-globe-americas';
+        }
+        function initDM() { const s = localStorage.getItem('darkMode'); applyDM(s !== null ? s === 'true' : prefDark.matches); }
+        dmToggle.addEventListener('click', () => { const on = !document.body.classList.contains('dark-mode'); applyDM(on); localStorage.setItem('darkMode', on); });
+        initDM();
+
+        /* ── Mobile menu ── */
+        const mmBtn = document.getElementById('mobileMenuBtn');
+        const nl = document.getElementById('navLinks');
+        mmBtn.addEventListener('click', () => { nl.classList.toggle('active'); mmBtn.innerHTML = nl.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; });
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { nl.classList.remove('active'); mmBtn.innerHTML = '<i class="fas fa-bars"></i>'; }));
+
+        /* ── Header / back-to-top ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('header-scrolled', scrollY > 50);
+            document.getElementById('backToTop').classList.toggle('active', scrollY > 300);
+        });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ── Smooth scroll ── */
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function (e) {
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' }); }
+        }));
+
+        /* ── Card entrance ── */
+        const cObs = new IntersectionObserver(entries => entries.forEach((en, i) => { if (en.isIntersecting) { setTimeout(() => en.target.classList.add('animate'), i * 100); cObs.unobserve(en.target); } }), { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => cObs.observe(el));
+
+        /* ══════════════════════════════════════════════════════
+           🌌 PLANET COMPLETION SYSTEM
+        ══════════════════════════════════════════════════════ */
+        const PLANET_EMOJIS = { 1: '🌍', 2: '⚡', 3: '🔍', 4: '🌌', 5: '🚀', 6: '🌟' };
+        const TOTAL_PLANETS = 6;
+
+        function getCompleted() {
+            try { return JSON.parse(localStorage.getItem('lv_g7_planets') || '[]'); }
+            catch (e) { return []; }
+        }
+        function saveCompleted(arr) {
+            localStorage.setItem('lv_g7_planets', JSON.stringify(arr));
+        }
+
+        function markPlanet(id) {
+            // called when "Play Now" is clicked — mark this planet visited
+            const done = getCompleted();
+            if (!done.includes(id)) {
+                done.push(id);
+                saveCompleted(done);
+            }
+            // store in sessionStorage so game page can call back
+            sessionStorage.setItem('lv_just_played', id);
+        }
+
+        function updatePlanetUI() {
+            const done = getCompleted();
+            // Update badge on each card
+            done.forEach(id => {
+                const badge = document.getElementById('pb-' + id);
+                if (badge) badge.classList.add('complete');
+            });
+            // Update progress bar
+            const pct = (done.length / TOTAL_PLANETS) * 100;
+            const fill = document.getElementById('gpFill');
+            const count = document.getElementById('gpCount');
+            if (fill) fill.style.width = pct + '%';
+            if (count) count.textContent = done.length;
+            // Light up mini planets in bar
+            document.querySelectorAll('.gp-planet').forEach(p => {
+                const id = parseInt(p.dataset.id);
+                if (done.includes(id)) p.classList.add('lit');
+            });
+            // Check galaxy complete
+            if (done.length >= TOTAL_PLANETS) {
+                setTimeout(showGalaxyComplete, 800);
+            }
+        }
+
+        function showGalaxyComplete() {
+            // build planet row
+            const gc = document.getElementById('gcPlanets');
+            if (gc) {
+                gc.innerHTML = '';
+                Object.values(PLANET_EMOJIS).forEach((em, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'gcPlanet';
+                    span.style.animationDelay = (i * 0.15) + 's';
+                    span.textContent = em;
+                    gc.appendChild(span);
+                });
+            }
+            document.getElementById('gcOverlay').classList.add('active');
+            spawnConfetti();
+        }
+
+        function spawnConfetti() {
+            const colors = ['#ffd60a', '#ff6b2b', '#a855f7', '#4361ee', '#06d6a0', '#f472b6'];
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.className = 'gc-confetti';
+                c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--d:${2 + Math.random() * 2}s;--dl:${Math.random() * 1.5}s;transform:rotate(${Math.random() * 360}deg);`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+
+        // Init on load
+        updatePlanetUI();
+
+        /* ══════════════════════════════════════════════════════
+           INTERACTIVE CONSTELLATION MAP
+        ══════════════════════════════════════════════════════ */
+        (function buildConstellation() {
+            const wrap = document.getElementById('constellationWrap');
+            const canvas = document.getElementById('constellationCanvas');
+            if (!wrap || !canvas) return;
+
+            /* Subject nodes — positions are percentages */
+            const subjects = [
+                { name: 'Vocabulary', icon: 'fa-book', x: 50, y: 18, color: '#ff7e5f', glow: 'rgba(255,126,95,0.5)', tip: '📖 Build your word power!' },
+                { name: 'Grammar', icon: 'fa-pen-nib', x: 18, y: 42, color: '#4361ee', glow: 'rgba(67,97,238,0.5)', tip: '✍️ Master sentence structure!' },
+                { name: 'Reading', icon: 'fa-glasses', x: 82, y: 42, color: '#22c55e', glow: 'rgba(34,197,94,0.5)', tip: '📚 Explore amazing stories!' },
+                { name: 'Spelling', icon: 'fa-spell-check', x: 28, y: 78, color: '#a855f7', glow: 'rgba(168,85,247,0.5)', tip: '🔤 Spell it right!' },
+                { name: 'Writing', icon: 'fa-feather-alt', x: 72, y: 78, color: '#f59e0b', glow: 'rgba(245,158,11,0.5)', tip: '✨ Express your ideas!' },
+            ];
+
+            /* Constellation line connections (index pairs) */
+            const connections = [
+                [0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [0, 3], [0, 4]
+            ];
+
+            /* ── Create mini starfield inside constellation ── */
+            for (let i = 0; i < 90; i++) {
+                const star = document.createElement('div');
+                star.className = 'constellation-star';
+                const sz = Math.random() * 2.5 + 0.5;
+                star.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--dur:${Math.random() * 4 + 2}s;--del:${Math.random() * 5}s;`;
+                canvas.appendChild(star);
+            }
+
+            /* ── Create SVG for constellation lines ── */
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.classList.add('constellation-lines');
+            svg.setAttribute('viewBox', '0 0 100 100');
+            svg.setAttribute('preserveAspectRatio', 'none');
+
+            connections.forEach((pair, i) => {
+                const a = subjects[pair[0]];
+                const b = subjects[pair[1]];
+                const line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', a.x);
+                line.setAttribute('y1', a.y);
+                line.setAttribute('x2', b.x);
+                line.setAttribute('y2', b.y);
+                line.classList.add('constellation-line');
+                line.style.animationDelay = (i * 0.25) + 's';
+                svg.appendChild(line);
+            });
+            canvas.appendChild(svg);
+
+            /* ── Create subject star nodes ── */
+            subjects.forEach((s, i) => {
+                const node = document.createElement('div');
+                node.className = 'constellation-node';
+                node.style.left = s.x + '%';
+                node.style.top = s.y + '%';
+                node.style.animationDelay = (i * 0.15) + 's';
+                node.innerHTML = `
+          <div class="node-star" style="--glow:${s.glow};--pulse-del:${i * 0.6}s;background:${s.color};">
+            <i class="fas ${s.icon}"></i>
+          </div>
+          <div class="node-label">${s.name}</div>
+          <div class="node-tooltip">${s.tip}</div>
+        `;
+                /* Entrance animation */
+                node.style.opacity = '0';
+                node.style.transform = 'translate(-50%, -50%) scale(0)';
+                setTimeout(() => {
+                    node.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    node.style.opacity = '1';
+                    node.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 500 + i * 200);
+                canvas.appendChild(node);
+            });
+
+            /* ── Add shooting stars ── */
+            for (let i = 0; i < 3; i++) {
+                const ss = document.createElement('div');
+                ss.className = 'shooting-star';
+                ss.style.cssText = `top:${10 + Math.random() * 30}%;left:${Math.random() * 40}%;--shoot-dur:${1 + Math.random()}s;--shoot-del:${4 + i * 5 + Math.random() * 3}s;--shoot-angle:${-25 - Math.random() * 20}deg;`;
+                canvas.appendChild(ss);
+            }
+
+            /* ── Orbiting particles ── */
+            const particleColors = ['rgba(72,149,239,0.5)', 'rgba(255,126,95,0.4)', 'rgba(168,85,247,0.4)', 'rgba(34,197,94,0.4)'];
+            for (let i = 0; i < 6; i++) {
+                const p = document.createElement('div');
+                p.className = 'orbit-particle';
+                p.style.setProperty('--particle-color', particleColors[i % particleColors.length]);
+                p.style.setProperty('--orbit-dur', (18 + i * 4) + 's');
+                p.style.animationDelay = (i * 3.2) + 's';
+                canvas.appendChild(p);
+            }
+
+            /* ── Parallax mouse-follow effect on nodes ── */
+            wrap.addEventListener('mousemove', (e) => {
+                const rect = wrap.getBoundingClientRect();
+                const mx = (e.clientX - rect.left) / rect.width - 0.5;
+                const my = (e.clientY - rect.top) / rect.height - 0.5;
+                const nodes = canvas.querySelectorAll('.constellation-node');
+                nodes.forEach((node, i) => {
+                    const depth = 1 + (i % 3) * 0.5;
+                    const dx = mx * 12 * depth;
+                    const dy = my * 12 * depth;
+                    node.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`;
+                });
+            });
+
+            wrap.addEventListener('mouseleave', () => {
+                const nodes = canvas.querySelectorAll('.constellation-node');
+                nodes.forEach(node => {
+                    node.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

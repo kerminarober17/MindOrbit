@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnerVerse – Growth Journey</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #07060F;
+            --bg2: #0D0A1E;
+            --bg3: #120E24;
+            --s1: rgba(255, 255, 255, 0.042);
+            --s2: rgba(255, 255, 255, 0.075);
+            --s3: rgba(255, 255, 255, 0.11);
+            --b1: rgba(255, 255, 255, 0.08);
+            --b2: rgba(255, 255, 255, 0.14);
+            --t1: #F0EBF9;
+            --t2: rgba(240, 235, 249, 0.58);
+            --t3: rgba(240, 235, 249, 0.30);
+            --a1: #B08CFF;
+            --a2: #5CE8C2;
+            --a3: #FF8FAB;
+            --a4: #7FCFFF;
+            --a5: #FFD580;
+            --g1: #FFD580;
+            --g2: #5CE8C2;
+            --g3: #B08CFF;
+            --r: 22px;
+            --rl: 34px;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            line-height: 1.65
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 160px
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 2.8rem;
+            background: rgba(7, 6, 15, 0.85);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.38rem;
+            color: var(--t1);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem
+        }
+
+        .logo-orb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--g1), var(--g2), var(--g3), var(--g1));
+            animation: spin 8s linear infinite;
+            flex-shrink: 0
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .logo span {
+            color: var(--g1)
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--t2);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.45rem 1rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            transition: all 0.2s;
+            background: none;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .back-btn:hover {
+            color: var(--t1);
+            border-color: var(--b2)
+        }
+
+        .page {
+            min-height: 100vh;
+            position: relative;
+            z-index: 2
+        }
+
+        /* HERO */
+        .hero {
+            padding: 5rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 3
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            animation: fadeUp 0.7s ease both
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--g1), var(--g2), var(--g3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 5s linear infinite
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 0% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--t2);
+            max-width: 440px;
+            margin: 1rem auto 0;
+            animation: fadeUp 0.7s 0.15s ease both
+        }
+
+        .sections {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem
+        }
+
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--rl);
+            padding: 2rem 2.2rem;
+            backdrop-filter: blur(12px);
+            animation: fadeUp 0.6s ease both
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.4rem
+        }
+
+        .card-title .tag {
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--g1);
+            background: rgba(255, 213, 128, 0.1);
+            padding: 0.25rem 0.65rem;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 213, 128, 0.2)
+        }
+
+        /* ── JOURNEY PATH ── */
+        .journey-path {
+            position: relative;
+            overflow-x: auto;
+            padding: 1.5rem 0.5rem 1rem
+        }
+
+        .path-track {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            min-width: 600px;
+            position: relative;
+            padding: 0 1rem
+        }
+
+        .path-line {
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255, 213, 128, 0.25), rgba(92, 232, 194, 0.25));
+            position: relative;
+            margin: 0 -2px
+        }
+
+        .path-line.done {
+            background: linear-gradient(90deg, rgba(255, 213, 128, 0.7), rgba(92, 232, 194, 0.7))
+        }
+
+        .milestone {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid var(--b1);
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            flex-shrink: 0;
+            z-index: 2
+        }
+
+        .milestone.done {
+            border-color: rgba(255, 213, 128, 0.6);
+            background: rgba(255, 213, 128, 0.1);
+            box-shadow: 0 0 18px rgba(255, 213, 128, 0.25)
+        }
+
+        .milestone.done::after {
+            content: '✓';
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            background: var(--g1);
+            color: #1a1400;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .milestone.current {
+            border-color: var(--g1);
+            background: rgba(255, 213, 128, 0.12);
+            box-shadow: 0 0 28px rgba(255, 213, 128, 0.35);
+            animation: milestonePulse 2s ease-in-out infinite
+        }
+
+        @keyframes milestonePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 28px rgba(255, 213, 128, 0.35)
+            }
+
+            50% {
+                box-shadow: 0 0 42px rgba(255, 213, 128, 0.6)
+            }
+        }
+
+        .milestone-labels {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 0.8rem;
+            min-width: 600px;
+            padding: 0 0.5rem
+        }
+
+        .ml-label {
+            font-size: 0.68rem;
+            color: var(--t3);
+            text-align: center;
+            width: 52px;
+            line-height: 1.3
+        }
+
+        /* Progress Bar */
+        .xp-bar-wrap {
+            margin-top: 1.2rem
+        }
+
+        .xp-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--t2);
+            margin-bottom: 0.45rem
+        }
+
+        .xp-bar {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--b1);
+            overflow: hidden
+        }
+
+        .xp-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--g1), var(--g2));
+            transition: width 0.8s cubic-bezier(.23, 1, .32, 1);
+            width: 0%
+        }
+
+        .xp-msg {
+            font-size: 0.78rem;
+            color: var(--t3);
+            margin-top: 0.4rem;
+            text-align: center;
+            min-height: 1.2em
+        }
+
+        /* ── GOAL SETTING ── */
+        .goal-cats {
+            display: flex;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem
+        }
+
+        .cat-pill {
+            padding: 0.35rem 0.9rem;
+            border-radius: 99px;
+            border: 1.5px solid var(--b1);
+            background: none;
+            color: var(--t2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .cat-pill.active {
+            background: rgba(92, 232, 194, 0.12);
+            border-color: rgba(92, 232, 194, 0.45);
+            color: var(--g2)
+        }
+
+        .goal-input-row {
+            display: flex;
+            gap: 0.7rem
+        }
+
+        .goal-input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            color: var(--t1);
+            font-size: 0.88rem;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            outline: none;
+            transition: border-color 0.2s
+        }
+
+        .goal-input:focus {
+            border-color: rgba(92, 232, 194, 0.4)
+        }
+
+        .goal-input::placeholder {
+            color: var(--t3)
+        }
+
+        .btn-add {
+            padding: 0.7rem 1.3rem;
+            border-radius: var(--r);
+            border: none;
+            background: linear-gradient(135deg, rgba(92, 232, 194, 0.3), rgba(92, 232, 194, 0.15));
+            color: var(--g2);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, rgba(92, 232, 194, 0.45), rgba(92, 232, 194, 0.25))
+        }
+
+        .goals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            max-height: 240px;
+            overflow-y: auto
+        }
+
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--r);
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            animation: fadeUp 0.3s ease both
+        }
+
+        .goal-cat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        .goal-text {
+            flex: 1;
+            font-size: 0.88rem
+        }
+
+        .goal-cat-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--t3)
+        }
+
+        .goal-del {
+            background: none;
+            border: none;
+            color: var(--t3);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.1rem 0.3rem;
+            transition: color 0.15s
+        }
+
+        .goal-del:hover {
+            color: var(--a3)
+        }
+
+        .goal-done-btn {
+            background: none;
+            border: 1.5px solid var(--b1);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-size: 0.65rem;
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0
+        }
+
+        .goal-done-btn.done {
+            background: rgba(92, 232, 194, 0.2);
+            border-color: var(--g2);
+            color: var(--g2)
+        }
+
+        .goal-item.completed .goal-text {
+            text-decoration: line-through;
+            color: var(--t3)
+        }
+
+        /* ── HABIT TRACKER ── */
+        .habits-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem
+        }
+
+        .habit-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.1rem;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: var(--r)
+        }
+
+        .habit-emoji {
+            font-size: 1.25rem;
+            flex-shrink: 0
+        }
+
+        .habit-name {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 500
+        }
+
+        .habit-days {
+            display: flex;
+            gap: 0.35rem
+        }
+
+        .hday {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1.5px solid var(--b1);
+            background: none;
+            cursor: pointer;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--t3);
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cabinet Grotesk', sans-serif
+        }
+
+        .hday.done {
+            background: rgba(255, 213, 128, 0.2);
+            border-color: rgba(255, 213, 128, 0.5);
+            color: var(--g1)
+        }
+
+        .habit-streak {
+            font-size: 0.75rem;
+            color: var(--t3);
+            min-width: 38px;
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .habit-streak.hot {
+            color: var(--a5)
+        }
+
+        .add-habit-row {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.6rem
+        }
+
+        .habit-input {
+            flex: 1;
+            padding: 0.6rem 0.9rem;
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            color: var(--t1);
+            font-size: 0.85rem;
+            font-family: 'Cabinet Grotesk', sans-serif;
+            outline: none
+        }
+
+        .habit-input:focus {
+            border-color: rgba(255, 213, 128, 0.4)
+        }
+
+        .habit-input::placeholder {
+            color: var(--t3)
+        }
+
+        .btn-small {
+            padding: 0.6rem 1rem;
+            border-radius: var(--r);
+            border: 1.5px solid rgba(255, 213, 128, 0.3);
+            background: rgba(255, 213, 128, 0.08);
+            color: var(--g1);
+            font-family: 'Cabinet Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .btn-small:hover {
+            background: rgba(255, 213, 128, 0.15)
+        }
+
+        /* ── BADGES ── */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 1rem
+        }
+
+        .badge {
+            padding: 1rem 0.5rem;
+            border-radius: var(--r);
+            border: 1.5px solid var(--b1);
+            background: var(--s1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: center;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .badge.unlocked {
+            border-color: rgba(255, 213, 128, 0.4);
+            background: rgba(255, 213, 128, 0.07)
+        }
+
+        .badge.unlocked::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(255, 213, 128, 0.2), transparent 60%);
+            pointer-events: none
+        }
+
+        .badge-emoji {
+            font-size: 1.8rem;
+            filter: grayscale(1);
+            opacity: 0.35;
+            transition: filter 0.3s, opacity 0.3s
+        }
+
+        .badge.unlocked .badge-emoji {
+            filter: grayscale(0);
+            opacity: 1
+        }
+
+        .badge-name {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--t3);
+            line-height: 1.3
+        }
+
+        .badge.unlocked .badge-name {
+            color: var(--g1)
+        }
+
+        .badge-lock {
+            font-size: 0.6rem;
+            color: var(--t3)
+        }
+
+        .badge.unlocked .badge-lock {
+            display: none
+        }
+
+        /* CELEBRATION */
+        #celebrate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            display: none
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg)
+            }
+        }
+
+        @media(max-width:600px) {
+            nav {
+                padding: 0.7rem 1.2rem
+            }
+
+            .sections {
+                padding: 1rem 1rem 5rem
+            }
+
+            .habit-days {
+                gap: 0.2rem
+            }
+
+            .hday {
+                width: 22px;
+                height: 22px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div id="celebrate"></div>
+
+    <nav>
+        <a class="logo" href="innerverse.html">
+            <div class="logo-orb"></div>
+            Inner<span>Verse</span>
+        </a>
+        <div class="nav-right">
+            <button class="theme-btn lang-toggle-btn" aria-label="Toggle Language" onclick="toggleLanguage()" style="background:none;border:none;color:var(--t1);cursor:pointer;font-weight:bold;margin-right:1rem;">🌐 AR</button>
+            <button class="back-btn" onclick="history.back()">← Back</button>
+        </div>
+    </nav>
+
+    <div class="page">
+        <div class="hero">
+            <h1>Growth <em>Journey</em></h1>
+            <p>Set goals, build habits, and watch yourself grow one step at a time.</p>
+        </div>
+
+        <div class="sections">
+
+            <!-- JOURNEY PATH -->
+            <div class="card" style="animation-delay:0.05s">
+                <div class="card-title"><span class="tag">Map</span> 🗺️ Your Journey Path</div>
+                <div class="journey-path">
+                    <div class="path-track" id="pathTrack">
+                        <div class="milestone done" title="First step!">🌱</div>
+                        <div class="path-line done"></div>
+                        <div class="milestone done" title="Goal setter">🎯</div>
+                        <div class="path-line done"></div>
+                        <div class="milestone current" title="Habit builder">⚡</div>
+                        <div class="path-line"></div>
+                        <div class="milestone" title="3-day streak">🔥</div>
+                        <div class="path-line"></div>
+                        <div class="milestone" title="Week champion">🏆</div>
+                        <div class="path-line"></div>
+                        <div class="milestone" title="Growth master">✨</div>
+                    </div>
+                    <div class="milestone-labels">
+                        <div class="ml-label">Start</div>
+                        <div class="ml-label">Goals Set</div>
+                        <div class="ml-label">Habits</div>
+                        <div class="ml-label">3-Day Streak</div>
+                        <div class="ml-label">Week Champ</div>
+                        <div class="ml-label">Master</div>
+                    </div>
+                </div>
+                <div class="xp-bar-wrap">
+                    <div class="xp-label"><span>XP Progress</span><span id="xpVal">40 / 100 XP</span></div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xpFill" style="width:40%"></div>
+                    </div>
+                    <div class="xp-msg" id="xpMsg">Keep going — you're doing great! 🌟</div>
+                </div>
+            </div>
+
+            <!-- GOAL SETTING -->
+            <div class="card" style="animation-delay:0.15s">
+                <div class="card-title"><span class="tag">Goals</span> 🎯 Set Your Goals</div>
+                <div class="goal-cats">
+                    <button class="cat-pill active" onclick="selectCat(this,'study')">📚 Study</button>
+                    <button class="cat-pill" onclick="selectCat(this,'habits')">💪 Habits</button>
+                    <button class="cat-pill" onclick="selectCat(this,'social')">🤝 Social</button>
+                    <button class="cat-pill" onclick="selectCat(this,'health')">❤️ Health</button>
+                    <button class="cat-pill" onclick="selectCat(this,'creative')">🎨 Creative</button>
+                </div>
+                <div class="goal-input-row">
+                    <input class="goal-input" id="goalInput" placeholder="Write a goal… e.g. Read for 15 minutes"
+                        maxlength="80" />
+                    <button class="btn-add" onclick="addGoal()">+ Add</button>
+                </div>
+                <div class="goals-list" id="goalsList"></div>
+            </div>
+
+            <!-- HABIT TRACKER -->
+            <div class="card" style="animation-delay:0.25s">
+                <div class="card-title"><span class="tag">Habits</span> 🔥 Daily Habit Tracker</div>
+                <div class="habits-wrap" id="habitsWrap"></div>
+                <div class="add-habit-row">
+                    <input class="habit-input" id="habitInput" placeholder="New habit… e.g. Drink water 💧"
+                        maxlength="50" />
+                    <button class="btn-small" onclick="addHabit()">+ Habit</button>
+                </div>
+            </div>
+
+            <!-- BADGES -->
+            <div class="card" style="animation-delay:0.35s">
+                <div class="card-title"><span class="tag">Rewards</span> 🏅 Achievement Badges</div>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ── BACKGROUND ── */
+        const cvs = document.getElementById('bg-canvas');
+        const ctx = cvs.getContext('2d');
+        let W, H;
+        const sparks = Array.from({ length: 60 }, () => ({
+            x: Math.random() * 1400, y: Math.random() * 900,
+            r: Math.random() * 1.5 + 0.3,
+            vx: (Math.random() - 0.5) * 0.1,
+            vy: -Math.random() * 0.12 - 0.02,
+            alpha: Math.random() * 0.3 + 0.05,
+            hue: [45, 160, 260][Math.floor(Math.random() * 3)]
+        }));
+        function resize() { W = cvs.width = window.innerWidth; H = cvs.height = window.innerHeight }
+        resize(); window.addEventListener('resize', resize);
+        function bgLoop() {
+            ctx.clearRect(0, 0, W, H);
+            const g = ctx.createLinearGradient(0, 0, W, H);
+            g.addColorStop(0, 'rgba(20,15,40,0.3)'); g.addColorStop(1, 'rgba(8,6,20,0.2)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            sparks.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W }
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${p.hue},80%,75%,${p.alpha})`; ctx.fill();
+            });
+            requestAnimationFrame(bgLoop);
+        }
+        bgLoop();
+
+        /* ── STATE ── */
+        let goals = JSON.parse(localStorage.getItem('innerverse_goals')) || [];
+        let xp = parseInt(localStorage.getItem('innerverse_xp')) || 0;
+        let selectedCat = 'study';
+        const CAT_COLORS = { study: '#7FCFFF', habits: '#5CE8C2', social: '#FF8FAB', health: '#5CE8C2', creative: '#B08CFF' };
+
+        const defaultHabits = [
+            { id: 1, name: 'Drink water 💧', emoji: '💧', days: [false, false, false, false, false, false, false] },
+            { id: 2, name: 'Read 15 mins 📖', emoji: '📖', days: [false, false, false, false, false, false, false] },
+            { id: 3, name: 'Exercise 🏃', emoji: '🏃', days: [false, false, false, false, false, false, false] },
+        ];
+
+        let habits = JSON.parse(localStorage.getItem('innerverse_habits')) || defaultHabits;
+        
+        const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+        const BADGES = [
+            { emoji: '🌱', name: 'First Step', desc: 'Start your journey', unlocked: true },
+            { emoji: '🎯', name: 'Goal Setter', desc: 'Add your first goal', unlocked: false },
+            { emoji: '⚡', name: 'Habit Hero', desc: 'Track a habit', unlocked: false },
+            { emoji: '🔥', name: 'On Fire', desc: '3-day streak', unlocked: false },
+            { emoji: '📚', name: 'Scholar', desc: '5 study goals', unlocked: false },
+            { emoji: '🏆', name: 'Champion', desc: 'Complete 7-day week', unlocked: false },
+            { emoji: '✨', name: 'Glowing', desc: 'Unlock all badges', unlocked: false },
+            { emoji: '💎', name: 'Diamond', desc: '100 XP earned', unlocked: false },
+        ];
+
+        function saveState() {
+            localStorage.setItem('innerverse_goals', JSON.stringify(goals));
+            localStorage.setItem('innerverse_habits', JSON.stringify(habits));
+            localStorage.setItem('innerverse_xp', xp);
+            localStorage.setItem('innerverse_badges', JSON.stringify(BADGES.map(b => b.unlocked)));
+        }
+
+        function loadState() {
+            const savedBadges = JSON.parse(localStorage.getItem('innerverse_badges'));
+            if(savedBadges) savedBadges.forEach((u, i) => { if(i < BADGES.length) BADGES[i].unlocked = u; });
+            document.getElementById('xpVal').textContent = xp + ' / 100 XP';
+            document.getElementById('xpFill').style.width = xp + '%';
+        }
+
+        /* ── GOALS ── */
+        function selectCat(el, cat) {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            selectedCat = cat;
+        }
+
+        function addGoal() {
+            const input = document.getElementById('goalInput');
+            const text = input.value.trim();
+            if (!text) return;
+            goals.push({ text, cat: selectedCat, done: false, xpGained: false });
+            input.value = '';
+            renderGoals();
+            saveState();
+        }
+
+        function renderGoals() {
+            const list = document.getElementById('goalsList');
+            if (!goals.length) { list.innerHTML = '<div style="color:var(--t3);font-size:0.82rem;text-align:center;padding:1rem">Your goals will appear here ✨</div>'; return; }
+            list.innerHTML = goals.map((g, i) => `
+        <div class="goal-item${g.done ? ' completed' : ''}" id="goal-${i}">
+          <button class="goal-done-btn${g.done ? ' done' : ''}" onclick="toggleGoal(${i})">${g.done ? '✓' : ''}</button>
+          <div class="goal-cat-dot" style="background:${CAT_COLORS[g.cat] || '#888'}"></div>
+          <span class="goal-text">${g.text}</span>
+          <span class="goal-cat-label">${g.cat}</span>
+          <button class="goal-del" onclick="delGoal(${i})">×</button>
+        </div>`).join('');
+        }
+
+        function toggleGoal(i) {
+            goals[i].done = !goals[i].done;
+            if (goals[i].done && !goals[i].xpGained) { 
+                goals[i].xpGained = true;
+                gainXP(15); 
+                celebrate(); 
+            }
+            renderGoals();
+            saveState();
+        }
+
+        function delGoal(i) { 
+            goals.splice(i, 1); 
+            renderGoals(); 
+            saveState();
+        }
+
+        /* ── HABITS ── */
+
+        function renderHabits() {
+            const wrap = document.getElementById('habitsWrap');
+            wrap.innerHTML = habits.map((h, hi) => {
+                const streak = calcStreak(h.days);
+                return `<div class="habit-row">
+          <span class="habit-emoji">${h.emoji}</span>
+          <span class="habit-name">${h.name}</span>
+          <div class="habit-days">
+            ${DAYS.map((d, di) => `<button class="hday${h.days[di] ? ' done' : ''}" onclick="toggleDay(${hi},${di})" title="${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][di]}">${d}</button>`).join('')}
+          </div>
+          <span class="habit-streak${streak >= 3 ? ' hot' : ''}">
+            ${streak >= 3 ? '🔥' : ''}${streak > 0 ? streak + 'd' : '—'}
+          </span>
+        </div>`;
+            }).join('');
+        }
+
+        function calcStreak(days) {
+            let s = 0;
+            for (let i = days.length - 1; i >= 0; i--) { if (days[i]) s++; else break; }
+            return s;
+        }
+
+        function toggleDay(hi, di) {
+            const wasDone = habits[hi].days[di];
+            habits[hi].days[di] = !habits[hi].days[di];
+            if (!wasDone && habits[hi].days[di]) {
+                // Only gain XP for turning on, not flipping off
+                gainXP(5);
+            }
+            renderHabits();
+            checkBadges();
+            saveState();
+        }
+
+        function addHabit() {
+            const input = document.getElementById('habitInput');
+            const text = input.value.trim();
+            if (!text) return;
+            const emojis = ['⭐', '💫', '🌟', '🎈', '🌺', '🦋'];
+            habits.push({ id: Date.now(), name: text, emoji: emojis[Math.floor(Math.random() * emojis.length)], days: Array(7).fill(false) });
+            input.value = '';
+            renderHabits();
+            saveState();
+        }
+
+        /* ── XP & BADGES ── */
+        function gainXP(amount) {
+            xp = Math.min(100, xp + amount);
+            document.getElementById('xpVal').textContent = xp + ' / 100 XP';
+            document.getElementById('xpFill').style.width = xp + '%';
+            const msgs = ["Keep going — you're doing great! 🌟", "One step at a time! 💪", "Amazing progress! ✨", "You're on fire! 🔥", "Incredible — keep it up! 🏆"];
+            document.getElementById('xpMsg').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+            checkBadges();
+        }
+
+        function checkBadges() {
+            const completed = goals.filter(g => g.done).length;
+            const hasStreak = habits.some(h => calcStreak(h.days) >= 3);
+            const fullyCompletedWeek = habits.some(h => h.days.every(d => d));
+            
+            let newlyUnlocked = false;
+
+            const update = (idx, condition) => {
+                if (condition && !BADGES[idx].unlocked) {
+                    BADGES[idx].unlocked = true;
+                    newlyUnlocked = true;
+                }
+            };
+
+            update(1, goals.length > 0);
+            update(2, habits.some(h => h.days.some(d => d)));
+            update(3, hasStreak);
+            update(4, goals.filter(g => g.cat === 'study').length >= 5);
+            update(5, fullyCompletedWeek);
+            const othersUnlocked = BADGES.filter((b, idx) => idx !== 6 && b.unlocked).length;
+            update(6, othersUnlocked >= BADGES.length - 1);
+            update(7, xp >= 100);
+
+            if (newlyUnlocked) { celebrate(); }
+
+            renderBadges();
+            updatePath();
+            saveState();
+        }
+
+        function renderBadges() {
+            document.getElementById('badgesGrid').innerHTML = BADGES.map(b => `
+        <div class="badge${b.unlocked ? ' unlocked' : ''}">
+          <div class="badge-emoji">${b.emoji}</div>
+          <div class="badge-name">${b.name}</div>
+          <div class="badge-lock">${b.unlocked ? 'Unlocked!' : '🔒 Locked'}</div>
+        </div>`).join('');
+        }
+
+        function updatePath() {
+            const milestones = document.querySelectorAll('.milestone');
+            const lines = document.querySelectorAll('.path-line');
+            const unlockedCount = BADGES.filter(b => b.unlocked).length;
+            // Map unlockedCount to milestone progress
+            // 1 badge -> 0 done, 1 current
+            // 2 badges -> 1 done, 2 current
+            let current = Math.min(unlockedCount, milestones.length - 1);
+            
+            milestones.forEach((m, i) => {
+                m.classList.remove('done', 'current');
+                if (i < current) m.classList.add('done');
+                else if (i === current) m.classList.add('current');
+            });
+            lines.forEach((l, i) => {
+                l.classList.toggle('done', i < current);
+            });
+        }
+
+        /* ── CELEBRATION ── */
+        function celebrate() {
+            const div = document.getElementById('celebrate');
+            div.style.display = 'block';
+            const colors = ['#FFD580', '#5CE8C2', '#B08CFF', '#FF8FAB', '#7FCFFF'];
+            for (let i = 0; i < 40; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.cssText = `left:${Math.random() * 100}%;top:-10px;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${1.5 + Math.random() * 1.5}s;animation-delay:${Math.random() * 0.5}s;transform:rotate(${Math.random() * 360}deg)`;
+                div.appendChild(c);
+            }
+            setTimeout(() => { div.innerHTML = ''; div.style.display = 'none'; }, 3000);
+        }
+
+        /* ── INIT ── */
+        loadState();
+        renderGoals();
+        renderHabits();
+        renderBadges();
+        updatePath();
+        document.getElementById('goalInput').addEventListener('keydown', e => { if (e.key === 'Enter') addGoal(); });
+        document.getElementById('habitInput').addEventListener('keydown', e => { if (e.key === 'Enter') addHabit(); });
+    </script>
+    <script src="egyptian-translation.js"></script>
+</body>
+
+</html>

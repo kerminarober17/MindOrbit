@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket Fuel Quiz ⛽ — MindOrbit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── SHARED LEARNIVERSE VARIABLES ── */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #eb5b38;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        .dark-mode {
+            --space-dark: #0a0f2e;
+            --nebula-purple: #3a0ca3;
+            --galaxy-blue: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet-yellow: #f8961e;
+            --light: var(--space-dark);
+            --dark: #ffffff;
+            --gray: #b0b0b0;
+            --gray-light: rgba(255, 255, 255, 0.05);
+            --primary: var(--galaxy-blue);
+            --accent: var(--planet-orange);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.25);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            cursor: none;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--space-dark) 0%, #1c1f4d 100%);
+            background-attachment: fixed;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* CURSOR */
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 30%, #ff4500 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(255, 165, 0, 0.6), 0 0 60px 15px rgba(255, 69, 0, 0.3);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%) scale(1);
+            transition: all 0.15s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        .dark-mode .space-cursor {
+            background: radial-gradient(circle, #fff 0%, var(--starlight) 30%, var(--planet-orange) 70%, transparent 100%);
+            box-shadow: 0 0 40px 12px rgba(72, 149, 239, 0.7), 0 0 80px 20px rgba(255, 126, 95, 0.4);
+        }
+
+        /* STARS */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .dark-mode .stars {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) infinite var(--delay, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2)
+            }
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(10, 15, 46, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+            padding: 1.2rem 0;
+        }
+
+        .header-scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .header-scrolled {
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dark-mode .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .dark-mode .logo span {
+            color: var(--starlight);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .dark-mode .logo i {
+            color: var(--planet-orange);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .dark-mode .nav-links {
+            gap: 2.2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .dark-mode .nav-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .dark-mode .nav-links a::after {
+            background: var(--planet-orange);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .dark-mode .nav-links a:hover {
+            color: var(--starlight);
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--gray-light);
+        }
+
+        .dark-mode .dark-mode-toggle {
+            color: var(--starlight);
+        }
+
+        .dark-mode .dark-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .dark-mode .mobile-menu-btn {
+            color: var(--starlight);
+            z-index: 1001;
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-4px);
+        }
+
+        .dark-mode .back-to-top {
+            background: linear-gradient(135deg, var(--galaxy-blue), var(--nebula-purple));
+            box-shadow: 0 0 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* RESPONSIVE NAV */
+        @media(max-width:768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+
+            .dark-mode .nav-links {
+                background: rgba(10, 15, 46, 0.96);
+                backdrop-filter: blur(14px);
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .dark-mode footer {
+            background: rgba(5, 8, 25, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ══════════════════════════════════════
+       QUIZ PAGE STYLES
+    ══════════════════════════════════════ */
+
+        /* Hero banner for quiz */
+        .quiz-hero {
+            padding: 8rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .quiz-hero {
+            padding: 9rem 0 3rem;
+        }
+
+        .quiz-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 126, 95, 0.08) 0%, rgba(67, 97, 238, 0.08) 100%);
+            z-index: 0;
+        }
+
+        .dark-mode .quiz-hero::before {
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 126, 95, 0.12) 0%, transparent 60%);
+        }
+
+        .quiz-hero-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .quiz-hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .quiz-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 126, 95, 0.1);
+            color: var(--accent);
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 126, 95, 0.25);
+        }
+
+        .dark-mode .quiz-hero-badge {
+            background: rgba(255, 126, 95, 0.15);
+            border-color: rgba(255, 126, 95, 0.35);
+            box-shadow: 0 0 20px rgba(255, 126, 95, 0.15);
+        }
+
+        .quiz-hero-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+        }
+
+        .dark-mode .quiz-hero-title {
+            background: linear-gradient(135deg, #fff 0%, var(--starlight) 50%, var(--planet-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quiz-hero-sub {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 480px;
+        }
+
+        .dark-mode .quiz-hero-sub {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Quiz stats row */
+        .quiz-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quiz-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(67, 97, 238, 0.06);
+            border-radius: 50px;
+            padding: 0.4rem 1rem;
+            border: 1px solid rgba(67, 97, 238, 0.15);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .dark-mode .quiz-stat {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .quiz-stat i {
+            color: var(--accent);
+        }
+
+        /* Rocket visual (right side) */
+        .quiz-hero-visual {
+            flex-shrink: 0;
+            width: 220px;
+            height: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rocket-orbit {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 126, 95, 0.25);
+            position: absolute;
+            animation: rotateSlow 20s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rocket-big {
+            font-size: 5rem;
+            animation: rocketBob 2.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 126, 95, 0.5));
+        }
+
+        @keyframes rocketBob {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-10deg)
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(10deg)
+            }
+        }
+
+        /* ── MAIN QUIZ AREA ── */
+        .quiz-main {
+            padding: 2rem 0 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Progress / score bar */
+        .quiz-progress-bar {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .quiz-progress-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .qpb-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .dark-mode .qpb-label {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .qpb-track {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+            min-width: 80px;
+        }
+
+        .dark-mode .qpb-track {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .qpb-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--warning));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px rgba(255, 126, 95, 0.4);
+        }
+
+        .qpb-counter {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .dark-mode .qpb-counter {
+            color: var(--planet-orange);
+        }
+
+        /* Fuel bar */
+        .fuel-display {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-left: auto;
+        }
+
+        .fuel-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .dark-mode .fuel-label {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .fuel-track {
+            width: 80px;
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dark-mode .fuel-track {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .fuel-fill {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #22c55e, #4cc9f0);
+            transition: width 0.5s ease;
+        }
+
+        /* ── QUESTION CARD ── */
+        .question-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .dark-mode .question-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+        }
+
+        .question-card.shake {
+            animation: cardShake 0.4s ease;
+        }
+
+        @keyframes cardShake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            20% {
+                transform: translateX(-8px)
+            }
+
+            60% {
+                transform: translateX(8px)
+            }
+        }
+
+        .question-card.glow {
+            animation: cardGlow 0.6s ease;
+        }
+
+        @keyframes cardGlow {
+            0% {
+                box-shadow: var(--shadow-lg)
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(34, 197, 94, 0.4)
+            }
+
+            100% {
+                box-shadow: var(--shadow-lg)
+            }
+        }
+
+        .q-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.7rem;
+            border-radius: 50px;
+            background: rgba(255, 126, 95, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(255, 126, 95, 0.25);
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode .q-tag {
+            background: rgba(255, 126, 95, 0.15);
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .q-number {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .dark-mode .q-number {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .q-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.7rem);
+            color: var(--dark);
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .dark-mode .q-text {
+            color: #fff;
+        }
+
+        .blank-word {
+            display: inline-block;
+            min-width: 90px;
+            padding: 0.15rem 0.7rem;
+            background: rgba(255, 126, 95, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            color: var(--accent);
+            font-weight: 700;
+            vertical-align: middle;
+            transition: var(--transition);
+        }
+
+        .dark-mode .blank-word {
+            background: rgba(255, 126, 95, 0.15);
+        }
+
+        .blank-word.filled {
+            color: var(--dark);
+            background: rgba(34, 197, 94, 0.1);
+            border-color: #22c55e;
+        }
+
+        .dark-mode .blank-word.filled {
+            color: #6ee7a0;
+        }
+
+        /* ── OPTIONS ── */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: var(--gray-light);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--dark);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .dark-mode .option-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.08);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .option-btn:hover:not(:disabled) {
+            border-color: var(--starlight);
+            background: rgba(72, 149, 239, 0.12);
+            box-shadow: 0 8px 24px rgba(67, 97, 238, 0.25);
+        }
+
+        .option-btn .opt-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .option-btn .opt-letter {
+            background: rgba(72, 149, 239, 0.15);
+            color: var(--starlight);
+        }
+
+        .option-btn.correct {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+            pointer-events: none;
+        }
+
+        .option-btn.correct .opt-letter {
+            background: #22c55e;
+            color: white;
+        }
+
+        .dark-mode .option-btn.correct {
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: rgba(235, 91, 56, 0.08);
+            pointer-events: none;
+        }
+
+        .option-btn.wrong .opt-letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .dark-mode .option-btn.wrong {
+            background: rgba(235, 91, 56, 0.12);
+        }
+
+        .option-btn:disabled {
+            pointer-events: none;
+        }
+
+        /* ── FEEDBACK ── */
+        .feedback-panel {
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feedback-panel.show {
+            display: flex;
+            animation: feedInUp 0.3s ease;
+        }
+
+        @keyframes feedInUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .feedback-panel.correct-fb {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .feedback-panel.wrong-fb {
+            background: rgba(235, 91, 56, 0.08);
+            border: 1px solid rgba(235, 91, 56, 0.25);
+        }
+
+        .dark-mode .feedback-panel.correct-fb {
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .dark-mode .feedback-panel.wrong-fb {
+            background: rgba(235, 91, 56, 0.1);
+        }
+
+        .feedback-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feedback-text {
+            font-size: 0.95rem;
+        }
+
+        .feedback-text strong {
+            display: block;
+            margin-bottom: 0.1rem;
+        }
+
+        .correct-fb .feedback-text {
+            color: #15803d;
+        }
+
+        .dark-mode .correct-fb .feedback-text {
+            color: #6ee7a0;
+        }
+
+        .wrong-fb .feedback-text {
+            color: #b91c1c;
+        }
+
+        .dark-mode .wrong-fb .feedback-text {
+            color: #fca5a5;
+        }
+
+        /* Next button */
+        .next-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            display: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        .next-btn.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: feedInUp 0.3s ease;
+        }
+
+        .dark-mode .next-btn {
+            background: linear-gradient(135deg, var(--galaxy-blue), var(--starlight));
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* ── RESULTS SCREEN ── */
+        .results-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-light);
+        }
+
+        .dark-mode .results-screen {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+        }
+
+        .results-screen.show {
+            display: flex;
+            animation: feedInUp 0.5s ease;
+        }
+
+        .results-rocket {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: rocketBob 2s ease-in-out infinite;
+        }
+
+        .results-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .dark-mode .results-title {
+            color: white;
+        }
+
+        .results-score {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 0.5rem 0;
+        }
+
+        .dark-mode .results-score {
+            color: var(--planet-orange);
+        }
+
+        .results-sub {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .dark-mode .results-sub {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .results-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .res-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .res-btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--warning));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+        }
+
+        .res-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 126, 95, 0.4);
+        }
+
+        .res-btn-sec {
+            background: var(--gray-light);
+            color: var(--dark);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .dark-mode .res-btn-sec {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.85);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .res-btn-sec:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Score circles */
+        .score-circles {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .score-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid;
+            font-weight: 700;
+        }
+
+        .score-circle.correct-c {
+            border-color: #22c55e;
+            color: #15803d;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .score-circle.wrong-c {
+            border-color: var(--danger);
+            color: #b91c1c;
+            background: rgba(235, 91, 56, 0.08);
+        }
+
+        .dark-mode .score-circle.correct-c {
+            color: #6ee7a0;
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .dark-mode .score-circle.wrong-c {
+            color: #fca5a5;
+            background: rgba(235, 91, 56, 0.1);
+        }
+
+        .score-circle span {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .score-circle small {
+            font-size: 0.65rem;
+            opacity: 0.8;
+        }
+
+        /* Particles */
+        .particle-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall var(--dur, 3s) linear var(--del, 0s) both;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+        /* TTS */
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 126, 95, .3);
+            background: rgba(255, 126, 95, .1);
+            color: var(--accent);
+            cursor: pointer;
+            transition: all .25s ease;
+            font-size: .8rem;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .tts-btn:hover {
+            background: rgba(255, 126, 95, .2);
+            transform: scale(1.1);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(255, 126, 95, .3);
+            animation: pulse-glow 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 5px rgba(255, 126, 95, .4)
+            }
+
+            to {
+                box-shadow: 0 0 14px rgba(255, 126, 95, .8)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-cursor" id="spaceCursor"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particle-container" id="particleContainer"></div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-globe-americas" id="logoIcon"></i>
+                    Learniverse
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="grade7.html">Grade 7</a>
+                    <a href="grade7.html#solo">Solo Games</a>
+                    <a href="grade7.html#competitive">Competitive</a>
+                    <a href="grade7.html#quizzes" class="active">Quizzes</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- QUIZ HERO -->
+    <section class="quiz-hero">
+        <div class="container">
+            <div class="quiz-hero-inner">
+                <div class="quiz-hero-text">
+                    <div class="quiz-hero-badge"><i class="fas fa-gas-pump"></i> Solo Game #5 · Rocket Mission</div>
+                    <h1 class="quiz-hero-title">Rocket Fuel Quiz ⛽</h1>
+                    <p class="quiz-hero-sub">Answer these grammar questions correctly to fill your rocket's fuel tank! Once it's full, you'll launch into the deep cosmos. 🚀</p>
+                    <div class="quiz-stats">
+                        <div class="quiz-stat"><i class="fas fa-list-ol"></i> 10 Questions</div>
+                        <div class="quiz-stat"><i class="fas fa-star"></i> Grammar Mastery</div>
+                        <div class="quiz-stat"><i class="fas fa-bolt"></i> Instant Feedback</div>
+                    </div>
+                </div>
+                <div class="quiz-hero-visual">
+                    <div class="rocket-orbit"></div>
+                    <span class="rocket-big">🚀</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ MAIN -->
+    <section class="quiz-main">
+        <div class="container" style="max-width:780px;">
+
+            <!-- Progress bar -->
+            <div class="quiz-progress-bar" id="progressBar">
+                <div class="qpb-label" id="qLabel">Question 1 of 10</div>
+                <div class="qpb-track">
+                    <div class="qpb-fill" id="qFill" style="width:0%"></div>
+                </div>
+                <div class="qpb-counter" id="qCounter">0 / 10</div>
+                <div class="fuel-display">
+                    <span class="fuel-label">⛽ Fuel</span>
+                    <div class="fuel-track">
+                        <div class="fuel-fill" id="fuelFill" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question card -->
+            <div class="question-card" id="questionCard">
+                <div class="q-tag" id="qTag">Grammar</div>
+                <div class="q-number" id="qNum">Question 1</div>
+                <div class="q-text" id="qText"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback-panel" id="feedbackPanel">
+                <div class="feedback-icon" id="fbIcon"></div>
+                <div class="feedback-text"><strong id="fbTitle"></strong><span id="fbMsg"></span></div>
+            </div>
+
+            <!-- Next -->
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+                Next Question <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <!-- Results -->
+            <div class="results-screen" id="resultsScreen">
+                <div class="results-rocket" id="resRocket">🚀</div>
+                <h2 class="results-title" id="resTitle">Mission Complete!</h2>
+                <div class="results-score" id="resScore"></div>
+                <p class="results-sub" id="resSub"></p>
+                <div class="score-circles">
+                    <div class="score-circle correct-c">
+                        <span id="correctCount">0</span>
+                        <small>Correct</small>
+                    </div>
+                    <div class="score-circle wrong-c">
+                        <span id="wrongCount">0</span>
+                        <small>Wrong</small>
+                    </div>
+                </div>
+                <div class="results-btns">
+                    <button class="res-btn res-btn-primary" onclick="restartQuiz()"><i class="fas fa-redo"></i> Try
+                        Again</button>
+                    <a href="grade7.html#quizzes" class="res-btn res-btn-sec"><i class="fas fa-arrow-left"></i> Back to
+                        Quizzes</a>
+                    <a href="grammar-quiz.html" class="res-btn res-btn-sec"><i class="fas fa-pen-fancy"></i> Grammar
+                        Quiz</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo"><i class="fas fa-globe-americas"
+                        style="color:var(--accent);margin-right:0.4rem;"></i>Learniverse</div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="grade7.html">Grade 7</a>
+                    <a href="grade7.html#quizzes">Quizzes</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Learniverse · All rights reserved || By SPS Technological Development Department Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        /* ── CURSOR ── */
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('active'); });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        /* ── STARS ── */
+        (function () { const c = document.getElementById('stars'); for (let i = 0; i < 180; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--duration:${Math.random() * 4 + 2}s;--delay:${Math.random() * 5}s;`; c.appendChild(s); } })();
+
+        /* ── DARK MODE ── */
+        const dmToggle = document.getElementById('darkModeToggle');
+        const logoIcon = document.getElementById('logoIcon');
+        const prefDark = window.matchMedia('(prefers-color-scheme:dark)');
+        function applyDM(on) { document.body.classList.toggle('dark-mode', on); dmToggle.innerHTML = on ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; if (logoIcon) logoIcon.className = on ? 'fas fa-rocket' : 'fas fa-globe-americas'; }
+        function initDM() { const s = localStorage.getItem('darkMode'); applyDM(s !== null ? s === 'true' : prefDark.matches); }
+        dmToggle.addEventListener('click', () => { const on = !document.body.classList.contains('dark-mode'); applyDM(on); localStorage.setItem('darkMode', on); });
+        initDM();
+
+        /* ── MOBILE MENU ── */
+        const mmBtn = document.getElementById('mobileMenuBtn'), nl = document.getElementById('navLinks');
+        mmBtn.addEventListener('click', () => { nl.classList.toggle('active'); mmBtn.innerHTML = nl.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; });
+
+        /* ── HEADER SCROLL ── */
+        window.addEventListener('scroll', () => { document.getElementById('header').classList.toggle('header-scrolled', scrollY > 50); document.getElementById('backToTop').classList.toggle('active', scrollY > 300); });
+        document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ════════════════════════════
+           QUIZ DATA
+        ════════════════════════════ */
+        const questions = [
+            { tag: 'Verb To Be', q: 'She ___ going to school every morning.', answer: 'is', opts: ['is', 'are', 'am'], hint: '"She" is third-person singular → always use "is"' },
+            { tag: 'Verb To Be', q: 'They ___ playing football in the park.', answer: 'are', opts: ['is', 'are', 'am'], hint: '"They" is plural → always use "are"' },
+            { tag: 'Verb To Be', q: 'I ___ a Grade 7 student at this school.', answer: 'am', opts: ['am', 'is', 'are'], hint: '"I" → always use "am"' },
+            { tag: 'Present Simple', q: 'He always ___ his homework before dinner.', answer: 'does', opts: ['does', 'do', 'doing'], hint: 'Third-person singular (he/she/it) → add -s or use "does"' },
+            { tag: 'Present Simple', q: 'We ___ to school five days a week.', answer: 'go', opts: ['goes', 'go', 'going'], hint: '"We" is plural → use base form "go" (no -s)' },
+            { tag: 'Past Simple', q: 'Yesterday, she ___ a wonderful story.', answer: 'read', opts: ['read', 'reads', 'reading'], hint: 'Past simple of "read" is "read" (same spelling, different pronunciation)' },
+            { tag: 'Articles', q: 'She saw ___ elephant at the zoo.', answer: 'an', opts: ['a', 'an', 'the'], hint: 'Use "an" before words starting with a vowel sound (e, a, i, o, u)' },
+            { tag: 'Prepositions', q: 'The book is ___ the table.', answer: 'on', opts: ['in', 'on', 'at'], hint: '"On" is used for surfaces — the book rests on the table' },
+            { tag: 'Comparative', q: 'This box is ___ than that one.', answer: 'heavier', opts: ['heavy', 'heavier', 'heaviest'], hint: 'Comparative of "heavy" → "heavier" (replace y with ier)' },
+            { tag: 'Pronouns', q: '___ is my best friend. She always helps me.', answer: 'She', opts: ['He', 'She', 'They'], hint: 'The sentence says "She always helps me" — so the pronoun is "She"' },
+        ];
+
+        let currentQ = 0, score = 0, answered = false;
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function renderQuestion() {
+            answered = false;
+            const q = questions[currentQ];
+            // Tag
+            document.getElementById('qTag').textContent = q.tag;
+            document.getElementById('qNum').textContent = 'Question ' + (currentQ + 1);
+            // Question text with blank
+            const parts = q.q.split('___');
+            const qTextEl = document.getElementById('qText');
+            if (parts.length === 2) {
+                qTextEl.innerHTML = parts[0] + '<span class="blank-word" id="blankWord">___</span>' + parts[1] + `<button class="tts-btn" onclick="speak('${q.q.replace('___', q.answer).replace(/'/g, "\\'")}', this)" title="Hear sentence"><i class="fas fa-volume-up"></i></button>`;
+            } else {
+                qTextEl.innerHTML = q.q + `<button class="tts-btn" onclick="speak('${q.q.replace(/'/g, "\\'")}', this)" title="Hear sentence"><i class="fas fa-volume-up"></i></button>`;
+            }
+            // Options (shuffle)
+            const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            shuffled.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span><button class="tts-btn" onclick="event.stopPropagation(); speak('${opt.replace(/'/g, "\\'")}', this)" title="Hear option" style="width:20px;height:20px;font-size:0.6rem;margin-left:auto"><i class="fas fa-volume-up"></i></button>`;
+                btn.onclick = () => selectAnswer(opt, btn);
+                grid.appendChild(btn);
+            });
+            // Progress
+            document.getElementById('qLabel').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+            document.getElementById('qFill').style.width = (currentQ / questions.length * 100) + '%';
+            document.getElementById('qCounter').textContent = score + ' / ' + questions.length;
+            // Hide feedback & next
+            const fb = document.getElementById('feedbackPanel');
+            fb.className = 'feedback-panel';
+            document.getElementById('nextBtn').classList.remove('show');
+        }
+
+        function selectAnswer(choice, btn) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQ];
+            const blank = document.getElementById('blankWord');
+            if (blank) { blank.textContent = choice; blank.classList.add('filled'); }
+
+            const correct = choice === q.answer;
+            // Style all buttons
+            document.querySelectorAll('.option-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.slice(1) === q.answer || b.innerHTML.includes(q.answer)) {
+                    // find and mark correct
+                }
+            });
+            btn.classList.add(correct ? 'correct' : 'wrong');
+            // Mark the correct button
+            if (!correct) {
+                document.querySelectorAll('.option-btn').forEach(b => {
+                    if (b.innerHTML.includes('>' + q.answer + '<') || b.textContent.endsWith(q.answer)) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            if (correct) {
+                score++;
+                showFeedback(true, '🎉 Correct!', q.hint);
+                document.getElementById('questionCard').classList.add('glow');
+                document.getElementById('fuelFill').style.width = (score / questions.length * 100) + '%';
+                spawnConfetti();
+                showFeedback(false, '❌ Not quite!', `The correct answer is "${q.answer}". ${q.hint}`);
+                document.getElementById('questionCard').classList.add('shake');
+                speak(`Not quite. The correct answer is ${q.answer}. ${q.hint}`);
+            }
+            document.getElementById('qCounter').textContent = score + ' / ' + questions.length;
+            setTimeout(() => document.getElementById('questionCard').classList.remove('shake', 'glow'), 600);
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function showFeedback(correct, title, msg) {
+            const fb = document.getElementById('feedbackPanel');
+            fb.className = 'feedback-panel show ' + (correct ? 'correct-fb' : 'wrong-fb');
+            document.getElementById('fbIcon').textContent = correct ? '✅' : '❌';
+            document.getElementById('fbTitle').textContent = title;
+            document.getElementById('fbMsg').textContent = ' ' + msg;
+            if (correct) speak(`Correct! ${msg}`);
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ >= questions.length) {
+                showResults();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('questionCard').style.display = 'none';
+            document.getElementById('feedbackPanel').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('progressBar').style.display = 'none';
+            const pct = score / questions.length;
+            document.getElementById('resRocket').textContent = pct >= 0.8 ? '🚀' : pct >= 0.5 ? '🌟' : '🛸';
+            document.getElementById('resTitle').textContent = pct >= 0.8 ? 'Mission Complete! 🎉' : pct >= 0.5 ? 'Good Job! ✨' : 'Keep Practising! 💪';
+            document.getElementById('resScore').textContent = score + ' / ' + questions.length;
+            document.getElementById('resSub').textContent = pct >= 0.8 ? 'Incredible grammar skills! You\'re a true Space Grammarian!' : pct >= 0.5 ? 'Nice work! A little more practice and you\'ll ace it!' : 'Don\'t give up — every explorer needs practice. Try again!';
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = questions.length - score;
+            document.getElementById('resultsScreen').classList.add('show');
+            const resMsg = pct >= 0.8 ? "Magnificent! Your grammar knowledge is reaching escape velocity!" : pct >= 0.5 ? "Well done explorer! You have successfully completed the mission." : "Mission failed, but don't give up! Every flight teaches you more.";
+            speak(resMsg);
+            if (pct >= 0.5) { for (let i = 0; i < 5; i++) setTimeout(spawnConfetti, i * 300); }
+        }
+
+        function restartQuiz() {
+            currentQ = 0; score = 0; answered = false;
+            document.getElementById('resultsScreen').classList.remove('show');
+            document.getElementById('questionCard').style.display = '';
+            document.getElementById('progressBar').style.display = '';
+            document.getElementById('fuelFill').style.width = '0%';
+            renderQuestion();
+        }
+
+        function spawnConfetti() {
+            const colors = ['#ffd60a', '#ff6b2b', '#a855f7', '#4361ee', '#06d6a0', '#f472b6'];
+            const container = document.getElementById('particleContainer');
+            for (let i = 0; i < 20; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti-piece';
+                c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--dur:${2 + Math.random() * 2}s;--del:${Math.random() * 0.5}s;transform:rotate(${Math.random() * 360}deg);`;
+                container.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        // Start
+        renderQuestion();
+    </script>
+</body>
+
+</html>
