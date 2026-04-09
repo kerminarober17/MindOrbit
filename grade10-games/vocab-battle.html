@@ -1,0 +1,1275 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Battle âš”ï¸ â€” Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet: #f8961e;
+            --success: #00f5d4;
+            --danger: #f94144;
+            --p1: #4895ef;
+            --p2: #ff7e5f;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0f2e 0%, #1c1f4d 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* CURSOR */
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #fff 0%, #4895ef 35%, #ff7e5f 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(72, 149, 239, 0.4);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        /* STARS */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 3s) ease-in-out infinite var(--dl, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3)
+            }
+        }
+
+        /* HEADER */
+        .game-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            transform: translateX(-3px);
+        }
+
+        .game-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .game-title span {
+            color: var(--planet-orange);
+        }
+
+        .round-display {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .round-display strong {
+            color: #fff;
+        }
+
+        /* MAIN WRAPPER */
+        .game-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* SCOREBOARD */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .player-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 1.2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            transition: all 0.3s;
+        }
+
+        .player-score.p1 {
+            border-color: rgba(72, 149, 239, 0.3);
+        }
+
+        .player-score.p2 {
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .player-score.winning {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5) !important;
+        }
+
+        .player-score.glow-p1 {
+            box-shadow: 0 0 40px rgba(72, 149, 239, 0.5);
+        }
+
+        .player-score.glow-p2 {
+            box-shadow: 0 0 40px rgba(255, 126, 95, 0.5);
+        }
+
+        .astronaut {
+            font-size: 2.8rem;
+        }
+
+        .player-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+        }
+
+        .p1 .player-name {
+            color: var(--p1);
+        }
+
+        .p2 .player-name {
+            color: var(--p2);
+        }
+
+        .score-num {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .p1 .score-num {
+            color: var(--p1);
+            text-shadow: 0 0 20px rgba(72, 149, 239, 0.6);
+        }
+
+        .p2 .score-num {
+            color: var(--p2);
+            text-shadow: 0 0 20px rgba(255, 126, 95, 0.6);
+        }
+
+        .progress-bar-wrap {
+            height: 8px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .p1 .progress-bar {
+            background: linear-gradient(90deg, var(--p1), #7ec8ff);
+        }
+
+        .p2 .progress-bar {
+            background: linear-gradient(90deg, var(--p2), #ffb89a);
+        }
+
+        /* VS panel */
+        .vs-panel {
+            text-align: center;
+        }
+
+        .vs-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .round-counter {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        .buzz-msg {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.4rem;
+            min-height: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        /* ARENA */
+        .arena {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .arena::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(72, 149, 239, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .word-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .big-word {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.2rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(72, 149, 239, 0.6);
+            margin-bottom: 0.5rem;
+            animation: wordPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes wordPop {
+            from {
+                opacity: 0;
+                transform: scale(0.5)
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1)
+            }
+        }
+
+        .word-category {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        /* OPTIONS GRID */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .opt-btn {
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .opt-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .opt-btn.correct {
+            background: rgba(0, 245, 212, 0.2) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .opt-btn.wrong {
+            background: rgba(249, 65, 68, 0.2) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
+        }
+
+        .opt-btn.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .opt-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-right: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* PLAYER INPUT ZONES */
+        .player-zones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .player-zone {
+            padding: 1.2rem;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            background: var(--glass);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .player-zone.p1 {
+            border-color: rgba(72, 149, 239, 0.3);
+        }
+
+        .player-zone.p2 {
+            border-color: rgba(255, 126, 95, 0.3);
+        }
+
+        .zone-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+
+        .p1 .zone-label {
+            color: var(--p1);
+        }
+
+        .p2 .zone-label {
+            color: var(--p2);
+        }
+
+        .zone-keys {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .key-tag {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-family: monospace;
+            margin: 0.1rem;
+        }
+
+        .zone-status {
+            font-size: 1.8rem;
+            min-height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* INSTRUCTION BAR */
+        .instruction-bar {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .instruction-bar strong {
+            color: #ffd700;
+        }
+
+        /* TIMER */
+        .timer-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .timer-ring {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .timer-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .timer-ring circle {
+            fill: none;
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+
+        .timer-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .timer-fill {
+            stroke: var(--success);
+            transition: stroke-dashoffset 0.9s linear;
+            stroke-dasharray: 220;
+            stroke-dashoffset: 0;
+        }
+
+        .timer-num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        /* FEEDBACK OVERLAY */
+        .feedback-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .feedback-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .feedback-card {
+            text-align: center;
+            padding: 2.5rem 3rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(10, 15, 46, 0.95), rgba(28, 31, 77, 0.95));
+            border: 1px solid var(--glass-border);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .feedback-emoji {
+            font-size: 4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feedback-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feedback-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-point {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .next-btn {
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--starlight));
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        /* VICTORY SCREEN */
+        .victory-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .victory-screen.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .victory-card {
+            text-align: center;
+            padding: 3rem;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(10, 15, 46, 0.98), rgba(28, 31, 77, 0.98));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trophy {
+            font-size: 5rem;
+            animation: bounce 1s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0)
+            }
+
+            to {
+                transform: translateY(-12px)
+            }
+        }
+
+        .victory-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            color: #ffd700;
+            margin: 0.5rem 0;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .victory-sub {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .final-scores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .final-score-box {
+            padding: 1.2rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .play-again-btn {
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #ffd700, #f8961e);
+            color: #0a0f2e;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0.5rem;
+        }
+
+        .play-again-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .home-btn {
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0.5rem;
+        }
+
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* START SCREEN */
+        .start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(14px);
+        }
+
+        .start-card {
+            text-align: center;
+            padding: 3rem 2.5rem;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(10, 15, 46, 0.98), rgba(28, 31, 77, 0.98));
+            border: 1px solid var(--glass-border);
+            max-width: 600px;
+            width: 92%;
+        }
+
+        .start-icon {
+            font-size: 4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .start-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .start-sub {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .controls-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .ctrl-box {
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .ctrl-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .p1 .ctrl-name {
+            color: var(--p1);
+        }
+
+        .p2 .ctrl-name {
+            color: var(--p2);
+        }
+
+        .start-btn {
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--planet-orange));
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 8px 30px rgba(67, 97, 238, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* CONFETTI */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confettiFall var(--dur, 3s) ease-out forwards var(--del, 0s);
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        /* MOBILE */
+        @media(max-width:600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scoreboard {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .vs-panel {
+                display: none;
+            }
+
+            .controls-info {
+                grid-template-columns: 1fr;
+            }
+
+            .big-word {
+                font-size: 2rem;
+            }
+
+            .player-zones {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* TTS */
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(72, 149, 239, .4);
+            background: rgba(72, 149, 239, .15);
+            color: #4895ef;
+            cursor: pointer;
+            transition: all .25s ease;
+            font-size: .8rem;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tts-btn:hover {
+            background: rgba(72, 149, 239, .3);
+            transform: scale(1.1);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(72, 149, 239, .4);
+            animation: pulse-glow 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 5px rgba(72, 149, 239, .4)
+            }
+
+            to {
+                box-shadow: 0 0 14px rgba(72, 149, 239, .8)
+            }
+        }
+
+        .opt-btn .tts-btn {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-cursor" id="spaceCursor"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- START SCREEN -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="start-icon">âš”ï¸</div>
+            <h1 class="start-title">Vocabulary Battle</h1>
+            <p class="start-sub">Two players compete to choose the correct meaning first! First to <strong
+                    style="color:#ffd700">5 points</strong> wins the galaxy! ðŸš€</p>
+            <div class="controls-info">
+                <div class="ctrl-box p1">
+                    <div class="ctrl-name">ðŸ”µ Player 1 â€” Left Side</div>
+                    <div class="zone-keys">
+                        <span class="key-tag">1</span> <span class="key-tag">2</span>
+                        <span class="key-tag">3</span> <span class="key-tag">4</span>
+                    </div>
+                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem">Use keys 1â€“4 to pick
+                        your answer</div>
+                </div>
+                <div class="ctrl-box p2">
+                    <div class="ctrl-name">ðŸŸ  Player 2 â€” Right Side</div>
+                    <div class="zone-keys">
+                        <span class="key-tag">7</span> <span class="key-tag">8</span>
+                        <span class="key-tag">9</span> <span class="key-tag">0</span>
+                    </div>
+                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:0.4rem">Use keys 7â€“0 to pick
+                        your answer</div>
+                </div>
+            </div>
+            <button class="start-btn" onclick="startGame()">ðŸš€ Launch Battle!</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <a href="../grade10.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+        <div class="game-title">Vocabulary <span>Battle</span> âš”ï¸</div>
+        <div class="round-display">Round <strong id="roundNum">1</strong> / 10</div>
+    </header>
+
+    <div class="game-wrapper">
+        <!-- SCOREBOARD -->
+        <div class="scoreboard">
+            <div class="player-score p1" id="p1Score">
+                <div class="astronaut">ðŸ‘¨â€ðŸš€</div>
+                <div class="player-name">Player 1</div>
+                <div class="score-num" id="score1">0</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="bar1" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="vs-panel">
+                <div class="vs-text">VS</div>
+                <div class="round-counter" id="roundCounter">Round 1</div>
+                <div class="buzz-msg" id="buzzMsg"></div>
+            </div>
+            <div class="player-score p2" id="p2Score">
+                <div class="astronaut">ðŸ‘©â€ðŸš€</div>
+                <div class="player-name">Player 2</div>
+                <div class="score-num" id="score2">0</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="bar2" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIMER -->
+        <div class="timer-wrap">
+            <div class="timer-ring">
+                <svg viewBox="0 0 80 80" width="80" height="80">
+                    <circle class="timer-bg" cx="40" cy="40" r="35" />
+                    <circle class="timer-fill" id="timerCircle" cx="40" cy="40" r="35" />
+                </svg>
+                <div class="timer-num" id="timerNum">10</div>
+            </div>
+        </div>
+
+        <!-- ARENA -->
+        <div class="arena">
+            <div class="word-label">âš¡ What does this word mean?</div>
+            <div class="big-word" id="bigWord">LOADING...</div>
+            <div class="word-category" id="wordCategory"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <!-- PLAYER ZONES -->
+        <div class="player-zones">
+            <div class="player-zone p1">
+                <div class="zone-label">ðŸ”µ Player 1 Keys</div>
+                <div class="zone-keys">
+                    <span class="key-tag">1</span> A &nbsp;
+                    <span class="key-tag">2</span> B &nbsp;
+                    <span class="key-tag">3</span> C &nbsp;
+                    <span class="key-tag">4</span> D
+                </div>
+                <div class="zone-status" id="zone1">â¬œ</div>
+            </div>
+            <div class="player-zone p2">
+                <div class="zone-label">ðŸŸ  Player 2 Keys</div>
+                <div class="zone-keys">
+                    <span class="key-tag">7</span> A &nbsp;
+                    <span class="key-tag">8</span> B &nbsp;
+                    <span class="key-tag">9</span> C &nbsp;
+                    <span class="key-tag">0</span> D
+                </div>
+                <div class="zone-status" id="zone2">â¬œ</div>
+            </div>
+        </div>
+
+        <div class="instruction-bar">
+            âš¡ <strong>Be first!</strong> Both players see the same word. First correct answer gets the point! First to
+            <strong>5 points</strong> wins!
+        </div>
+    </div>
+
+    <!-- FEEDBACK OVERLAY -->
+    <div class="feedback-overlay" id="feedbackOverlay">
+        <div class="feedback-card">
+            <div class="feedback-emoji" id="feedbackEmoji">ðŸŽ‰</div>
+            <div class="feedback-title" id="feedbackTitle">Great!</div>
+            <div class="feedback-sub" id="feedbackSub"></div>
+            <div class="feedback-point" id="feedbackPoint"></div>
+            <button class="next-btn" onclick="nextRound()">Next Word â†’</button>
+        </div>
+    </div>
+
+    <!-- VICTORY SCREEN -->
+    <div class="victory-screen" id="victoryScreen">
+        <div class="victory-card">
+            <div class="trophy">ðŸ†</div>
+            <div class="victory-title" id="victoryTitle">Player 1 Wins!</div>
+            <div class="victory-sub" id="victorySub">Vocabulary Champion of the Galaxy!</div>
+            <div class="final-scores">
+                <div class="final-score-box">
+                    <div style="color:var(--p1);font-weight:700">ðŸ‘¨â€ðŸš€ Player 1</div>
+                    <div style="font-size:2.5rem;font-weight:700" id="finalScore1">0</div>
+                </div>
+                <div class="final-score-box">
+                    <div style="color:var(--p2);font-weight:700">ðŸ‘©â€ðŸš€ Player 2</div>
+                    <div style="font-size:2.5rem;font-weight:700" id="finalScore2">0</div>
+                </div>
+            </div>
+            <button class="play-again-btn" onclick="restartGame()">ðŸ”„ Play Again</button>
+            <button class="home-btn" onclick="location.href='grade7.html'">ðŸ  Back to Hub</button>
+        </div>
+    </div>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        // CURSOR
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('active'); });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        // STARS
+        (function () { const c = document.getElementById('stars'); for (let i = 0; i < 150; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 4 + 2}s;--dl:${Math.random() * 5}s;`; c.appendChild(s); } })();
+
+        // VOCABULARY DATA
+        const questions = [
+            { word: "ENORMOUS", category: "Adjective", correct: 0, options: ["Very large in size", "Very small and tiny", "Extremely fast", "Quite ordinary"] },
+            { word: "ANCIENT", category: "Adjective", correct: 2, options: ["Very modern", "Slightly old", "Very old, from long ago", "Completely new"] },
+            { word: "SWIFT", category: "Adjective", correct: 1, options: ["Very heavy", "Moving very fast", "Bright and colorful", "Quiet and silent"] },
+            { word: "TRIUMPH", category: "Noun", correct: 3, options: ["A type of music", "A sad feeling", "A difficult challenge", "A great victory"] },
+            { word: "CURIOUS", category: "Adjective", correct: 0, options: ["Eager to know or learn", "Afraid of new things", "Very tired", "Extremely hungry"] },
+            { word: "VANISH", category: "Verb", correct: 2, options: ["To appear suddenly", "To grow larger", "To disappear completely", "To move slowly"] },
+            { word: "BRAVE", category: "Adjective", correct: 1, options: ["Feeling scared", "Ready to face danger", "Very clever", "Quite lazy"] },
+            { word: "EXHAUSTED", category: "Adjective", correct: 3, options: ["Full of energy", "Very happy", "Slightly worried", "Extremely tired"] },
+            { word: "CONSTRUCT", category: "Verb", correct: 0, options: ["To build something", "To destroy something", "To find something", "To lose something"] },
+            { word: "SINCERE", category: "Adjective", correct: 2, options: ["Very funny", "A bit dishonest", "Genuine and honest", "Quite rude"] },
+            { word: "ANXIOUS", category: "Adjective", correct: 1, options: ["Very calm", "Worried and nervous", "Extremely happy", "Very sleepy"] },
+            { word: "VIBRANT", category: "Adjective", correct: 3, options: ["Very dark", "Extremely quiet", "Quite boring", "Full of energy and color"] },
+            { word: "OBSTACLE", category: "Noun", correct: 0, options: ["Something that blocks progress", "A type of vehicle", "A happy event", "An easy task"] },
+            { word: "GLEAM", category: "Verb", correct: 2, options: ["To make noise", "To feel sad", "To shine with light", "To move quickly"] },
+            { word: "PECULIAR", category: "Adjective", correct: 1, options: ["Very common", "Strange and unusual", "Quite beautiful", "Very ordinary"] },
+        ];
+
+        let state = { score1: 0, score2: 0, round: 0, answered: false, timer: null, timerLeft: 10 };
+        const WIN_SCORE = 5;
+        const shuffled = [...questions].sort(() => Math.random() - 0.5);
+        const letters = ['A', 'B', 'C', 'D'];
+        const p1Keys = ['1', '2', '3', '4'];
+        const p2Keys = ['7', '8', '9', '0'];
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            speak("Both players, get ready for the vocabulary battle! Three, two, one, go!");
+            loadQuestion();
+            document.addEventListener('keydown', handleKey);
+        }
+
+        function loadQuestion() {
+            const q = shuffled[state.round % shuffled.length];
+            state.answered = false;
+            document.getElementById('bigWord').innerHTML = q.word + `<button class="tts-btn" onclick="speak('${q.word.replace(/'/g, "\\'")}', this)" title="Hear word"><i class="fas fa-volume-up"></i></button>`;
+            document.getElementById('wordCategory').textContent = q.category;
+            document.getElementById('roundNum').textContent = state.round + 1;
+            document.getElementById('roundCounter').textContent = `Round ${state.round + 1}`;
+            document.getElementById('buzzMsg').textContent = '';
+            document.getElementById('zone1').textContent = 'â¬œ';
+            document.getElementById('zone2').textContent = 'â¬œ';
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.dataset.idx = i;
+                btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span><button class="tts-btn" onclick="event.stopPropagation(); speak('${opt.replace(/'/g, "\\'")}', this)" title="Hear meaning"><i class="fas fa-volume-up"></i></button>`;
+                grid.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(state.timer);
+            state.timerLeft = 10;
+            updateTimerDisplay();
+            state.timer = setInterval(() => {
+                state.timerLeft--;
+                updateTimerDisplay();
+                if (state.timerLeft <= 0) {
+                    clearInterval(state.timer);
+                    if (!state.answered) timeUp();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const circle = document.getElementById('timerCircle');
+            const num = document.getElementById('timerNum');
+            const circumference = 220;
+            const offset = circumference - (state.timerLeft / 10) * circumference;
+            circle.style.strokeDashoffset = offset;
+            num.textContent = state.timerLeft;
+            if (state.timerLeft <= 3) { circle.style.stroke = '#f94144'; num.style.color = '#f94144'; }
+            else if (state.timerLeft <= 6) { circle.style.stroke = '#f8961e'; num.style.color = '#f8961e'; }
+            else { circle.style.stroke = 'var(--success)'; num.style.color = '#fff'; }
+        }
+
+        function handleKey(e) {
+            if (state.answered) return;
+            const q = shuffled[state.round % shuffled.length];
+            let playerIdx = -1, answerIdx = -1;
+            if (p1Keys.includes(e.key)) { playerIdx = 1; answerIdx = p1Keys.indexOf(e.key); }
+            if (p2Keys.includes(e.key)) { playerIdx = 2; answerIdx = p2Keys.indexOf(e.key); }
+            if (playerIdx === -1) return;
+
+            document.getElementById(`zone${playerIdx}`).textContent = letters[answerIdx];
+            const isCorrect = answerIdx === q.correct;
+
+            if (isCorrect) {
+                state.answered = true;
+                clearInterval(state.timer);
+                if (playerIdx === 1) state.score1++;
+                else state.score2++;
+                updateScores();
+                markAnswer(answerIdx, true);
+                showFeedback(playerIdx, true, q.options[q.correct]);
+            } else {
+                document.getElementById(`zone${playerIdx}`).textContent = 'âŒ';
+                const buzz = document.getElementById('buzzMsg');
+                buzz.textContent = `P${playerIdx}: Wrong! Keep trying!`;
+                buzz.style.color = '#f94144';
+                markAnswer(answerIdx, false);
+            }
+        }
+
+        function markAnswer(idx, correct) {
+            const btns = document.querySelectorAll('.opt-btn');
+            btns[idx].classList.add(correct ? 'correct' : 'wrong');
+        }
+
+        function showFeedback(player, correct, correctAnswer) {
+            const q = shuffled[state.round % shuffled.length];
+            document.querySelectorAll('.opt-btn').forEach((b, i) => {
+                b.classList.add('disabled');
+                if (i === q.correct) b.classList.add('correct');
+            });
+
+            const overlay = document.getElementById('feedbackOverlay');
+            const pColor = player === 1 ? 'ðŸ”µ' : 'ðŸŸ ';
+            document.getElementById('feedbackEmoji').textContent = 'ðŸŽ‰';
+            document.getElementById('feedbackTitle').textContent = `${pColor} Player ${player} scores!`;
+            document.getElementById('feedbackSub').textContent = `"${q.word}" means: "${correctAnswer}"`;
+            document.getElementById('feedbackPoint').innerHTML = `<span style="color:#ffd700">+1 Point! â­</span>`;
+            overlay.classList.add('show');
+
+            const msg = player === 1 ? ['Great job!', 'Blazing fast!', 'You\'re on fire! ðŸ”¥'] : ['Nice catch!', 'Incredible speed!', 'You\'re catching up!'];
+            const chosenMsg = msg[Math.floor(Math.random() * msg.length)];
+            document.getElementById('buzzMsg').textContent = chosenMsg;
+            document.getElementById('buzzMsg').style.color = player === 1 ? 'var(--p1)' : 'var(--p2)';
+            speak(`Player ${player} scores! ${chosenMsg}`);
+        }
+
+        function timeUp() {
+            state.answered = true;
+            const q = shuffled[state.round % shuffled.length];
+            document.querySelectorAll('.opt-btn').forEach((b, i) => {
+                b.classList.add('disabled');
+                if (i === q.correct) b.classList.add('correct');
+            });
+            const overlay = document.getElementById('feedbackOverlay');
+            document.getElementById('feedbackEmoji').textContent = 'â°';
+            document.getElementById('feedbackTitle').textContent = 'Time\'s Up!';
+            document.getElementById('feedbackSub').textContent = `The answer was: "${q.options[q.correct]}"`;
+            document.getElementById('feedbackPoint').textContent = 'No points this round!';
+            overlay.classList.add('show');
+            speak("Time's up! No one scored this round.");
+        }
+
+        function updateScores() {
+            document.getElementById('score1').textContent = state.score1;
+            document.getElementById('score2').textContent = state.score2;
+            document.getElementById('bar1').style.width = (state.score1 / WIN_SCORE * 100) + '%';
+            document.getElementById('bar2').style.width = (state.score2 / WIN_SCORE * 100) + '%';
+            const p1El = document.getElementById('p1Score');
+            const p2El = document.getElementById('p2Score');
+            p1El.classList.remove('winning', 'glow-p1'); p2El.classList.remove('winning', 'glow-p2');
+            if (state.score1 > state.score2) { p1El.classList.add('winning', 'glow-p1'); }
+            else if (state.score2 > state.score1) { p2El.classList.add('winning', 'glow-p2'); }
+        }
+
+        function nextRound() {
+            document.getElementById('feedbackOverlay').classList.remove('show');
+            if (state.score1 >= WIN_SCORE || state.score2 >= WIN_SCORE) {
+                showVictory();
+                return;
+            }
+            state.round++;
+            loadQuestion();
+        }
+
+        function showVictory() {
+            const winner = state.score1 >= WIN_SCORE ? 1 : 2;
+            document.getElementById('victoryTitle').textContent = `Player ${winner} Wins! ${winner === 1 ? 'ðŸ‘¨â€ðŸš€' : 'ðŸ‘©â€ðŸš€'}`;
+            document.getElementById('victorySub').textContent = winner === 1 ? 'Vocabulary Champion of the Galaxy!' : 'Star Scholar of the Universe!';
+            document.getElementById('finalScore1').textContent = state.score1;
+            document.getElementById('finalScore2').textContent = state.score2;
+            document.getElementById('victoryScreen').classList.add('show');
+            const victoryAudio = new Audio('victory-sound.mp3'); victoryAudio.play();
+            const victorySpeech = winner === 0 ? "It's a draw! Both players are galactic vocabulary masters!" : `Player ${winner} wins! Vocabulary Champion of the Galaxy!`;
+            speak(victorySpeech);
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const colors = ['#ffd700', '#4895ef', '#ff7e5f', '#00f5d4', '#a855f7'];
+            for (let i = 0; i < 60; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti-piece';
+                c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--dur:${2 + Math.random() * 2}s;--del:${Math.random() * 1.5}s;`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        function restartGame() {
+            state = { score1: 0, score2: 0, round: 0, answered: false, timer: null, timerLeft: 10 };
+            shuffled.sort(() => Math.random() - 0.5);
+            document.getElementById('victoryScreen').classList.remove('show');
+            updateScores();
+            loadQuestion();
+        }
+    </script>
+</body>
+
+</html>

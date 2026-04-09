@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Meteor Catcher ☄️ — Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --accent: #ff7e5f;
+            --comet: #f8961e;
+            --correct: #4cc9f0;
+            --wrong: #eb5b38;
+            --bg: #050820;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --glow-blue: rgba(72, 149, 239, 0.6);
+            --glow-orange: rgba(255, 126, 95, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ── CURSOR ── */
+        #cursor {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 40%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 20px 8px rgba(255, 165, 0, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease;
+        }
+
+        /* ── STARS BG ── */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 4s) infinite var(--dl, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .15;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3)
+            }
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(5, 8, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(72, 149, 239, 0.2);
+            padding: 0.9rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--correct);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        main {
+            padding-top: 70px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── GAME ARENA ── */
+        #gameArena {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ── HUD (top bar) ── */
+        #hud {
+            width: 100%;
+            max-width: 900px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            z-index: 10;
+        }
+
+        .hud-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(72, 149, 239, 0.25);
+            border-radius: 14px;
+            padding: 0.5rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .hud-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hud-value {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+            line-height: 1;
+        }
+
+        #comboValue {
+            color: var(--comet);
+        }
+
+        #livesDisplay {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .life-heart {
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .life-heart.lost {
+            opacity: 0.2;
+            filter: grayscale(1);
+        }
+
+        /* ── QUESTION PANEL ── */
+        #questionPanel {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(72, 149, 239, 0.3);
+            border-radius: 20px;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        #questionLabel {
+            font-size: 0.78rem;
+            color: var(--correct);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        #questionText {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ── METEOR FIELD ── */
+        #meteorField {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 420px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        #meteorField::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(ellipse at top, rgba(58, 12, 163, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(67, 97, 238, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* ── METEOR ── */
+        .meteor {
+            position: absolute;
+            top: -80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 5;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        .meteor-rock {
+            position: relative;
+            padding: 0.5rem 1.1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            background: radial-gradient(circle, rgba(255, 200, 80, 0.3) 0%, rgba(255, 100, 20, 0.5) 100%);
+            border: 2px solid rgba(255, 160, 60, 0.7);
+            box-shadow: 0 0 18px 4px rgba(255, 140, 0, 0.45), inset 0 0 12px rgba(255, 200, 100, 0.3);
+            transition: transform 0.1s;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .meteor:hover .meteor-rock {
+            transform: scale(1.06);
+        }
+
+        .meteor-trail {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 55px;
+            background: linear-gradient(to top, rgba(255, 120, 0, 0.7), transparent);
+            border-radius: 3px;
+            filter: blur(1px);
+        }
+
+        .meteor-sparks {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #fff 0%, #ffa500 60%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px rgba(255, 165, 0, 0.5);
+            animation: sparkPulse 0.5s infinite;
+        }
+
+        @keyframes sparkPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1)
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: translateX(-50%) scale(1.4)
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateX(0) translateY(0) rotate(var(--rot, -3deg));
+            }
+
+            100% {
+                transform: translateX(var(--drift, 0px)) translateY(520px) rotate(var(--rot, -3deg));
+            }
+        }
+
+        /* ── EXPLOSION / SPARKLE EFFECTS ── */
+        .explode {
+            position: absolute;
+            pointer-events: none;
+            z-index: 20;
+            animation: explodeFade 0.7s ease forwards;
+        }
+
+        @keyframes explodeFade {
+            0% {
+                opacity: 1;
+                transform: scale(0.5)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(2.5)
+            }
+        }
+
+        .sparkle-burst {
+            position: absolute;
+            pointer-events: none;
+            z-index: 20;
+            font-size: 2rem;
+            animation: sparkleUp 0.8s ease forwards;
+        }
+
+        @keyframes sparkleUp {
+            0% {
+                opacity: 1;
+                transform: scale(0.5) translateY(0)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.5) translateY(-50px)
+            }
+        }
+
+        /* ── FEEDBACK TOAST ── */
+        #feedbackToast {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 15, 46, 0.95);
+            border-radius: 50px;
+            padding: 0.7rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        #feedbackToast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        #feedbackToast.good {
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+
+        #feedbackToast.bad {
+            border-color: var(--wrong);
+            color: var(--wrong);
+        }
+
+        /* ── SCREENS ── */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(5, 8, 32, 0.97);
+            backdrop-filter: blur(8px);
+            padding: 1.5rem;
+        }
+
+        .screen-box {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(72, 149, 239, 0.3);
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+        }
+
+        .screen-box .big-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .screen-box h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .screen-box p {
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 1.8rem;
+        }
+
+        .screen-box .final-score {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: var(--comet);
+            margin: 0.5rem 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #4361ee, #3f37c9);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-play:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 28px rgba(67, 97, 238, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 0.8rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        /* ── LEVEL BADGE ── */
+        #levelBadge {
+            position: fixed;
+            top: 80px;
+            right: 1.5rem;
+            z-index: 50;
+            background: linear-gradient(135deg, var(--comet), #ff4e50);
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.35rem 1rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 0 20px rgba(248, 150, 30, 0.4);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+
+        #levelBadge.show {
+            opacity: 1;
+            animation: levelPop 0.5s ease;
+        }
+
+        @keyframes levelPop {
+            0% {
+                transform: scale(0.5)
+            }
+
+            50% {
+                transform: scale(1.15)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* ── PROGRESS BAR ── */
+        #progressBar {
+            width: 100%;
+            max-width: 900px;
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+            z-index: 10;
+        }
+
+        #progressTrack {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        #progressFill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--correct), var(--primary));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.4s;
+        }
+
+        /* ── DIFFICULTY RIBBON ── */
+        #diffRibbon {
+            display: flex;
+            gap: 0.7rem;
+            padding: 0.2rem 1.5rem;
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .diff-chip {
+            padding: 0.25rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .diff-chip.active {
+            background: rgba(72, 149, 239, 0.2);
+            border-color: var(--correct);
+            color: var(--correct);
+        }
+
+        /* TTS */
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(72, 149, 239, .3);
+            background: rgba(72, 149, 239, .1);
+            color: var(--correct);
+            cursor: pointer;
+            transition: all .25s ease;
+            font-size: .8rem;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tts-btn:hover {
+            background: rgba(72, 149, 239, .2);
+            transform: scale(1.1);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(72, 149, 239, .3);
+            animation: pulse-glow 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 5px rgba(72, 149, 239, .4)
+            }
+
+            to {
+                box-shadow: 0 0 14px rgba(72, 149, 239, .8)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor"></div>
+    <div id="starfield"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="navbar">
+            <a href="../learniverse.html" class="logo"><i class="fas fa-rocket"></i> Learniverse</a>
+            <a href="../grade9.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Grade 7</a>
+        </div>
+    </header>
+
+    <!-- FEEDBACK TOAST -->
+    <div id="feedbackToast"></div>
+
+    <!-- LEVEL BADGE -->
+    <div id="levelBadge"><i class="fas fa-bolt"></i> <span id="levelText">Level Up!</span></div>
+
+    <!-- START SCREEN -->
+    <div class="screen" id="startScreen">
+        <div class="screen-box">
+            <div class="big-icon">☄️</div>
+            <h2>Word Meteor Catcher</h2>
+            <p>Words fall from the sky like glowing meteors!<br>Catch only the words that match the meaning
+                shown.<br>Wrong catches lose a life. Build combos for bonus points!</p>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.8rem;">
+                <button class="btn btn-play" onclick="startGame()"><i class="fas fa-rocket"></i> Launch Game</button>
+                <a href="../grade9.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Grade 7</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div class="screen" id="gameOverScreen" style="display:none">
+        <div class="screen-box">
+            <div class="big-icon" id="endIcon">🌟</div>
+            <h2 id="endTitle">Mission Complete!</h2>
+            <p id="endMessage">You completed all rounds!</p>
+            <div class="final-score" id="endScore">0</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.8rem;margin-top:1rem;">
+                <button class="btn btn-play" onclick="restartGame()"><i class="fas fa-redo"></i> Play Again</button>
+                <a href="../grade9.html" class="btn btn-secondary"><i class="fas fa-home"></i> Back to Grade 7</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN GAME -->
+    <main>
+        <div id="gameArena">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-box">
+                    <div>
+                        <div class="hud-label">Score</div>
+                        <div class="hud-value" id="scoreDisplay">0</div>
+                    </div>
+                </div>
+                <div class="hud-box">
+                    <div>
+                        <div class="hud-label">Combo</div>
+                        <div class="hud-value" id="comboValue">x1</div>
+                    </div>
+                </div>
+                <div class="hud-box" style="gap:0.3rem">
+                    <div class="hud-label" style="margin-right:0.3rem">Lives</div>
+                    <div id="livesDisplay">
+                        <span class="life-heart" id="h1">❤️</span>
+                        <span class="life-heart" id="h2">❤️</span>
+                        <span class="life-heart" id="h3">❤️</span>
+                    </div>
+                </div>
+                <div class="hud-box">
+                    <div>
+                        <div class="hud-label">Round</div>
+                        <div class="hud-value" id="roundDisplay">1/10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIFFICULTY CHIPS -->
+            <div id="diffRibbon">
+                <div class="diff-chip active" id="chip-easy">🟢 Easy</div>
+                <div class="diff-chip" id="chip-medium">🟡 Medium</div>
+                <div class="diff-chip" id="chip-hard">🔴 Hard</div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div id="progressBar">
+                <div id="progressTrack">
+                    <div id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- QUESTION PANEL -->
+            <div id="questionPanel">
+                <div id="questionLabel">☄️ Catch the word that means…</div>
+                <div id="questionText">Loading question...</div>
+            </div>
+
+            <!-- METEOR FIELD -->
+            <div id="meteorField"></div>
+        </div>
+    </main>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        // ── CURSOR ──
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // ── STARS ──
+        (function () {
+            const sf = document.getElementById('starfield');
+            for (let i = 0; i < 160; i++) {
+                const s = document.createElement('div'); s.className = 'star';
+                const sz = Math.random() * 2.5 + 0.5;
+                s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 4 + 2}s;--dl:${Math.random() * 5}s;`;
+                sf.appendChild(s);
+            }
+        })();
+
+        // ── QUESTIONS BANK ──
+        const QUESTIONS = [
+            { meaning: "energy that does not run out", correct: ["renewable", "green", "clean"], wrong: ["fossil", "limited", "dirty", "old", "finite", "coal"] },
+            { meaning: "the natural home of a plant", correct: ["habitat", "environment", "surroundings"], wrong: ["factory", "office", "street", "car", "shop", "market"] },
+            { meaning: "to watch something carefully", correct: ["observe", "monitor", "watch"], wrong: ["ignore", "forget", "neglect", "miss", "leave", "hide"] },
+            { meaning: "related to the sun", correct: ["solar", "sun-powered", "thermal"], wrong: ["wind", "lunar", "dark", "cold", "night", "electric"] },
+            { meaning: "a scientist who studies stars", correct: ["astronomer", "stargazer", "expert"], wrong: ["doctor", "farmer", "driver", "dentist", "artist", "cook"] },
+            { meaning: "to keep something safe from damage", correct: ["preserve", "protect", "save"], wrong: ["destroy", "damage", "waste", "break", "ruin", "burn"] },
+            { meaning: "variety of life in an area", correct: ["biodiversity", "variety", "mixture"], wrong: ["oneness", "sameness", "silence", "poverty", "death", "void"] },
+            { meaning: "very old or from the past", correct: ["ancient", "historical", "antique"], wrong: ["modern", "new", "recent", "fresh", "future", "young"] },
+            { meaning: "to use waste materials again", correct: ["recycle", "reuse", "reprocess"], wrong: ["waste", "throw", "dump", "bury", "burn", "spoil"] },
+            { meaning: "something that blocks progress", correct: ["obstacle", "challenge", "barrier"], wrong: ["help", "path", "opening", "support", "bridge", "easy"] },
+            { meaning: "a person who reports news", correct: ["journalist", "reporter", "correspondent"], wrong: ["singer", "player", "pilot", "nurse", "clerk", "waiter"] },
+            { meaning: "gas that causes global warming", correct: ["greenhouse", "carbon", "methane"], wrong: ["oxygen", "nitrogen", "fresh", "clean", "water", "hydrogen"] },
+        ];
+
+        // ── GAME STATE ──
+        let state = {
+            score: 0, combo: 1, lives: 3, round: 0,
+            totalRounds: 10, active: false,
+            meteors: [], spawnInterval: null,
+            currentQ: null, caughtCorrect: 0,
+            speed: 3500
+        };
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameOverScreen').style.display = 'none';
+            state = { score: 0, combo: 1, lives: 3, round: 0, totalRounds: 10, active: true, meteors: [], spawnInterval: null, currentQ: null, caughtCorrect: 0, speed: 3500 };
+            updateHUD(); updateLives();
+            nextRound();
+        }
+
+        function restartGame() { startGame(); }
+
+        function nextRound() {
+            if (state.round >= state.totalRounds) { endGame(true); return; }
+            state.round++;
+            state.caughtCorrect = 0;
+
+            // pick question
+            const q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+            state.currentQ = q;
+            document.getElementById('questionText').innerHTML = q.meaning + `<button class="tts-btn" onclick="speak('${q.meaning.replace(/'/g, "\\'")}', this)" title="Hear meaning"><i class="fas fa-volume-up"></i></button>`;
+            document.getElementById('roundDisplay').textContent = `${state.round}/${state.totalRounds}`;
+            document.getElementById('progressFill').style.width = ((state.round - 1) / state.totalRounds * 100) + '%';
+
+            // difficulty scaling
+            if (state.round <= 3) { state.speed = 3800; setDiffChips('easy'); }
+            else if (state.round <= 7) { state.speed = 2800; setDiffChips('medium'); }
+            else { state.speed = 2000; setDiffChips('hard'); }
+
+            clearField();
+            spawnMeteorWave();
+        }
+
+        function setDiffChips(d) {
+            ['easy', 'medium', 'hard'].forEach(x => {
+                document.getElementById('chip-' + x).classList.toggle('active', x === d);
+            });
+        }
+
+        function clearField() {
+            clearInterval(state.spawnInterval);
+            document.getElementById('meteorField').innerHTML = '';
+            state.meteors = [];
+        }
+
+        function spawnMeteorWave() {
+            const field = document.getElementById('meteorField');
+            const q = state.currentQ;
+            // build word list: 1 correct + 3-4 wrong
+            const correctWord = q.correct[Math.floor(Math.random() * q.correct.length)];
+            const wrongWords = [...q.wrong].sort(() => Math.random() - 0.5).slice(0, state.round <= 4 ? 3 : 4);
+            const allWords = [correctWord, ...wrongWords].sort(() => Math.random() - 0.5);
+
+            allWords.forEach((word, i) => {
+                setTimeout(() => {
+                    if (!state.active) return;
+                    spawnMeteor(word, word === correctWord, field);
+                }, i * 550);
+            });
+
+            // re-spawn after delay if round not completed
+            state.spawnInterval = setTimeout(() => {
+                if (state.active && state.caughtCorrect < 1) spawnMeteorWave();
+            }, state.speed + allWords.length * 550 + 500);
+        }
+
+        function spawnMeteor(word, isCorrect, field) {
+            const fieldW = field.offsetWidth || 860;
+            const meteor = document.createElement('div');
+            meteor.className = 'meteor';
+            const leftPct = 8 + Math.random() * 80;
+            const dur = state.speed + Math.random() * 600;
+            const drift = (Math.random() - 0.5) * 80;
+            const rot = (Math.random() - 0.5) * 8;
+            meteor.style.cssText = `left:${leftPct}%;animation-duration:${dur}ms;--drift:${drift}px;--rot:${rot}deg;`;
+            meteor.innerHTML = `
+    <div class="meteor-trail"></div>
+    <div class="meteor-rock">${word}</div>
+    <div class="meteor-sparks"></div>
+  `;
+            if (isCorrect) meteor.dataset.correct = 'true';
+            meteor.dataset.word = word;
+
+            meteor.addEventListener('click', () => catchMeteor(meteor, isCorrect, field));
+            field.appendChild(meteor);
+            state.meteors.push(meteor);
+
+            // auto-remove when off screen
+            setTimeout(() => { if (meteor.parentNode === field) field.removeChild(meteor); }, dur + 200);
+        }
+
+        function catchMeteor(meteor, isCorrect, field) {
+            if (!state.active || meteor.dataset.caught) return;
+            meteor.dataset.caught = 'true';
+            const rect = meteor.getBoundingClientRect();
+            const fieldRect = field.getBoundingClientRect();
+            const cx = rect.left - fieldRect.left + rect.width / 2;
+            const cy = rect.top - fieldRect.top + rect.height / 2;
+
+            if (meteor.parentNode === field) field.removeChild(meteor);
+
+            if (isCorrect) {
+                state.combo = Math.min(state.combo + 1, 5);
+                const pts = 10 * state.combo;
+                state.score += pts;
+                state.caughtCorrect++;
+                spawnEffect(field, cx, cy, true, pts);
+                showToast(`🎯 +${pts} pts! Great catch!`, 'good');
+                clearInterval(state.spawnInterval);
+                // short pause then next round
+                setTimeout(() => { if (state.active) nextRound(); }, 900);
+            } else {
+                state.combo = 1;
+                state.lives--;
+                updateLives();
+                spawnEffect(field, cx, cy, false, 0);
+                if (state.lives <= 0) { endGame(false); return; }
+                speak("Mistake! Careful with the words.");
+                showToast('💥 Wrong one! Watch carefully!', 'bad');
+            }
+            updateHUD();
+        }
+
+        function spawnEffect(field, x, y, good, pts) {
+            const el = document.createElement('div');
+            el.className = good ? 'sparkle-burst' : 'explode';
+            el.style.cssText = `left:${x}px;top:${y}px;`;
+            el.textContent = good ? (pts >= 30 ? '🌟' : '✨') : '💥';
+            field.appendChild(el);
+            setTimeout(() => { if (el.parentNode === field) field.removeChild(el); }, 900);
+        }
+
+        function showToast(msg, type) {
+            const t = document.getElementById('feedbackToast');
+            t.textContent = msg;
+            t.className = 'show ' + (type || '');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.className = '', 1800);
+        }
+
+        function updateHUD() {
+            document.getElementById('scoreDisplay').textContent = state.score;
+            document.getElementById('comboValue').textContent = 'x' + state.combo;
+        }
+
+        function updateLives() {
+            [1, 2, 3].forEach(i => {
+                document.getElementById('h' + i).classList.toggle('lost', i > state.lives);
+            });
+        }
+
+        function endGame(success) {
+            state.active = false;
+            clearField();
+            const win = success && state.lives > 0;
+            const endMsg = win ? "Outstanding mission! You captured the universe's vocabulary." : "Mission failed! The meteors were too many. Try again!";
+            speak(win ? "Mission complete! " + endMsg : "Game over! " + endMsg);
+            const screen = document.getElementById('gameOverScreen');
+            document.getElementById('endIcon').textContent = win ? '🏆' : '💥';
+            document.getElementById('endTitle').textContent = win ? 'Victory!' : 'Game Over';
+            document.getElementById('endMessage').textContent = endMsg;
+            document.getElementById('endScore').textContent = state.score + ' pts';
+            screen.style.display = 'flex';
+            document.getElementById('progressFill').style.width = '100%';
+        }
+    </script>
+</body>
+
+</html>

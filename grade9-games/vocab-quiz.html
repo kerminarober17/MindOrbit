@@ -1,0 +1,961 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Word Planet Duel 🪐 — Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --starlight: #4895ef;
+            --planet-orange: #ff7e5f;
+            --comet: #f8961e;
+            --success: #00f5d4;
+            --danger: #f94144;
+            --p1: #4895ef;
+            --p2: #ff7e5f;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0f2e 0%, #1c1f4d 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .space-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #fff 0%, #a855f7 35%, #ff7e5f 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px 10px rgba(168, 85, 247, 0.4);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            mix-blend-mode: screen;
+            opacity: 0;
+        }
+
+        .space-cursor.active {
+            opacity: 1;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 3s) ease-in-out infinite var(--dl, 0s);
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3);
+            }
+        }
+
+        .game-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            transform: translateX(-3px);
+        }
+
+        .game-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+        }
+
+        .game-title span {
+            color: var(--planet-orange);
+        }
+
+        .round-display {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .game-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* SCOREBOARD */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 32px;
+            padding: 1rem 1.5rem;
+        }
+
+        .player-score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.8rem;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            transition: all 0.2s;
+        }
+
+        .player-score.p1 {
+            border-color: rgba(72, 149, 239, 0.4);
+        }
+
+        .player-score.p2 {
+            border-color: rgba(255, 126, 95, 0.4);
+        }
+
+        .player-score.winning {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.6) !important;
+        }
+
+        .astronaut {
+            font-size: 2rem;
+        }
+
+        .player-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+        }
+
+        .p1 .player-name {
+            color: var(--p1);
+        }
+
+        .p2 .player-name {
+            color: var(--p2);
+        }
+
+        .score-num {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .p1 .score-num {
+            color: var(--p1);
+        }
+
+        .p2 .score-num {
+            color: var(--p2);
+        }
+
+        .progress-bar-wrap {
+            height: 8px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .p1 .progress-bar {
+            background: linear-gradient(90deg, var(--p1), #7ec8ff);
+        }
+
+        .p2 .progress-bar {
+            background: linear-gradient(90deg, var(--p2), #ffb89a);
+        }
+
+        .vs-panel {
+            text-align: center;
+        }
+
+        .vs-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .round-counter {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        /* TIMER */
+        .timer-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .timer-ring {
+            position: relative;
+            width: 70px;
+            height: 70px;
+        }
+
+        .timer-ring svg {
+            transform: rotate(-90deg);
+            width: 70px;
+            height: 70px;
+        }
+
+        .timer-bg {
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 6;
+            fill: none;
+        }
+
+        .timer-fill {
+            stroke: var(--success);
+            stroke-width: 6;
+            fill: none;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.9s linear;
+            stroke-dasharray: 188.5;
+        }
+
+        .timer-num {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+        }
+
+        /* SPLIT SCREEN DUEL LAYOUT */
+        .split-duel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .duel-side {
+            flex: 1;
+            min-width: 280px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            border: 1px solid var(--glass-border);
+            padding: 1.8rem 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .side-p1 {
+            border-top: 4px solid var(--p1);
+        }
+
+        .side-p2 {
+            border-top: 4px solid var(--p2);
+        }
+
+        .side-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+
+        .side-avatar {
+            font-size: 1.8rem;
+        }
+
+        .side-word {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .big-word-side {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+
+        .word-sentence-side {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .word-category-side {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.3rem;
+        }
+
+        .side-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .side-opt {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.15s;
+            font-weight: 500;
+        }
+
+        .side-opt:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .side-opt.disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .side-opt.correct-highlight {
+            background: rgba(0, 245, 212, 0.25);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .side-opt.wrong-highlight {
+            background: rgba(249, 65, 68, 0.25);
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: line-through;
+        }
+
+        .opt-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            font-weight: bold;
+        }
+
+        .side-status {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .banner-msg {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.6rem;
+            border-radius: 30px;
+        }
+
+        /* FEEDBACK OVERLAY & VICTORY */
+        .feedback-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.2s;
+        }
+
+        .feedback-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .feedback-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 32px;
+            background: linear-gradient(135deg, #0a0f2e, #141a3a);
+            border: 1px solid var(--glass-border);
+            max-width: 440px;
+            width: 90%;
+        }
+
+        .next-btn {
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--comet), var(--primary));
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .victory-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.5s;
+        }
+
+        .victory-screen.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .victory-card {
+            text-align: center;
+            padding: 2.5rem;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #0a0f2e, #1c1f4d);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .trophy {
+            font-size: 4rem;
+            animation: bounce 1s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-12px);
+            }
+        }
+
+        .victory-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin: 0.5rem 0;
+        }
+
+        .final-scores {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .final-score-box {
+            padding: 1rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .play-again-btn,
+        .home-btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0.5rem;
+            border: none;
+        }
+
+        .play-again-btn {
+            background: linear-gradient(135deg, #ffd700, #f8961e);
+            color: #0a0f2e;
+        }
+
+        .home-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        /* START SCREEN */
+        .start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(14px);
+        }
+
+        .start-card {
+            text-align: center;
+            background: rgba(10, 15, 46, 0.98);
+            padding: 2rem;
+            border-radius: 40px;
+            max-width: 600px;
+            border: 1px solid var(--glass-border);
+            width: 90%;
+        }
+
+        .rules-list {
+            text-align: left;
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--comet), var(--primary));
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: #c084fc;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 780px) {
+            .split-duel {
+                flex-direction: column;
+            }
+
+            .scoreboard {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .vs-panel {
+                display: none;
+            }
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confettiFall var(--dur, 3s) ease-out forwards;
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="space-cursor" id="spaceCursor"></div>
+    <div class="stars" id="stars"></div>
+
+    <div class="start-screen" id="startScreen">
+        <div class="start-card">
+            <div class="start-icon">🪐</div>
+            <h1 class="start-title">Word Planet Duel</h1>
+            <p class="start-sub">Split-screen click battle! Two players compete to match the word with the correct
+                meaning.</p>
+            <ul class="rules-list">
+                <li>📖 Both sides see the SAME word & 4 possible meanings.</li>
+                <li>🖱️ <strong>Click</strong> on your answer (left side = Player 1, right side = Player 2).</li>
+                <li>⚡ The FIRST correct click wins the round and gets +1 point!</li>
+                <li>❌ Wrong click = no point, but opponent can still answer (if time remains).</li>
+                <li>🏆 First to <strong style="color:#ffd700">5 points</strong> becomes the Word Planet Champion!</li>
+            </ul>
+            <button class="start-btn" onclick="startGame()">🚀 Launch Planet Duel</button>
+        </div>
+    </div>
+
+    <header class="game-header">
+        <a href="#" class="back-btn" onclick="location.href='grade9.html'"><i class="fas fa-arrow-left"></i> Back</a>
+        <div class="game-title">Word Planet <span>Duel</span> • Split</div>
+        <div class="round-display">Round <strong id="roundNum">1</strong> / 10</div>
+    </header>
+
+    <div class="game-wrapper">
+        <div class="scoreboard">
+            <div class="player-score p1" id="p1Panel">
+                <div class="astronaut">👨‍🚀</div>
+                <div class="player-name">Player 1</div>
+                <div class="score-num" id="score1">0</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="bar1" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="vs-panel">
+                <div class="vs-text">VS</div>
+                <div class="round-counter" id="roundCounter">Round 1</div>
+            </div>
+            <div class="player-score p2" id="p2Panel">
+                <div class="astronaut">👩‍🚀</div>
+                <div class="player-name">Player 2</div>
+                <div class="score-num" id="score2">0</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="bar2" style="width:0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timer-wrap">
+            <div class="timer-ring"><svg viewBox="0 0 80 80">
+                    <circle class="timer-bg" cx="40" cy="40" r="35" />
+                    <circle class="timer-fill" id="timerCircle" cx="40" cy="40" r="35" />
+                </svg>
+                <div class="timer-num" id="timerNum">12</div>
+            </div>
+        </div>
+
+        <div class="split-duel" id="splitDuelContainer"></div>
+        <div class="banner-msg" id="bannerMsg">💡 Both players: click the correct meaning! First correct wins the round.
+        </div>
+    </div>
+
+    <div class="feedback-overlay" id="feedbackOverlay">
+        <div class="feedback-card">
+            <div class="feedback-emoji" id="feedbackEmoji">🎉</div>
+            <div class="feedback-title" id="feedbackTitle">Great!</div>
+            <div class="feedback-sub" id="feedbackSub"></div><button class="next-btn" id="nextBtn"
+                onclick="nextRound()">Next Word →</button>
+        </div>
+    </div>
+    <div class="victory-screen" id="victoryScreen">
+        <div class="victory-card">
+            <div class="trophy">🏆</div>
+            <div class="victory-title" id="victoryTitle">Player 1 Wins!</div>
+            <div class="victory-sub" id="victorySub">Word Planet Champion!</div>
+            <div class="final-scores">
+                <div class="final-score-box">
+                    <div style="color:var(--p1)">👨‍🚀 Player 1</div>
+                    <div style="font-size:2rem;font-weight:700" id="finalScore1">0</div>
+                </div>
+                <div class="final-score-box">
+                    <div style="color:var(--p2)">👩‍🚀 Player 2</div>
+                    <div style="font-size:2rem;font-weight:700" id="finalScore2">0</div>
+                </div>
+            </div><button class="play-again-btn" onclick="restartGame()">🔄 Play Again</button><button class="home-btn"
+                onclick="location.href='../grade9.html'">🏠 Hub</button>
+        </div>
+    </div>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        // stars & cursor
+        (function () { const c = document.getElementById('stars'); for (let i = 0; i < 180; i++) { const s = document.createElement('div'); s.className = 'star'; const sz = Math.random() * 3 + 1; s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 4 + 2}s;--dl:${Math.random() * 5}s;`; c.appendChild(s); } })();
+        const cursor = document.getElementById('spaceCursor');
+        document.addEventListener('mousemove', e => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; cursor.classList.add('active'); });
+        document.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+
+        // vocabulary data (10 questions)
+        const questions = [
+            { word: "HABITAT", category: "Noun", sentence: "The rainforest is a natural habitat for many rare animals.", correct: "The natural home of a plant or animal", opts: ["A type of tall building", "The natural home of a plant or animal", "A scientific experiment", "A space station"], planet: "🌍" },
+            { word: "RENEWABLE", category: "Adjective", sentence: "Solar and wind power are examples of renewable energy.", correct: "Energy that comes from natural sources and does not run out", opts: ["Energy that causes pollution", "Very expensive and rare energy", "Energy that comes from natural sources and does not run out", "Old ways of making power"], planet: "☀️" },
+            { word: "SATELLITE", category: "Noun", sentence: "The moon is a natural satellite of the Earth.", correct: "An object that moves around a larger object in space", opts: ["A very fast airplane", "An object that moves around a larger object in space", "A deep hole in the ground", "A type of powerful telescope"], planet: "🛰️" },
+            { word: "POLLUTION", category: "Noun", sentence: "Air pollution can be very dangerous for people with asthma.", correct: "Damage caused to water, air, or land by harmful things", opts: ["The act of planting trees", "Damage caused to water, air, or land by harmful things", "A type of clean energy", "A beautiful natural park"], planet: "🌫️" },
+            { word: "SUSTAINABLE", category: "Adjective", sentence: "We need sustainable ways to produce food for the future.", correct: "Able to continue for a long time without damaging the environment", opts: ["Something that breaks easily", "Able to continue for a long time without damaging the environment", "Very loud and noisy", "Related to ancient history"], planet: "♻️" },
+            { word: "ASTRONOMER", category: "Noun", sentence: "The astronomer spent the night looking at distant galaxies.", correct: "A scientist who studies stars, planets, and space", opts: ["A person who writes newspapers", "A person who fixes cars", "A scientist who studies stars, planets, and space", "Someone who studies ancient buildings"], planet: "🔭" },
+            { word: "JOURNALIST", category: "Noun", sentence: "The journalist interviewed the famous scientist.", correct: "A person who collects and reports news", opts: ["A person who collects and reports news", "A person who travels to space", "Someone who works in a laboratory", "A professional athlete"], planet: "📰" },
+            { word: "ARTIFACT", category: "Noun", sentence: "The museum has a collection of ancient Egyptian artifacts.", correct: "An object made by a human being, typically of historical interest", opts: ["A modern computer", "A very fast sports car", "An object made by a human being, typically of historical interest", "A dangerous chemical"], planet: "🏺" },
+            { word: "PRESERVE", category: "Verb", sentence: "It is important to preserve our historical monuments.", correct: "To keep something in its original state or in good condition", opts: ["To destroy something", "To keep something in its original state or in good condition", "To build something new", "To ignore something old"], planet: "🛡️" },
+            { word: "BIODIVERSITY", category: "Noun", sentence: "The biodiversity of the coral reef is amazing.", correct: "The variety of all the different kinds of plants and animals", opts: ["A single type of tree", "The variety of all the different kinds of plants and animals", "The study of math", "A journey to the moon"], planet: "🦋" }
+        ];
+
+        let shuffled = [...questions].sort(() => Math.random() - 0.5);
+        let state = { score1: 0, score2: 0, round: 0, roundActive: true, timer: null, timerLeft: 12, totalRounds: 10, winScore: 5 };
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            speak("Word Planet Duel! Two players, one screen. First to click the correct meaning wins the round. First to 5 points wins!");
+            loadSplitRound();
+        }
+
+        function loadSplitRound() {
+            if (state.timer) clearInterval(state.timer);
+            state.roundActive = true;
+            state.timerLeft = 12;
+            const q = shuffled[state.round % shuffled.length];
+            document.getElementById('roundNum').innerText = state.round + 1;
+            document.getElementById('roundCounter').innerText = `Round ${state.round + 1}`;
+            updateTimerDisplay();
+            state.timer = setInterval(() => {
+                if (!state.roundActive) return;
+                state.timerLeft--;
+                updateTimerDisplay();
+                if (state.timerLeft <= 0) {
+                    clearInterval(state.timer);
+                    if (state.roundActive) timeUpResolve(q);
+                }
+            }, 1000);
+
+            const container = document.getElementById('splitDuelContainer');
+            container.innerHTML = '';
+            for (let p = 1; p <= 2; p++) {
+                const side = document.createElement('div');
+                side.className = `duel-side side-p${p}`;
+                side.dataset.player = p;
+                const avatar = p === 1 ? '👨‍🚀' : '👩‍🚀';
+                const colorStyle = p === 1 ? 'var(--p1)' : 'var(--p2)';
+                side.innerHTML = `
+                <div class="side-header"><span class="side-avatar">${avatar} Player ${p}</span><span class="side-badge" style="color:${colorStyle}">CLICK YOUR ANSWER</span></div>
+                <div class="side-word"><div class="big-word-side">${q.word}<button class="tts-btn" onclick="speak('${q.word.replace(/'/g, "\\'")}', this)"><i class="fas fa-volume-up"></i></button></div><div class="word-sentence-side">${q.sentence}</div><div class="word-category-side">${q.category}</div></div>
+                <div class="side-options" id="options-${p}"></div>
+                <div class="side-status" id="status-${p}">⚡ waiting...</div>
+            `;
+                container.appendChild(side);
+                const optsDiv = side.querySelector(`.side-options`);
+                const optsShuffled = [...q.opts].sort(() => Math.random() - 0.5);
+                optsShuffled.forEach((opt, idx) => {
+                    const optDiv = document.createElement('div');
+                    optDiv.className = 'side-opt';
+                    optDiv.dataset.optVal = opt;
+                    optDiv.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span><button class="tts-btn" onclick="event.stopPropagation(); speak('${opt.replace(/'/g, "\\'")}', this)"><i class="fas fa-volume-up"></i></button>`;
+                    optDiv.addEventListener('click', (e) => { e.stopPropagation(); if (state.roundActive) handlePlayerAnswer(p, opt, optDiv, q); });
+                    optsDiv.appendChild(optDiv);
+                });
+            }
+            document.getElementById('bannerMsg').innerHTML = '💡 First correct click wins the round! Click the meaning on YOUR side.';
+        }
+
+        function handlePlayerAnswer(player, chosen, optElement, q) {
+            if (!state.roundActive) return;
+            const isCorrect = (chosen === q.correct);
+            const sideDiv = document.querySelector(`.duel-side[data-player="${player}"]`);
+            const allOpts = sideDiv.querySelectorAll('.side-opt');
+            const statusSpan = sideDiv.querySelector(`.side-status`);
+
+            if (isCorrect) {
+                state.roundActive = false;
+                clearInterval(state.timer);
+                allOpts.forEach(opt => opt.classList.add('disabled'));
+                optElement.classList.add('correct-highlight');
+                statusSpan.innerHTML = '✅ CORRECT! +1 POINT!';
+                if (player === 1) state.score1++;
+                else state.score2++;
+                updateScores();
+                showRoundResult(player, q.correct, q.word);
+            } else {
+                optElement.classList.add('wrong-highlight');
+                optElement.classList.add('disabled');
+                statusSpan.innerHTML = '❌ Wrong! Try another option.';
+                // check if all options on this side are disabled
+                const remaining = Array.from(allOpts).filter(opt => !opt.classList.contains('disabled'));
+                if (remaining.length === 0) statusSpan.innerHTML = '❌ No options left! No points.';
+            }
+        }
+
+        function showRoundResult(winnerPlayer, correctAnswer, word) {
+            const overlay = document.getElementById('feedbackOverlay');
+            const emoji = winnerPlayer === 1 ? '🔵' : '🟠';
+            document.getElementById('feedbackEmoji').innerHTML = '🏆';
+            document.getElementById('feedbackTitle').innerHTML = `${emoji} Player ${winnerPlayer} wins the round!`;
+            document.getElementById('feedbackSub').innerHTML = `"${word}" means: <strong style="color:var(--success)">${correctAnswer}</strong><br>+1 point!`;
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.innerText = (state.score1 >= state.winScore || state.score2 >= state.winScore) ? '🏆 See Final Results' : 'Next Word →';
+            overlay.classList.add('show');
+            speak(`Player ${winnerPlayer} scores! The correct meaning is ${correctAnswer}`);
+            document.getElementById('bannerMsg').innerHTML = `🏆 Player ${winnerPlayer} answered first! +1 point.`;
+        }
+
+        function timeUpResolve(q) {
+            if (!state.roundActive) return;
+            state.roundActive = false;
+            const correctAnswer = q.correct;
+            document.getElementById('feedbackEmoji').innerHTML = '⏰';
+            document.getElementById('feedbackTitle').innerHTML = `Time's Up!`;
+            document.getElementById('feedbackSub').innerHTML = `Nobody answered in time.<br>Correct meaning: <strong style="color:var(--success)">${correctAnswer}</strong><br>No points this round.`;
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.innerText = (state.score1 >= state.winScore || state.score2 >= state.winScore) ? '🏆 See Final Results' : 'Next Word →';
+            document.getElementById('feedbackOverlay').classList.add('show');
+            document.getElementById('bannerMsg').innerHTML = `⏰ Time's up! The correct meaning was: "${correctAnswer}". Next round.`;
+            speak(`Time's up. The correct answer was ${correctAnswer}`);
+            document.querySelectorAll('.side-opt').forEach(opt => opt.classList.add('disabled'));
+        }
+
+        function nextRound() {
+            document.getElementById('feedbackOverlay').classList.remove('show');
+            if (state.score1 >= state.winScore || state.score2 >= state.winScore) {
+                showVictory();
+                return;
+            }
+            state.round++;
+            loadSplitRound();
+        }
+
+        function updateScores() {
+            document.getElementById('score1').innerText = state.score1;
+            document.getElementById('score2').innerText = state.score2;
+            const percent1 = Math.min(100, (state.score1 / state.winScore) * 100);
+            const percent2 = Math.min(100, (state.score2 / state.winScore) * 100);
+            document.getElementById('bar1').style.width = percent1 + '%';
+            document.getElementById('bar2').style.width = percent2 + '%';
+            const p1panel = document.getElementById('p1Panel'), p2panel = document.getElementById('p2Panel');
+            p1panel.classList.remove('winning'); p2panel.classList.remove('winning');
+            if (state.score1 > state.score2) p1panel.classList.add('winning');
+            else if (state.score2 > state.score1) p2panel.classList.add('winning');
+        }
+
+        function updateTimerDisplay() {
+            const circle = document.getElementById('timerCircle');
+            const num = document.getElementById('timerNum');
+            const circumference = 220;
+            const offset = circumference - (state.timerLeft / 12) * circumference;
+            circle.style.strokeDashoffset = offset;
+            num.textContent = state.timerLeft;
+            if (state.timerLeft <= 3) { circle.style.stroke = '#f94144'; num.style.color = '#f94144'; }
+            else if (state.timerLeft <= 6) { circle.style.stroke = '#f8961e'; num.style.color = '#f8961e'; }
+            else { circle.style.stroke = 'var(--success)'; num.style.color = '#fff'; }
+        }
+
+        function showVictory() {
+            const winner = state.score1 >= state.winScore ? 1 : 2;
+            document.getElementById('victoryTitle').innerHTML = `Player ${winner} Wins! ${winner === 1 ? '👨‍🚀' : '👩‍🚀'}`;
+            document.getElementById('victorySub').innerHTML = winner === 1 ? 'Word Planet Champion of the Galaxy!' : 'Star Vocabulary Master!';
+            document.getElementById('finalScore1').innerHTML = state.score1;
+            document.getElementById('finalScore2').innerHTML = state.score2;
+            document.getElementById('victoryScreen').classList.add('show');
+            launchConfetti();
+            speak(`Game over! Player ${winner} wins the Word Planet Duel!`);
+        }
+
+        function launchConfetti() {
+            const colors = ['#ffd700', '#a855f7', '#4895ef', '#ff7e5f', '#00f5d4', '#f8961e'];
+            for (let i = 0; i < 60; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti-piece';
+                c.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};--dur:${2 + Math.random() * 2}s;--del:${Math.random() * 1.5}s;`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 4000);
+            }
+        }
+
+        function restartGame() {
+            shuffled = [...questions].sort(() => Math.random() - 0.5);
+            state = { score1: 0, score2: 0, round: 0, roundActive: true, timer: null, timerLeft: 12, totalRounds: 10, winScore: 5 };
+            document.getElementById('victoryScreen').classList.remove('show');
+            document.getElementById('feedbackOverlay').classList.remove('show');
+            updateScores();
+            loadSplitRound();
+        }
+
+        window.startGame = startGame; window.nextRound = nextRound; window.restartGame = restartGame;
+        window.speak = speak;
+    </script>
+</body>
+
+</html>

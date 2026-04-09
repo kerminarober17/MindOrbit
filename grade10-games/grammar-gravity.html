@@ -1,0 +1,1013 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Gravity ðŸŒŒ â€” Learniverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #03071a;
+            --deep: #060d28;
+            --teal: #06d6a0;
+            --blue: #118ab2;
+            --gold: #ffd166;
+            --pink: #ef476f;
+            --white: #f0f8ff;
+            --slot-bg: rgba(6, 214, 160, 0.08);
+            --slot-border: rgba(6, 214, 160, 0.35);
+            --word-bg: rgba(17, 138, 178, 0.25);
+            --word-border: rgba(17, 138, 178, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            cursor: none;
+            user-select: none;
+        }
+
+        /* CURSOR */
+        #cur {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, #06d6a0 50%, transparent 100%);
+            box-shadow: 0 0 14px 5px rgba(6, 214, 160, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform .1s;
+        }
+
+        #cur.grabbing {
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+
+        /* STARS */
+        #sf {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .st {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: tw var(--d, 4s) infinite var(--dl, 0s);
+        }
+
+        @keyframes tw {
+
+            0%,
+            100% {
+                opacity: .1
+            }
+
+            50% {
+                opacity: .8
+            }
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(3, 7, 26, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(6, 214, 160, 0.15);
+            padding: .75rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.45rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--teal);
+        }
+
+        .back {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            color: rgba(255, 255, 255, .55);
+            text-decoration: none;
+            font-size: .9rem;
+            transition: color .2s;
+        }
+
+        .back:hover {
+            color: var(--teal);
+        }
+
+        /* HUD */
+        #hud {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            width: 100%;
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: .7rem 1.5rem;
+            background: rgba(3, 7, 26, 0.7);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(6, 214, 160, 0.08);
+            flex-wrap: wrap;
+        }
+
+        .hb {
+            background: rgba(6, 214, 160, 0.07);
+            border: 1px solid rgba(6, 214, 160, 0.2);
+            border-radius: 12px;
+            padding: .35rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .hb-label {
+            font-size: .65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, .4);
+        }
+
+        .hb-val {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.25rem;
+            color: #fff;
+            line-height: 1;
+        }
+
+        #timerVal {
+            color: var(--gold);
+        }
+
+        #scoreVal {
+            color: var(--teal);
+        }
+
+        #accVal {
+            color: var(--pink);
+        }
+
+        /* LEVEL DOTS */
+        .ldots {
+            display: flex;
+            gap: .35rem;
+            align-items: center;
+        }
+
+        .ldot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .15);
+            transition: all .4s;
+        }
+
+        .ldot.done {
+            background: var(--teal);
+            box-shadow: 0 0 8px var(--teal);
+        }
+
+        .ldot.cur {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+            animation: dotPulse 1s infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.3)
+            }
+        }
+
+        /* ARENA */
+        #arena {
+            position: fixed;
+            top: 120px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        /* INSTRUCTION STRIP */
+        #instruction {
+            position: absolute;
+            top: .8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 214, 160, 0.1);
+            border: 1px solid rgba(6, 214, 160, 0.25);
+            border-radius: 50px;
+            padding: .4rem 1.4rem;
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .7);
+            white-space: nowrap;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* SENTENCE SLOT ZONE */
+        #slotZone {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: .55rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 10;
+            max-width: 90%;
+        }
+
+        .slot {
+            min-width: 80px;
+            height: 46px;
+            background: var(--slot-bg);
+            border: 2px dashed var(--slot-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .3);
+            transition: all .25s;
+            position: relative;
+        }
+
+        .slot.occupied {
+            background: rgba(17, 138, 178, 0.2);
+            border: 2px solid rgba(17, 138, 178, 0.5);
+            color: #fff;
+        }
+
+        .slot.correct {
+            background: rgba(6, 214, 160, 0.2);
+            border: 2px solid var(--teal);
+            color: var(--teal);
+            animation: slotGlow .5s ease;
+        }
+
+        .slot.wrong-flash {
+            background: rgba(239, 71, 111, 0.15);
+            border-color: var(--pink);
+        }
+
+        .slot.over {
+            background: rgba(6, 214, 160, 0.12);
+            border-color: var(--teal);
+        }
+
+        @keyframes slotGlow {
+            0% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.08)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        /* FLOATING WORD */
+        .word-tile {
+            position: absolute;
+            background: var(--word-bg);
+            border: 1.5px solid var(--word-border);
+            border-radius: 12px;
+            padding: .45rem 1rem;
+            font-size: .95rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: grab;
+            z-index: 20;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .35), 0 0 12px rgba(17, 138, 178, .2);
+            transition: box-shadow .2s, border-color .2s;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+        }
+
+        .word-tile:hover {
+            box-shadow: 0 4px 28px rgba(6, 214, 160, .35), 0 0 18px rgba(6, 214, 160, .2);
+            border-color: rgba(6, 214, 160, .7);
+        }
+
+        .word-tile.dragging {
+            opacity: .85;
+            cursor: grabbing;
+            z-index: 30;
+            border-color: var(--teal);
+            box-shadow: 0 8px 40px rgba(6, 214, 160, .4);
+        }
+
+        .word-tile.correct-lock {
+            background: rgba(6, 214, 160, .2);
+            border-color: var(--teal);
+            color: var(--teal);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .word-tile.used {
+            opacity: .25;
+            pointer-events: none;
+        }
+
+        /* SENTENCE CORRECT BANNER */
+        #correctBanner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(.7);
+            background: rgba(6, 214, 160, .15);
+            border: 2px solid var(--teal);
+            border-radius: 20px;
+            padding: 1.2rem 2.5rem;
+            text-align: center;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0;
+            transition: all .4s cubic-bezier(.175, .885, .32, 1.275);
+        }
+
+        #correctBanner.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        #correctBanner h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: var(--teal);
+            margin-bottom: .3rem;
+        }
+
+        #correctBanner p {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .65);
+        }
+
+        /* FLOATING PARTICLES on correct */
+        .spark {
+            position: absolute;
+            pointer-events: none;
+            z-index: 40;
+            font-size: 1.2rem;
+            animation: sparkFly .8s ease forwards;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                opacity: 1;
+                transform: scale(.5) translate(0, 0)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.5) translate(var(--sx, 20px), var(--sy, -40px))
+            }
+        }
+
+        /* SCREENS */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(3, 7, 26, .97);
+            backdrop-filter: blur(8px);
+            padding: 1.5rem;
+        }
+
+        .sbox {
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            background: rgba(6, 214, 160, .05);
+            border: 1px solid rgba(6, 214, 160, .25);
+            border-radius: 28px;
+            padding: 2.8rem 2.2rem;
+        }
+
+        .sbox .ico {
+            font-size: 4.5rem;
+            margin-bottom: .8rem;
+        }
+
+        .sbox h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            margin-bottom: .5rem;
+        }
+
+        .sbox p {
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .sbox .fscore {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin: .3rem 0;
+        }
+
+        .btnP {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: .8rem 2rem;
+            border-radius: 50px;
+            font-size: .98rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #06d6a0, #118ab2);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(6, 214, 160, .35);
+            transition: all .25s;
+        }
+
+        .btnP:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px rgba(6, 214, 160, .5);
+        }
+
+        .btnS {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .7rem 1.8rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, .07);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .15);
+            font-size: .9rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .btnS:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(3, 7, 26, .97);
+            border-radius: 50px;
+            padding: .6rem 1.8rem;
+            font-weight: 600;
+            font-size: .98rem;
+            border: 1px solid rgba(255, 255, 255, .1);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            transition: all .3s;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-8px);
+        }
+
+        #toast.good {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        #toast.bad {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+        /* TTS */
+        .tts-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(6, 214, 160, .35);
+            background: rgba(6, 214, 160, .1);
+            color: var(--teal);
+            cursor: pointer;
+            transition: all .25s ease;
+            font-size: .8rem;
+            margin-left: 0.6rem;
+            vertical-align: middle;
+            pointer-events: auto;
+        }
+
+        .tts-btn:hover {
+            background: rgba(6, 214, 160, .2);
+            transform: scale(1.1);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(6, 214, 160, .3);
+            animation: pulse-glow 0.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from {
+                box-shadow: 0 0 5px rgba(6, 214, 160, .4)
+            }
+
+            to {
+                box-shadow: 0 0 14px rgba(6, 214, 160, .8)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cur"></div>
+    <div id="sf"></div>
+    <div id="toast"></div>
+
+    <!-- START SCREEN -->
+    <div class="screen" id="startScreen">
+        <div class="sbox">
+            <div class="ico">ðŸŒŒ</div>
+            <h2>Grammar Gravity</h2>
+            <p>Words float freely in zero gravity!<br>Drag them into the correct order to build a proper
+                sentence.<br>Complete all 8 levels to master the galaxy.</p>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:.8rem;">
+                <button class="btnP" onclick="startGame()"><i class="fas fa-rocket"></i> Begin Mission</button>
+                <a href="../grade10.html" class="btnS"><i class="fas fa-arrow-left"></i> Back to Grade 10</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div class="screen" id="endScreen" style="display:none">
+        <div class="sbox">
+            <div class="ico" id="endIco">ðŸ†</div>
+            <h2 id="endTitle">Mission Complete!</h2>
+            <div class="fscore" id="endScore">0 pts</div>
+            <p id="endMsg">All sentences aligned perfectly!</p>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:.5rem;">
+                <button class="btnP" onclick="startGame()"><i class="fas fa-redo"></i> Play Again</button>
+                <a href="../grade10.html" class="btnS"><i class="fas fa-home"></i> Back to Grade 10</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="nav">
+            <a href="../index.html" class="logo"><i class="fas fa-rocket"></i> Learniverse</a>
+            <a href="../grade10.html" class="back"><i class="fas fa-arrow-left"></i> Back to Grade 10</a>
+        </div>
+    </header>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hb">
+            <div class="hb-label">Score</div>
+            <div class="hb-val" id="scoreVal">0</div>
+        </div>
+        <div class="hb">
+            <div class="hb-label">Level</div>
+            <div class="hb-val" id="levelVal">1/8</div>
+        </div>
+        <div class="hb">
+            <div class="hb-label">Progress</div>
+            <div class="ldots" id="ldots"></div>
+        </div>
+        <div class="hb">
+            <div class="hb-label">Accuracy</div>
+            <div class="hb-val" id="accVal">100%</div>
+        </div>
+        <div class="hb">
+            <div class="hb-label">Time</div>
+            <div class="hb-val" id="timerVal">45</div>
+        </div>
+    </div>
+
+    <!-- ARENA -->
+    <div id="arena">
+        <div id="instruction">â˜ï¸ Drag each word into the correct slot below to form the sentence</div>
+        <div id="correctBanner">
+            <h3 id="bannerMsg">Perfect Alignment! âœ¨</h3>
+            <p id="bannerSub">+10 pts Â· Next level loadingâ€¦</p>
+        </div>
+        <div id="slotZone"></div>
+    </div>
+
+    <script>
+        // TTS
+        function speak(text, btn) {
+            window.speechSynthesis.cancel();
+            if (btn && btn.classList.contains('speaking')) { btn.classList.remove('speaking'); return; }
+            document.querySelectorAll('.tts-btn.speaking').forEach(b => b.classList.remove('speaking'));
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 1.0; u.pitch = 1; u.lang = 'en-US';
+            if (btn) { btn.classList.add('speaking'); u.onend = () => btn.classList.remove('speaking'); u.onerror = () => btn.classList.remove('speaking'); }
+            window.speechSynthesis.speak(u);
+        }
+
+        // CURSOR
+        const cur = document.getElementById('cur');
+        document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+        document.addEventListener('mousedown', () => cur.classList.add('grabbing'));
+        document.addEventListener('mouseup', () => cur.classList.remove('grabbing'));
+
+        // STARS
+        (() => {
+            const sf = document.getElementById('sf');
+            for (let i = 0; i < 170; i++) {
+                const s = document.createElement('div'); s.className = 'st';
+                const z = Math.random() * 2.5 + .4;
+                s.style.cssText = `width:${z}px;height:${z}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;--d:${Math.random() * 5 + 2}s;--dl:${Math.random() * 6}s;`;
+                sf.appendChild(s);
+            }
+        })();
+
+        // LEVELS
+        const LEVELS = [
+            { sentence: ['She', 'is', 'reading', 'a', 'book'], pts: 10, time: 40 },
+            { sentence: ['The', 'cat', 'sat', 'on', 'the', 'mat'], pts: 12, time: 42 },
+            { sentence: ['They', 'went', 'to', 'the', 'market'], pts: 12, time: 40 },
+            { sentence: ['He', 'can', 'run', 'very', 'fast'], pts: 14, time: 38 },
+            { sentence: ['The', 'students', 'were', 'excited', 'today'], pts: 15, time: 36 },
+            { sentence: ['She', 'has', 'never', 'been', 'to', 'space'], pts: 16, time: 34 },
+            { sentence: ['The', 'rocket', 'launched', 'into', 'the', 'sky'], pts: 18, time: 32 },
+            { sentence: ['Grammar', 'helps', 'us', 'communicate', 'clearly'], pts: 20, time: 30 },
+        ];
+
+        let G = { score: 0, level: 0, attempts: 0, correct: 0, timer: 0, timerID: null, active: false, tiles: [], slots: [], wrongAttempts: 0 };
+        let drag = { tile: null, startX: 0, startY: 0, offX: 0, offY: 0 };
+
+        function startGame() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('endScreen').style.display = 'none';
+            G = { score: 0, level: 0, attempts: 0, correct: 0, timer: 0, timerID: null, active: true, tiles: [], slots: [], wrongAttempts: 0 };
+            buildDots();
+            loadLevel();
+        }
+
+        function buildDots() {
+            const c = document.getElementById('ldots');
+            c.innerHTML = '';
+            LEVELS.forEach((_, i) => {
+                const d = document.createElement('div');
+                d.className = 'ldot' + (i === 0 ? ' cur' : '');
+                d.id = 'ld' + i; c.appendChild(d);
+            });
+        }
+        function updateDots() {
+            LEVELS.forEach((_, i) => {
+                const d = document.getElementById('ld' + i);
+                if (!d) return;
+                d.className = 'ldot' + (i < G.level ? ' done' : i === G.level ? ' cur' : '');
+            });
+        }
+
+        function loadLevel() {
+            if (G.level >= LEVELS.length) { endGame(); return; }
+            const lv = LEVELS[G.level];
+            G.active = true;
+            G.wrongAttempts = 0;
+            clearInterval(G.timerID);
+            G.timer = lv.time;
+            document.getElementById('timerVal').textContent = G.timer;
+            document.getElementById('levelVal').textContent = `${G.level + 1}/${LEVELS.length}`;
+            updateDots();
+            hideBanner();
+            clearArena();
+            buildSlots(lv.sentence);
+            spawnWords(lv.sentence);
+            const fullText = lv.sentence.join(' ');
+            document.getElementById('instruction').innerHTML = `â˜ï¸ Form: <strong style="color:var(--teal)">${fullText}</strong> <button class="tts-btn" onclick="speak('${fullText.replace(/'/g, "\\'")}', this)" title="Hear sentence"><i class="fas fa-volume-up"></i></button>`;
+            G.timerID = setInterval(tick, 1000);
+        }
+
+        function tick() {
+            G.timer--;
+            document.getElementById('timerVal').textContent = G.timer;
+            if (G.timer <= 0) { clearInterval(G.timerID); timeUp(); }
+            if (G.timer <= 10) document.getElementById('timerVal').style.color = '#ef476f';
+            else document.getElementById('timerVal').style.color = '#ffd166';
+        }
+
+        function timeUp() {
+            showToast("â± Time's up! Try again!", 'bad');
+            speak("Time's up! Let's try this level again.");
+            G.wrongAttempts++;
+            G.attempts++;
+            setTimeout(() => { if (G.active) loadLevel(); }, 1500);
+        }
+
+        function clearArena() {
+            const arena = document.getElementById('arena');
+            arena.querySelectorAll('.word-tile').forEach(e => e.remove());
+            G.tiles = []; G.slots = [];
+        }
+
+        function buildSlots(words) {
+            const sz = document.getElementById('slotZone');
+            sz.innerHTML = '';
+            words.forEach((_, i) => {
+                const s = document.createElement('div');
+                s.className = 'slot'; s.dataset.idx = i; s.dataset.word = '';
+                s.textContent = (i + 1);
+                sz.appendChild(s);
+                G.slots[i] = { el: s, word: '' };
+            });
+            // drag-over on slots
+            sz.querySelectorAll('.slot').forEach(slot => {
+                slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+                slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+                slot.addEventListener('drop', e => { e.preventDefault(); slot.classList.remove('over'); dropOnSlot(slot); });
+            });
+        }
+
+        function spawnWords(words) {
+            const shuffled = [...words].sort(() => Math.random() - .5);
+            const arena = document.getElementById('arena');
+            const aw = arena.offsetWidth, ah = arena.offsetHeight;
+            const zones = [];
+            shuffled.forEach((w, i) => {
+                const tile = document.createElement('div');
+                tile.className = 'word-tile';
+                tile.textContent = w;
+                tile.draggable = true;
+                tile.dataset.word = w;
+
+                // find non-overlapping position in upper 55% of arena
+                let x, y, attempts = 0;
+                do {
+                    x = 60 + Math.random() * (aw - 200);
+                    y = 30 + Math.random() * (ah * .55);
+                    attempts++;
+                } while (attempts < 20 && zones.some(z => Math.abs(z.x - x) < 130 && Math.abs(z.y - y) < 60));
+                zones.push({ x, y });
+
+                tile.style.left = x + 'px'; tile.style.top = y + 'px';
+                tile.style.setProperty('--fx', (Math.random() * 60 - 30) + 'px');
+                tile.style.setProperty('--fy', (Math.random() * 40 - 20) + 'px');
+                tile.style.animation = `drift ${4 + Math.random() * 4}s ease-in-out infinite ${Math.random() * 3}s`;
+
+                // Mouse drag
+                tile.addEventListener('mousedown', e => startDrag(e, tile));
+                // HTML5 drag fallback
+                tile.addEventListener('dragstart', e => { e.dataTransfer.setData('word', w); drag.tile = tile; tile.classList.add('dragging'); });
+                tile.addEventListener('dragend', () => tile.classList.remove('dragging'));
+
+                arena.appendChild(tile);
+                G.tiles.push(tile);
+            });
+
+            // add drift keyframes dynamically
+            if (!document.getElementById('driftKF')) {
+                const style = document.createElement('style');
+                style.id = 'driftKF';
+                style.textContent = `@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--fx),0)}50%{transform:translate(0,var(--fy))}75%{transform:translate(calc(var(--fx)*-.5),var(--fy))}}`;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Mouse drag
+        function startDrag(e, tile) {
+            if (tile.classList.contains('correct-lock') || tile.classList.contains('used')) return;
+            drag.tile = tile;
+            const r = tile.getBoundingClientRect();
+            drag.offX = e.clientX - r.left; drag.offY = e.clientY - r.top;
+            tile.classList.add('dragging');
+            tile.style.animation = 'none';
+            e.preventDefault();
+        }
+        document.addEventListener('mousemove', e => {
+            if (!drag.tile) return;
+            const arena = document.getElementById('arena');
+            const ar = arena.getBoundingClientRect();
+            drag.tile.style.left = (e.clientX - ar.left - drag.offX) + 'px';
+            drag.tile.style.top = (e.clientY - ar.top - drag.offY) + 'px';
+            // highlight nearest slot
+            checkSlotHighlight(e.clientX, e.clientY);
+        });
+        document.addEventListener('mouseup', e => {
+            if (!drag.tile) return;
+            const tile = drag.tile;
+            tile.classList.remove('dragging');
+            drag.tile = null;
+            // find slot under cursor
+            const slot = findSlotAt(e.clientX, e.clientY);
+            if (slot) dropOnSlot(slot, tile);
+            else {
+                // drift back to original
+                tile.style.animation = `drift ${4 + Math.random() * 4}s ease-in-out infinite`;
+            }
+            document.querySelectorAll('.slot.over').forEach(s => s.classList.remove('over'));
+        });
+
+        function checkSlotHighlight(cx, cy) {
+            document.querySelectorAll('.slot').forEach(s => {
+                const r = s.getBoundingClientRect();
+                const inside = cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
+                s.classList.toggle('over', inside);
+            });
+        }
+
+        function findSlotAt(cx, cy) {
+            let found = null;
+            document.querySelectorAll('.slot').forEach(s => {
+                const r = s.getBoundingClientRect();
+                if (cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom) found = s;
+            });
+            return found;
+        }
+
+        function dropOnSlot(slot, tile) {
+            tile = tile || drag.tile;
+            if (!tile) return;
+            const word = tile.dataset.word;
+            const idx = parseInt(slot.dataset.idx);
+
+            // if slot occupied, swap back old tile
+            const prevWord = slot.dataset.word;
+            if (prevWord) {
+                const prevTile = G.tiles.find(t => t.dataset.word === prevWord && t.classList.contains('used'));
+                if (prevTile) { prevTile.classList.remove('used'); prevTile.style.animation = `drift ${4 + Math.random() * 3}s ease-in-out infinite`; }
+                G.slots[idx].word = '';
+            }
+
+            // place word in slot
+            slot.textContent = word;
+            slot.classList.add('occupied');
+            slot.dataset.word = word;
+            G.slots[idx].word = word;
+
+            tile.classList.add('used');
+            tile.style.animation = 'none';
+
+            G.attempts++;
+            checkSentence();
+        }
+
+        function checkSentence() {
+            const lv = LEVELS[G.level];
+            const filled = G.slots.filter(s => s.word !== '').length;
+            if (filled < lv.sentence.length) return;
+
+            const correct = lv.sentence.every((w, i) => G.slots[i].word === w);
+            if (correct) {
+                clearInterval(G.timerID);
+                // mark slots correct
+                G.slots.forEach(s => { s.el.classList.remove('occupied'); s.el.classList.add('correct'); });
+                // lock tiles
+                G.tiles.forEach(t => { if (t.classList.contains('used')) t.classList.add('correct-lock'); });
+                const pts = LEVELS[G.level].pts + (G.timer > 20 ? 5 : 0) + (G.wrongAttempts === 0 ? 5 : 0);
+                G.score += pts; G.correct++;
+                updateHUD();
+                showBanner('Perfect Alignment! âœ¨', `+${pts} pts${G.wrongAttempts === 0 ? ' Â· Flawless!' : ''}`);
+                spawnSparks();
+                showToast('ðŸŒŸ Perfect alignment!', 'good');
+                G.level++;
+                setTimeout(() => { hideBanner(); loadLevel(); }, 1800);
+            } else {
+                G.wrongAttempts++;
+                // flash wrong
+                G.slots.forEach(s => {
+                    const i = parseInt(s.el.dataset.idx);
+                    if (s.word && s.word !== lv.sentence[i]) s.el.classList.add('wrong-flash');
+                });
+                setTimeout(() => G.slots.forEach(s => s.el.classList.remove('wrong-flash')), 600);
+                showToast('ðŸ”„ Try rearranging!', 'bad');
+                // drift unplaced back
+                setTimeout(() => {
+                    G.slots.forEach(s => {
+                        const i = parseInt(s.el.dataset.idx);
+                        if (s.word && s.word !== lv.sentence[i]) {
+                            const tile = G.tiles.find(t => t.dataset.word === s.word);
+                            if (tile) { tile.classList.remove('used'); tile.style.animation = `drift ${4 + Math.random() * 3}s ease-in-out infinite`; }
+                            s.el.textContent = i + 1; s.el.classList.remove('occupied'); s.el.dataset.word = ''; G.slots[i].word = '';
+                        }
+                    });
+                }, 650);
+            }
+        }
+
+        function showBanner(msg, sub) {
+            document.getElementById('bannerMsg').textContent = msg;
+            document.getElementById('bannerSub').textContent = sub;
+            const b = document.getElementById('correctBanner');
+            const full = LEVELS[G.level].sentence.join(' ');
+            document.getElementById('bannerSub').innerHTML = `"${full}" <button class="tts-btn" onclick="speak('${full.replace(/'/g, "\\'")}', this)" title="Hear sentence" style="margin-left:10px;border-color:white;color:white;background:rgba(255,255,255,0.1)"><i class="fas fa-volume-up"></i></button>`;
+            b.classList.add('show');
+            speak("Perfect alignment! " + full);
+        }
+        function hideBanner() { document.getElementById('correctBanner').classList.remove('show'); }
+
+        function spawnSparks() {
+            const arena = document.getElementById('arena');
+            const emojis = ['âœ¨', 'â­', 'ðŸŒŸ', 'ðŸ’«', 'ðŸŽ‰'];
+            for (let i = 0; i < 12; i++) {
+                const s = document.createElement('div'); s.className = 'spark';
+                s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const x = 20 + Math.random() * 60; const y = 20 + Math.random() * 60;
+                s.style.cssText = `left:${x}%;top:${y}%;--sx:${(Math.random() - 0.5) * 80}px;--sy:${-30 - Math.random() * 60}px;`;
+                arena.appendChild(s);
+                setTimeout(() => s.remove(), 900);
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('scoreVal').textContent = G.score;
+            const acc = G.attempts > 0 ? Math.round((G.correct / Math.max(G.correct, G.wrongAttempts + G.correct)) * 100) : 100;
+            document.getElementById('accVal').textContent = acc + '%';
+        }
+
+        function showToast(msg, type) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.className = 'show ' + (type || '');
+            clearTimeout(t._t); t._t = setTimeout(() => t.className = '', 2000);
+        }
+
+        function endGame() {
+            G.active = false; clearInterval(G.timerID);
+            const stars = G.score >= 120 ? 'ðŸ†' : G.score >= 80 ? 'ðŸŒŸ' : 'ðŸ›¸';
+            document.getElementById('endIco').textContent = stars;
+            document.getElementById('endTitle').textContent = G.score >= 120 ? 'Gravity Master!' : 'Mission Complete!';
+            document.getElementById('endScore').textContent = G.score + ' pts';
+            document.getElementById('accVal').textContent = Math.round(G.correct / G.attempts * 100) + '%';
+            document.getElementById('endScreen').style.display = 'flex';
+            const resMsg = G.score >= 100 ? "Outstanding! You are a master of gravity!" : "Mission complete! Your alignment skills are impressive.";
+            speak(resMsg);
+        }
+    </script>
+</body>
+
+</html>
